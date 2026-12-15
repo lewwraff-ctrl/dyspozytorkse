@@ -31,44 +31,44 @@
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 
   /* HUD */
-  .hud { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; background: var(--panel); border-bottom: 1px solid var(--border); padding: .4rem .6rem; }
-  .hud-left { display: flex; align-items: center; gap: .5rem; }
-  .brand-badge { background: linear-gradient(135deg, #0284c7, #1d4ed8); color: #fff; font-weight: 800; font-size: .75rem; padding: .25rem .45rem; border-radius: 5px; letter-spacing: .5px; }
+  .hud { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; background: var(--panel); border-bottom: 1px solid var(--border); padding: .38rem .6rem; }
+  .hud-left { display: flex; align-items: center; gap: .45rem; }
+  .brand-badge { background: linear-gradient(135deg, #0284c7, #1d4ed8); color: #fff; font-weight: 800; font-size: .75rem; padding: .24rem .45rem; border-radius: 5px; letter-spacing: .5px; }
   .clock { display: flex; flex-direction: column; line-height: 1.15; font-family: var(--font-mono); }
-  .clock b { font-size: .85rem; } .clock span { font-size: .8rem; color: var(--accent); }
-  .gauge-block { flex: 1; min-width: 260px; display: grid; grid-template-columns: 1fr auto; gap: .15rem .7rem; align-items: center; }
+  .clock b { font-size: .84rem; } .clock span { font-size: .8rem; color: var(--accent); }
+  .gauge-block { flex: 1; min-width: 240px; display: grid; grid-template-columns: 1fr auto; gap: .12rem .65rem; align-items: center; }
   .g-main { min-width: 0; }
   .g-top { display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; }
-  .freq-num { font-family: var(--font-mono); font-size: 1.8rem; font-weight: 800; line-height: 1; }
+  .freq-num { font-family: var(--font-mono); font-size: 1.75rem; font-weight: 800; line-height: 1; }
   .freq-unit { font-size: .8rem; color: var(--muted); }
-  .freq-word { font-size: .85rem; font-weight: 700; }
-  .gauge { position: relative; height: .7rem; border-radius: .4rem; margin: .35rem 0 .2rem;
+  .freq-word { font-size: .84rem; font-weight: 700; }
+  .gauge { position: relative; height: .72rem; border-radius: .4rem; margin: .32rem 0 .18rem;
     background: linear-gradient(90deg, #7f1d1d 0 29%, #92650a 29% 43%, #166534 43% 57%, #92650a 57% 71%, #7f1d1d 71% 100%); }
-  .needle { position: absolute; top: -4px; width: 5px; height: calc(100% + 8px); background: #fff; border-radius: 3px; left: 50%; transform: translateX(-50%); transition: left .5s ease; box-shadow: 0 0 6px rgba(0,0,0,.8); }
-  .bal-line { font-size: .75rem; color: var(--muted); }
-  #spark { width: 120px; height: 46px; background: #09111c; border: 1px solid var(--border); border-radius: 6px; grid-row: 1 / span 2; grid-column: 2; }
-  .hud-money { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
-  .hud-money .lbl { font-size: .65rem; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
-  .hud-money b { font-family: var(--font-mono); font-size: 1.05rem; color: #fde047; }
+  .needle { position: absolute; top: -4px; width: 5px; height: calc(100% + 8px); background: #fff; border-radius: 3px; left: 50%; transform: translateX(-50%); transition: left .4s ease; box-shadow: 0 0 6px rgba(0,0,0,.85); }
+  .bal-line { font-size: .74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #spark { width: 116px; height: 44px; background: #09111c; border: 1px solid var(--border); border-radius: 6px; grid-row: 1 / span 2; grid-column: 2; }
+  .hud-money { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.18; }
+  .hud-money .lbl { font-size: .64rem; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+  .hud-money b { font-family: var(--font-mono); font-size: 1.02rem; color: #fde047; }
   .hud-money .sub { font-size: .7rem; font-family: var(--font-mono); }
-  .hud-ctrl { display: flex; gap: .3rem; align-items: center; }
-  .btn-sm { background: var(--panel2); border: 1px solid var(--border); font-size: .8rem; font-weight: 700; padding: .35rem .6rem; border-radius: 6px; cursor: pointer; min-height: 36px; min-width: 38px; }
+  .hud-ctrl { display: flex; gap: .28rem; align-items: center; }
+  .btn-sm { background: var(--panel2); border: 1px solid var(--border); font-size: .78rem; font-weight: 700; padding: .34rem .55rem; border-radius: 6px; cursor: pointer; min-height: 36px; min-width: 36px; white-space: nowrap; }
   .btn-sm:hover { border-color: var(--accent); }
   .btn-sm.on { background: #0c4a6e; border-color: var(--accent); color: #fff; }
   .btn-sm.warn { background: #5b2a04; border-color: var(--amber); color: #fde68a; }
-  @media (pointer: coarse) { .btn-sm, .btn, .tab-btn { min-height: 44px; } }
+  @media (pointer: coarse) { .btn-sm, .btn, .tab-btn, .toast-btn, .toast-close { min-height: 42px; } }
 
   /* MISSION + CHIPS */
-  .mission { display: flex; align-items: center; gap: .6rem; padding: .35rem .7rem; background: #0a1420; border-bottom: 1px solid var(--border); cursor: pointer; }
-  .m-ico { font-size: 1.1rem; }
+  .mission { display: flex; align-items: center; gap: .55rem; padding: .34rem .65rem; background: #0a1420; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .m-ico { font-size: 1.05rem; }
   .m-body { flex: 1; min-width: 0; }
-  .m-title { font-size: .85rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .m-bar { height: 6px; background: #1b2b40; border-radius: 3px; margin-top: .25rem; overflow: hidden; }
+  .m-title { font-size: .84rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-bar { height: 6px; background: #1b2b40; border-radius: 3px; margin-top: .22rem; overflow: hidden; }
   .m-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #38bdf8, #34d399); transition: width .4s; }
-  .m-day { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); white-space: nowrap; }
-  .chips { display: flex; gap: .4rem; padding: .35rem .7rem; background: #070b11; border-bottom: 1px solid var(--border); overflow-x: auto; white-space: nowrap; min-height: 2.3rem; align-items: center; }
-  .chips-empty { font-size: .8rem; color: var(--muted); }
-  .chip { font-size: .8rem; font-weight: 700; padding: .25rem .6rem; border-radius: 999px; border: 1px solid; cursor: pointer; background: transparent; }
+  .m-day { font-family: var(--font-mono); font-size: .74rem; color: var(--muted); white-space: nowrap; }
+  .chips { display: flex; gap: .38rem; padding: .32rem .65rem; background: #070b11; border-bottom: 1px solid var(--border); overflow-x: auto; white-space: nowrap; min-height: 2.25rem; align-items: center; -webkit-overflow-scrolling: touch; }
+  .chips-empty { font-size: .78rem; color: var(--muted); }
+  .chip { font-size: .78rem; font-weight: 700; padding: .24rem .58rem; border-radius: 999px; border: 1px solid; cursor: pointer; background: transparent; flex-shrink: 0; }
   .chip.amber { background: #3a2503; border-color: var(--amber); color: #fde68a; }
   .chip.red { background: #3f0d0d; border-color: var(--red); color: #fecaca; }
   .chip.blue { background: #082f49; border-color: var(--accent); color: #bae6fd; }
@@ -76,59 +76,74 @@
 
   /* WORKSPACE */
   .workspace { display: flex; flex: 1; min-height: 0; position: relative; }
-  .map-pane { flex: 1.5; position: relative; background: #060b12; overflow: hidden; min-width: 0; }
-  #mapCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
-  .event-feed { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; flex-direction: column; gap: 6px; pointer-events: none; z-index: 15; max-width: 480px; }
-  .event-toast { pointer-events: auto; background: rgba(11, 19, 32, .95); border: 1px solid var(--accent); border-left: 5px solid var(--accent); border-radius: 8px; padding: .5rem .65rem; box-shadow: 0 8px 24px rgba(0,0,0,.65); display: flex; align-items: center; justify-content: space-between; gap: .6rem; animation: slideIn .22s ease-out; }
-  .event-toast.warn { border-color: var(--amber); background: rgba(40, 22, 4, .96); }
-  .event-toast.crit { border-color: var(--red); background: rgba(44, 9, 9, .97); }
-  .event-toast.good { border-color: var(--green); background: rgba(6, 36, 20, .96); }
-  .toast-title { font-size: .85rem; font-weight: 800; }
-  .toast-desc { font-size: .78rem; color: #d3dce8; line-height: 1.35; margin-top: .1rem; }
-  .toast-actions { display: flex; align-items: center; gap: .3rem; flex-shrink: 0; }
-  .toast-btn { background: #0284c7; border: 1px solid #38bdf8; color: #fff; font-size: .78rem; font-weight: 700; padding: .4rem .6rem; border-radius: 6px; cursor: pointer; min-height: 34px; }
-  .toast-btn.warn { background: #b45309; border-color: var(--amber); } .toast-btn.crit { background: #b91c1c; border-color: var(--red); } .toast-btn.good { background: #15803d; border-color: var(--green); }
-  .toast-close { background: none; border: none; color: var(--muted); font-size: 1rem; cursor: pointer; padding: .3rem .45rem; min-height: 34px; }
-  @keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-  .map-legend { position: absolute; bottom: 6px; left: 6px; right: 6px; background: rgba(10, 16, 26, .9); border: 1px solid var(--border); border-radius: 6px; padding: .3rem .6rem; font-size: .72rem; display: flex; gap: .7rem; pointer-events: none; overflow: hidden; white-space: nowrap; }
+  .map-pane { flex: 1.55; position: relative; background: #050a12; overflow: hidden; min-width: 0; }
+  #mapCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; cursor: pointer; }
+
+  /* KOMUNIKATY (TOASTY) - BARDZIEJ WIDOCZNE I Z PASKIEM CZASU */
+  .event-feed { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; flex-direction: column; gap: 7px; pointer-events: none; z-index: 20; max-width: 520px; }
+  .event-toast { pointer-events: auto; position: relative; overflow: hidden; background: rgba(10, 18, 30, .97); border: 1.5px solid var(--accent); border-left: 6px solid var(--accent); border-radius: 10px; padding: .62rem .75rem .72rem; box-shadow: 0 12px 30px rgba(0,0,0,.78); display: flex; flex-direction: column; gap: .45rem; animation: slideIn .22s ease-out; }
+  .event-toast.warn { border-color: var(--amber); background: rgba(46, 25, 4, .98); }
+  .event-toast.crit { border-color: var(--red); background: rgba(54, 10, 10, .98); }
+  .event-toast.good { border-color: var(--green); background: rgba(7, 42, 22, .98); }
+  .toast-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+  .toast-title { font-size: .92rem; font-weight: 800; line-height: 1.25; }
+  .toast-desc { font-size: .82rem; color: #e2e8f0; line-height: 1.4; margin-top: .18rem; }
+  .toast-footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+  .toast-ttl-txt { font-family: var(--font-mono); font-size: .72rem; color: #cbd5e1; opacity: .9; }
+  .toast-actions { display: flex; align-items: center; gap: .35rem; margin-left: auto; }
+  .toast-btn { background: #0284c7; border: 1px solid #7dd3fc; color: #fff; font-size: .8rem; font-weight: 800; padding: .42rem .72rem; border-radius: 7px; cursor: pointer; min-height: 36px; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+  .toast-btn:hover { filter: brightness(1.1); }
+  .toast-btn.warn { background: #c2410c; border-color: #fde68a; }
+  .toast-btn.crit { background: #b91c1c; border-color: #fecaca; }
+  .toast-btn.good { background: #15803d; border-color: #bbf7d0; }
+  .toast-close { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 7px; color: #e2e8f0; font-size: .92rem; font-weight: 700; cursor: pointer; padding: .32rem .55rem; min-height: 36px; }
+  .toast-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.12); }
+  .toast-progress > i { display: block; height: 100%; background: currentColor; opacity: .85; transition: width .12s linear; }
+  .event-toast.warn .toast-progress > i { background: var(--amber); }
+  .event-toast.crit .toast-progress > i { background: var(--red); }
+  .event-toast.good .toast-progress > i { background: var(--green); }
+  .event-toast.info .toast-progress > i { background: var(--accent); }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+  .map-legend { position: absolute; bottom: 6px; left: 6px; right: 6px; background: rgba(10, 16, 26, .92); border: 1px solid var(--border); border-radius: 7px; padding: .32rem .65rem; font-size: .73rem; display: flex; flex-wrap: wrap; gap: .45rem .8rem; pointer-events: none; z-index: 5; }
   .leg-item b { font-size: .9rem; margin-right: .15rem; }
 
   /* SIDE PANE */
-  .side-pane { flex: 1; max-width: 460px; min-width: 330px; background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
-  .sheet-handle { display: none; width: 100%; background: #0a1420; border: none; border-bottom: 1px solid var(--border); font-size: .75rem; color: var(--muted); padding: .3rem; cursor: pointer; }
+  .side-pane { flex: 1; max-width: 450px; min-width: 320px; background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+  .sheet-handle { display: none; width: 100%; background: #0c1826; border: none; border-bottom: 1px solid var(--border); font-size: .8rem; font-weight: 700; color: var(--accent); padding: .42rem; cursor: pointer; }
   .tabs { display: flex; background: #09111c; border-bottom: 1px solid var(--border); }
-  .tab-btn { flex: 1; padding: .6rem .2rem; background: none; border: none; color: var(--muted); font-size: .78rem; font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent; min-height: 42px; }
-  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(56,189,248,.07); }
-  .tab-content { flex: 1; overflow-y: auto; padding: .6rem; display: none; min-height: 0; }
+  .tab-btn { flex: 1; padding: .58rem .2rem; background: none; border: none; color: var(--muted); font-size: .78rem; font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent; min-height: 42px; }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(56,189,248,.08); }
+  .tab-content { flex: 1; overflow-y: auto; padding: .6rem; display: none; min-height: 0; -webkit-overflow-scrolling: touch; }
   .tab-content.active { display: block; }
 
-  .advisor-card { background: linear-gradient(135deg, rgba(14,116,144,.28), rgba(15,23,42,.96)); border: 1px solid rgba(56,189,248,.5); border-radius: 8px; padding: .6rem; margin-bottom: .6rem; }
+  .advisor-card { background: linear-gradient(135deg, rgba(14,116,144,.32), rgba(15,23,42,.97)); border: 1px solid rgba(56,189,248,.55); border-radius: 9px; padding: .6rem; margin-bottom: .6rem; }
   .advisor-head { display: flex; justify-content: space-between; align-items: center; font-size: .72rem; font-weight: 800; color: #7dd3fc; margin-bottom: .25rem; text-transform: uppercase; letter-spacing: .4px; }
-  .advisor-msg { font-size: .88rem; line-height: 1.45; margin-bottom: .5rem; }
-  .plain-box { background: rgba(8,13,20,.72); border-left: 3px solid var(--accent); padding: .4rem .55rem; border-radius: 4px; font-size: .8rem; color: #d3dce8; margin: .3rem 0; line-height: 1.42; }
-  .card { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: .6rem; margin-bottom: .6rem; }
+  .advisor-msg { font-size: .88rem; line-height: 1.45; margin-bottom: .45rem; }
+  .plain-box { background: rgba(8,13,20,.75); border-left: 3px solid var(--accent); padding: .42rem .55rem; border-radius: 4px; font-size: .8rem; color: #d3dce8; margin: .3rem 0; line-height: 1.42; }
+  .card { background: var(--panel2); border: 1px solid var(--border); border-radius: 9px; padding: .6rem; margin-bottom: .6rem; }
   .card.hl { border-color: var(--amber); }
   .card-title { font-size: .88rem; font-weight: 700; color: var(--accent); margin-bottom: .3rem; display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
   .row { display: flex; justify-content: space-between; align-items: center; font-size: .82rem; margin-bottom: .25rem; gap: .5rem; }
   .muted { color: var(--muted); }
   .small { font-size: .78rem; line-height: 1.4; }
   .mono { font-family: var(--font-mono); }
-  .btn { width: 100%; padding: .55rem .6rem; border-radius: 7px; border: 1px solid var(--border); background: #1e293b; font-weight: 700; font-size: .82rem; cursor: pointer; margin-top: .3rem; min-height: 38px; }
+  .btn { width: 100%; padding: .56rem .6rem; border-radius: 8px; border: 1px solid var(--border); background: #1e293b; font-weight: 700; font-size: .82rem; cursor: pointer; margin-top: .3rem; min-height: 38px; }
   .btn:hover:not(:disabled) { border-color: var(--accent); background: #263549; }
   .btn:disabled { opacity: .45; cursor: not-allowed; }
   .btn-primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
   .btn-green { background: #15803d; border-color: var(--green); color: #fff; }
   .btn-amber { background: #b45309; border-color: var(--amber); color: #fff; }
   .btn-red { background: #b91c1c; border-color: var(--red); color: #fff; }
-  .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
-  .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; margin-top: .35rem; }
-  .btn-preset { padding: .45rem .2rem; font-size: .8rem; font-weight: 700; border-radius: 6px; border: 1px solid var(--border); background: #0f172a; cursor: pointer; min-height: 38px; }
+  .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .38rem; }
+  .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .32rem; margin-top: .35rem; }
+  .btn-preset { padding: .48rem .2rem; font-size: .82rem; font-weight: 700; border-radius: 7px; border: 1px solid var(--border); background: #0f172a; cursor: pointer; min-height: 40px; }
   .btn-preset:hover { border-color: var(--accent); }
-  input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; cursor: pointer; }
+  input[type=range] { width: 100%; accent-color: var(--accent); height: 32px; cursor: pointer; }
   details.card > summary { cursor: pointer; font-weight: 700; font-size: .88rem; color: var(--accent); list-style: none; }
   details.card > summary::-webkit-details-marker { display: none; }
   details.card[open] > summary { margin-bottom: .5rem; }
-  .obj-row { display: flex; align-items: center; justify-content: space-between; width: 100%; background: #0f172a; border: 1px solid var(--border); border-radius: 6px; padding: .4rem .55rem; margin-bottom: .25rem; font-size: .82rem; cursor: pointer; text-align: left; }
+  .obj-row { display: flex; align-items: center; justify-content: space-between; width: 100%; background: #0f172a; border: 1px solid var(--border); border-radius: 7px; padding: .46rem .6rem; margin-bottom: .28rem; font-size: .82rem; cursor: pointer; text-align: left; min-height: 40px; }
   .obj-row:hover { border-color: var(--accent); }
   .log-entry { padding: .35rem .5rem; border-radius: 5px; background: #09111c; border-left: 3px solid var(--accent); line-height: 1.35; font-size: .8rem; margin-bottom: .3rem; }
   .log-entry.warn { border-left-color: var(--amber); color: #fde68a; } .log-entry.crit { border-left-color: var(--red); color: #fecaca; } .log-entry.good { border-left-color: var(--green); color: #bbf7d0; }
@@ -136,31 +151,52 @@
   .mis:last-child { border-bottom: none; }
   .mis.done { opacity: .6; }
   .mis .bar { height: 5px; background: #1b2b40; border-radius: 3px; margin-top: .3rem; overflow: hidden; } .mis .bar i { display: block; height: 100%; background: var(--green); }
-  .badge-lock { font-size: .75rem; color: var(--amber); }
 
   /* MODALS */
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(4,8,14,.9); display: flex; align-items: center; justify-content: center; z-index: 100; padding: .9rem; }
-  .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; max-width: 560px; width: 100%; padding: 1.1rem; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,.7); }
-  .modal h2 { font-size: 1.25rem; margin-bottom: .4rem; }
-  .modal p { font-size: .88rem; color: var(--muted); line-height: 1.5; margin-bottom: .7rem; }
-  .mode-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 9px; padding: .65rem .8rem; margin-bottom: .5rem; cursor: pointer; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(4,8,14,.92); display: flex; align-items: center; justify-content: center; z-index: 100; padding: .85rem; }
+  .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; max-width: 560px; width: 100%; padding: 1.05rem; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,.75); }
+  .modal h2 { font-size: 1.2rem; margin-bottom: .38rem; }
+  .modal p { font-size: .86rem; color: var(--muted); line-height: 1.48; margin-bottom: .65rem; }
+  .mode-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 9px; padding: .62rem .75rem; margin-bottom: .48rem; cursor: pointer; }
   .mode-card:hover, .mode-card:focus-visible { border-color: var(--accent); background: #1a283a; }
-  .mode-card h3 { font-size: .98rem; color: var(--accent); margin-bottom: .15rem; }
-  .mode-card span { font-size: .84rem; display: block; }
+  .mode-card h3 { font-size: .96rem; color: var(--accent); margin-bottom: .14rem; }
+  .mode-card span { font-size: .82rem; display: block; line-height: 1.35; }
   .mode-card.rec { border-color: var(--green); }
-  .disclaimer-box { font-size: .72rem; color: var(--muted); background: #09111c; border: 1px solid #1e293b; padding: .5rem .65rem; border-radius: 7px; margin-top: .7rem; line-height: 1.45; }
+  .disclaimer-box { font-size: .72rem; color: var(--muted); background: #09111c; border: 1px solid #1e293b; padding: .5rem .65rem; border-radius: 7px; margin-top: .65rem; line-height: 1.42; }
   .stars { font-size: 1.6rem; letter-spacing: 3px; color: #fde047; }
 
+  /* DOPASOWANIE DO TELEFONU */
   @media (max-width: 860px) {
+    html { font-size: 14px; }
+    .hud { padding: .32rem .48rem; gap: .4rem; }
+    .brand-badge { font-size: .7rem; padding: .2rem .38rem; }
+    .clock b { font-size: .78rem; }
+    .clock span { font-size: .74rem; }
+    .freq-num { font-size: 1.45rem; }
+    .freq-word { font-size: .78rem; }
+    #spark { width: 88px; height: 38px; }
+    .hud-money { margin-left: auto; }
+    .hud-money b { font-size: .92rem; }
+    .btn-sm { padding: .28rem .45rem; font-size: .74rem; min-height: 36px; min-width: 34px; }
+    .mission { padding: .28rem .5rem; gap: .45rem; }
+    .m-title { font-size: .78rem; }
+    .chips { padding: .26rem .5rem; min-height: 2.05rem; }
+    .chip { font-size: .74rem; padding: .2rem .5rem; }
+
     .workspace { flex-direction: column; }
-    .map-pane { flex: 1 1 38%; min-height: 170px; }
-    .side-pane { flex: 1 1 56%; max-width: none; min-width: 0; border-left: none; border-top: 1px solid var(--border); }
+    .map-pane { flex: 1.15 1 48%; min-height: 230px; }
+    .side-pane { flex: 1 1 52%; max-width: none; min-width: 0; border-left: none; border-top: 2px solid var(--border); }
     .side-pane.collapsed { flex: 0 0 auto; }
     .side-pane.collapsed .tab-content { display: none !important; }
     .sheet-handle { display: block; }
-    .gauge-block { order: 3; flex-basis: 100%; }
-    .hud-money { margin-left: auto; }
-    .event-feed { max-width: none; }
+    .gauge-block { order: 3; flex-basis: 100%; gap: .08rem .5rem; }
+    .bal-line { font-size: .69rem; }
+
+    .event-feed { top: 6px; left: 6px; right: 6px; max-width: none; max-height: calc(100% - 12px); overflow-y: auto; pointer-events: none; }
+    .event-toast { padding: .5rem .6rem .58rem; gap: .35rem; }
+    .toast-title { font-size: .86rem; }
+    .toast-desc { font-size: .78rem; line-height: 1.32; }
+    .toast-btn { font-size: .76rem; padding: .38rem .58rem; }
     .map-legend { display: none; }
   }
 </style>
@@ -189,7 +225,7 @@
       <span class="sub" id="trendVal">—</span>
     </div>
     <div class="hud-ctrl">
-      <button class="btn-sm" id="autopilotBtn" aria-label="Autopilot dyspozytora">🤖 Autopilot: WYŁ</button>
+      <button class="btn-sm" id="autopilotBtn" aria-label="Autopilot dyspozytora">🤖 Auto: WYŁ</button>
       <button class="btn-sm" id="pauseBtn" aria-label="Pauza lub wznowienie">⏸</button>
       <button class="btn-sm" id="spdBtn" aria-label="Zmień prędkość gry">1×</button>
       <button class="btn-sm" id="menuBtn" aria-label="Menu i ustawienia">☰</button>
@@ -220,7 +256,7 @@
     </section>
 
     <aside class="side-pane" id="sidePane">
-      <button class="sheet-handle" id="sheetHandle">▾ Zwiń panel</button>
+      <button class="sheet-handle" id="sheetHandle">▾ Zwiń panel sterowania</button>
       <nav class="tabs">
         <button class="tab-btn active" data-tab="tabNode">🎛️ Sterowanie</button>
         <button class="tab-btn" data-tab="tabBuild">🏗️ Budowa</button>
@@ -343,7 +379,7 @@
     <h2>☰ Menu</h2>
     <p><b>Jak grać w 30 sekund:</b><br>
     1. <b>Wskaźnik na górze</b> ma być w zielonym (~50,00 Hz). Brakuje prądu → dodaj mocy; za dużo → zmniejsz moc lub ładuj magazyny.<br>
-    2. <b>Karta na mapie</b> pojawia się, gdy coś się dzieje — ma przycisk szybkiej reakcji.<br>
+    2. <b>Karta na mapie</b> pojawia się, gdy coś się dzieje — ma przycisk szybkiej reakcji i pasek czasu.<br>
     3. <b>Pasek „🎯"</b> pokazuje aktualny cel. Za cele dostajesz pieniądze na budowę.</p>
     <div class="btn-grid">
       <button class="btn" id="setSound"></button>
@@ -389,6 +425,7 @@
   const $ = (id) => document.getElementById(id);
   const REPAIR_COST = 35;
   const DEMAND_SCALE = 0.8;
+  const isTouch = () => window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
   // ---------- USTAWIENIA ----------
   let settings = { sound: false, big: false, calm: false, pauseCrit: false };
@@ -475,10 +512,10 @@
   ];
 
   const MODES = {
-    chill:    { label: 'Na wykładzie', startBudget: 520, fault: 0.004, blackouts: 5, autopilot: true,  grace: 2, demandMul: 0.88, goalDays: 7,  events: 0.6, reqTtl: 480, frostStart: false },
-    standard: { label: 'Dyspozytor',   startBudget: 480, fault: 0.009, blackouts: 3, autopilot: false, grace: 1, demandMul: 1.0,  goalDays: 10, events: 1.0, reqTtl: 300, frostStart: false },
-    winter:   { label: 'Zima',         startBudget: 520, fault: 0.012, blackouts: 3, autopilot: false, grace: 0, demandMul: 1.0,  goalDays: 10, events: 1.3, reqTtl: 300, frostStart: true },
-    sandbox:  { label: 'Budowniczy',   startBudget: 1800, fault: 0.003, blackouts: 99, autopilot: true, grace: 1, demandMul: 0.9, goalDays: 0,  events: 0.6, reqTtl: 480, frostStart: false }
+    chill:    { label: 'Na wykładzie', startBudget: 520, fault: 0.004, blackouts: 5, autopilot: true,  grace: 2, demandMul: 0.88, goalDays: 7,  events: 0.6, reqTtl: 660, frostStart: false },
+    standard: { label: 'Dyspozytor',   startBudget: 480, fault: 0.009, blackouts: 3, autopilot: false, grace: 1, demandMul: 1.0,  goalDays: 10, events: 1.0, reqTtl: 480, frostStart: false },
+    winter:   { label: 'Zima',         startBudget: 520, fault: 0.012, blackouts: 3, autopilot: false, grace: 0, demandMul: 1.0,  goalDays: 10, events: 1.3, reqTtl: 480, frostStart: true },
+    sandbox:  { label: 'Budowniczy',   startBudget: 1800, fault: 0.003, blackouts: 99, autopilot: true, grace: 1, demandMul: 0.9, goalDays: 0,  events: 0.6, reqTtl: 660, frostStart: false }
   };
 
   // ---------- STAN ----------
@@ -499,15 +536,16 @@
   const fmt1 = (n) => n.toFixed(1).replace('.', ',');
   const fmtHz = (n) => n.toFixed(2).replace('.', ',');
   const nf = (n) => Math.round(n).toLocaleString('pl-PL');
-  const fmtDur = (m) => m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? (m % 60) + ' min' : ''}`.trim() : `${m} min`;
+  const fmtDur = (m) => m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? (m % 60) + ' min' : ''}`.trim() : `${Math.max(1, Math.round(m))} min`;
   const rnd = (a, b) => Math.round((a + Math.random() * (b - a)) / 5) * 5;
   const currentDay = () => Math.floor(state.minute / 1440) + 1;
   function setHTML(el, html) { if (el._h !== html) { el.innerHTML = html; el._h = html; } }
   function setText(el, t) { if (el.textContent !== t) el.textContent = t; }
 
-  // ---------- TOASTY ----------
-  function pushToast({ title, desc, kind = 'info', actionLabel = null, onAction = null, ttl = 25 }) {
+  // ---------- TOASTY (DŁUŻSZY CZAS NA REAKCJĘ + PASEK POSTĘPU) ----------
+  function pushToast({ title, desc, kind = 'info', actionLabel = null, onAction = null, ttl = 45 }) {
     const id = 't_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+    const actualTtl = kind === 'crit' ? Math.max(ttl, 60) : (kind === 'warn' ? Math.max(ttl, 50) : Math.max(ttl, 28));
     let d = desc;
     if (state && (kind === 'warn' || kind === 'crit') && actionLabel) {
       if (!state.flags.firstEvent) {
@@ -519,8 +557,8 @@
         d += ' ⏸ Pauza przy alarmie.';
       }
     }
-    toasts.unshift({ id, title, desc: d, kind, actionLabel, onAction, ttl });
-    if (toasts.length > 3) toasts.pop();
+    toasts.unshift({ id, title, desc: d, kind, actionLabel, onAction, ttl: actualTtl, maxTtl: actualTtl });
+    if (toasts.length > 2) toasts.pop();
     renderToasts();
   }
   window.dismissToast = (id) => { toasts = toasts.filter(t => t.id !== id); renderToasts(); };
@@ -530,22 +568,38 @@
     dismissToast(id);
   };
   function renderToasts() {
-    setHTML($('eventFeed'), toasts.map(t => `
+    setHTML($('eventFeed'), toasts.map(t => {
+      const pct = Math.max(0, Math.min(100, (t.ttl / (t.maxTtl || 1)) * 100));
+      const secLeft = Math.max(1, Math.ceil(t.ttl));
+      return `
       <div class="event-toast ${t.kind}">
-        <div class="toast-body"><div class="toast-title">${t.title}</div><div class="toast-desc">${t.desc}</div></div>
-        <div class="toast-actions">
-          ${t.actionLabel ? `<button class="toast-btn ${t.kind}" onclick="triggerToastAction('${t.id}')">${t.actionLabel}</button>` : ''}
+        <div class="toast-top">
+          <div class="toast-body">
+            <div class="toast-title">${t.title}</div>
+            <div class="toast-desc">${t.desc}</div>
+          </div>
           <button class="toast-close" aria-label="Zamknij" onclick="dismissToast('${t.id}')">✕</button>
         </div>
-      </div>`).join(''));
+        <div class="toast-footer">
+          <span class="toast-ttl-txt">Czas na reakcję: ${secLeft} s</span>
+          <div class="toast-actions">
+            ${t.actionLabel ? `<button class="toast-btn ${t.kind}" onclick="triggerToastAction('${t.id}')">${t.actionLabel}</button>` : ''}
+          </div>
+        </div>
+        <div class="toast-progress"><i style="width:${pct.toFixed(1)}%"></i></div>
+      </div>`;
+    }).join(''));
   }
   function tickToasts(dt) {
+    if (!toasts.length) return;
+    // upływ czasu komunikatu skalujemy łagodnie względem prędkości gry, żeby nie znikał za szybko przy 2x / 4x
+    const rate = 1 + (speed - 1) * 0.35;
     let changed = false;
     for (let i = toasts.length - 1; i >= 0; i--) {
-      toasts[i].ttl -= dt / 1000;
+      toasts[i].ttl -= (dt / 1000) * rate;
       if (toasts[i].ttl <= 0) { toasts.splice(i, 1); changed = true; }
     }
-    if (changed) renderToasts();
+    if (changed || toasts.length) renderToasts();
   }
 
   function floatAt(ent, text, color = '#fff') {
@@ -598,7 +652,7 @@
     const ttl = rnd(d.dur[0], d.dur[1]);
     state.events.push({ key, ttl });
     addLog(`${d.icon} ${d.title} — ${d.desc}`, d.kind === 'good' ? 'good' : 'warn');
-    pushToast({ title: `${d.icon} ${d.title}`, desc: d.desc + ` (potrwa ok. ${fmtDur(ttl)})`, kind: d.kind, actionLabel: d.act.label, onAction: d.act.fn, ttl: 30 });
+    pushToast({ title: `${d.icon} ${d.title}`, desc: d.desc + ` (w grze potrwa ok. ${fmtDur(ttl)})`, kind: d.kind, actionLabel: d.act.label, onAction: d.act.fn, ttl: 50 });
     playTone(700, 0.1, 'triangle', 0.05);
   }
   function tickEvents() {
@@ -608,7 +662,7 @@
       if (e.ttl <= 0) {
         const d = EVENTS[e.key];
         state.events.splice(i, 1);
-        if (d) { addLog(`Koniec: ${d.icon} ${d.title}.`, 'good'); pushToast({ title: `${d.icon} Koniec: ${d.title}`, desc: 'Sytuacja wróciła do normy.', kind: 'good', ttl: 6 }); }
+        if (d) { addLog(`Koniec: ${d.icon} ${d.title}.`, 'good'); pushToast({ title: `${d.icon} Koniec: ${d.title}`, desc: 'Sytuacja wróciła do normy.', kind: 'good', ttl: 28 }); }
       }
     }
   }
@@ -694,7 +748,6 @@
     });
     return s;
   }
-  // ustawia moc bloków tak, żeby produkcja ≈ zużycie (start gry / po blackoucie)
   function balanceThermal() {
     const demand = getDemandMw();
     const net = state.links.reduce((a, l) => a + l.flowMw, 0);
@@ -725,7 +778,7 @@
     $('startModal').style.display = 'none';
     paused = false; speed = 1;
     renderToasts();
-    pushToast({ title: '👋 Witaj w dyspozytorni!', desc: 'Twoje zadanie: trzymać wskaźnik częstotliwości w zielonym. Pierwszy cel jest na pasku pod górną belką — kliknij podświetloną elektrownię.', kind: 'good', ttl: 30 });
+    pushToast({ title: '👋 Witaj w dyspozytorni!', desc: 'Twoje zadanie: trzymać wskaźnik częstotliwości w zielonym. Pierwszy cel jest na pasku pod górną belką — kliknij podświetloną elektrownię.', kind: 'good', ttl: 45 });
     playTone(520, 0.1);
     renderAll();
   };
@@ -740,7 +793,7 @@
       paused = false;
       addLog('Wczytano zapisaną grę.', 'good');
       renderAll();
-    } catch (e) { pushToast({ title: 'Nie udało się wczytać zapisu', desc: 'Zacznij nową grę.', kind: 'warn', ttl: 8 }); }
+    } catch (e) { pushToast({ title: 'Nie udało się wczytać zapisu', desc: 'Zacznij nową grę.', kind: 'warn', ttl: 30 }); }
   };
   window.resetToMenu = function () {
     $('menuModal').style.display = 'none'; $('endModal').style.display = 'none'; $('reportModal').style.display = 'none';
@@ -751,7 +804,7 @@
     if (!state || state.over) return;
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-      if (!silent) { addLog('Zapisano grę w przeglądarce.', 'good'); pushToast({ title: '💾 Gra zapisana', desc: 'Twój postęp jest bezpieczny.', kind: 'good', ttl: 5 }); playTone(660, 0.08); }
+      if (!silent) { addLog('Zapisano grę w przeglądarce.', 'good'); pushToast({ title: '💾 Gra zapisana', desc: 'Twój postęp jest bezpieczny.', kind: 'good', ttl: 28 }); playTone(660, 0.08); }
     } catch (e) {}
   };
   function checkSavedGame() {
@@ -793,11 +846,11 @@
   window.repairPlant = (id) => {
     const p = state.plants.find(x => x.id === id);
     if (!p || !p.fault) return;
-    if (state.budget < REPAIR_COST) { pushToast({ title: '⚠️ Za mało środków', desc: `Naprawa kosztuje ${REPAIR_COST} mln zł.`, kind: 'warn', ttl: 6 }); return; }
+    if (state.budget < REPAIR_COST) { pushToast({ title: '⚠️ Za mało środków', desc: `Naprawa kosztuje ${REPAIR_COST} mln zł.`, kind: 'warn', ttl: 35 }); return; }
     state.budget = +(state.budget - REPAIR_COST).toFixed(1);
     p.fault = false;
     addLog(`Naprawiono: ${p.name}.`, 'good');
-    pushToast({ title: `🔧 Naprawiono: ${p.name}`, desc: 'Elektrownia znów podaje moc do sieci.', kind: 'good', ttl: 6 });
+    pushToast({ title: `🔧 Naprawiono: ${p.name}`, desc: 'Elektrownia znów podaje moc do sieci.', kind: 'good', ttl: 30 });
     playTone(640, 0.08);
     inspSig = ''; renderInspector(); updateAdvisor();
   };
@@ -857,10 +910,8 @@
   function autopilot(rawIn) {
     const em = evEffects();
     const bessAll = state.plants.filter(p => p.type === 'bess' && !p.fault);
-    // bilans bez magazynów: najpierw dopasowujemy bloki cieplne, magazyny tylko gdy to nie wystarcza
     const raw = rawIn - bessAll.reduce((a, p) => a + p.currentMw, 0);
     const thermal = state.plants.filter(p => (p.type === 'gas' || p.type === 'coal') && p.online && !p.fault);
-    // uwzględnij zmiany już zlecone, do których bloki jeszcze dochodzą (inaczej autopilot "przeregulowuje")
     const pending = thermal.reduce((acc, p) => acc + (p.maxCap * Math.min(p.targetPct, p.type === 'coal' ? em.coalCap * 100 : 100) / 100 - p.currentMw), 0);
     let need = (-raw - pending) * 0.6;
     if (Math.abs(need) >= 120) {
@@ -878,7 +929,6 @@
         need -= (need > 0 ? 1 : -1) * apply;
       }
     }
-    // magazyny pomagają tylko przy tym, czego bloki nie dały rady pokryć
     bessAll.forEach(b => {
       if (need > 150 && b.storedMwh > 150) b.mode = 'discharge';
       else if (need < -200 && b.storedMwh < b.maxMwh - 150) b.mode = 'charge';
@@ -897,7 +947,7 @@
     addLog(`BLACKOUT! Zadziałała automatyka obronna — koszt 150 mln zł. (${state.blackouts}/${M().blackouts})`, 'crit');
     let extra = '';
     if (deficit && !state.dsrActive) { state.dsrActive = true; extra = ' Automatyka odłączyła część fabryk (−500 MW) — możesz je włączyć z powrotem w „Pomoc awaryjna".'; }
-    pushToast({ title: `🚨 Blackout (${state.blackouts}/${M().blackouts})`, desc: `Odchylenie częstotliwości było za duże. System przywrócił równowagę kosztem 150 mln zł.${extra}${left > 0 && left < 99 ? ` Zostało prób: ${left}.` : ''}`, kind: 'crit', ttl: 40 });
+    pushToast({ title: `🚨 Blackout (${state.blackouts}/${M().blackouts})`, desc: `Odchylenie częstotliwości było za duże. System przywrócił równowagę kosztem 150 mln zł.${extra}${left > 0 && left < 99 ? ` Zostało prób: ${left}.` : ''}`, kind: 'crit', ttl: 65 });
     playTone(160, 0.4, 'sawtooth', 0.08);
     if (state.blackouts >= M().blackouts) gameOver('blackout');
   }
@@ -934,7 +984,7 @@
       state.weather.lowWind = state.weather.windFactor < 0.22;
       if (!prevLow && state.weather.lowWind) {
         addLog('Wiatr osłabł — farmy wiatrowe dają mało prądu.', 'warn');
-        pushToast({ title: '🌬️ Cisza wiatrowa', desc: 'Wiatraki dają teraz mało mocy. Jeśli częstotliwość spada, dołóż gaz.', kind: 'warn', actionLabel: 'Dodaj mocy', onAction: () => addPower(), ttl: 25 });
+        pushToast({ title: '🌬️ Cisza wiatrowa', desc: 'Wiatraki dają teraz mało mocy. Jeśli częstotliwość spada, dołóż gaz.', kind: 'warn', actionLabel: 'Dodaj mocy', onAction: () => addPower(), ttl: 50 });
       } else if (prevLow && !state.weather.lowWind) {
         addLog('Wiatr znów mocniejszy.', 'good');
       }
@@ -943,7 +993,6 @@
     if (!grace && Math.random() < mc.fault) spawnFault();
     if (state.entsoRequests.length < 2 && state.minute >= 480 && Math.random() < 0.012 * (state.mode === 'winter' ? 1.6 : 1)) spawnRequest();
 
-    // produkcja
     const em = evEffects();
     let totalGen = 0, resGen = 0, fuel = 0;
     state.plants.forEach(p => {
@@ -988,11 +1037,9 @@
     state.freq = state.freq + (targetF - state.freq) * 0.65;
     const dev = Math.abs(state.freq - 50);
 
-    // statystyki
     [state.stats, state.run].forEach(s => { s.devSum += dev; s.samples++; if (dev < 0.08) s.green++; });
     if (dev < 0.08) state.prog.stableMin += 5; else if (dev >= 0.15) state.prog.stableMin = 0;
 
-    // pieniądze
     const trade = net > 0 ? net * 0.00075 : net * 0.0009;
     let rev = (demand * 0.0006 + trade - fuel) / 12;
     rev += dev < 0.05 ? 0.25 : (dev < 0.12 ? 0.08 : (dev < 0.3 ? -0.1 : -0.35));
@@ -1003,11 +1050,9 @@
     state.stats.revenue += rev;
     state.lastRevH = state.lastRevH * 0.8 + rev * 12 * 0.2;
 
-    // blackout
     if (state.blackoutCd > 0) state.blackoutCd--;
     else if (dev >= 0.55) triggerBlackout(state.freq < 50);
 
-    // prośby sąsiadów
     resolveRequests();
 
     const reserve = state.plants.reduce((acc, p) => (p.fault || !p.online || (p.type !== 'coal' && p.type !== 'gas')) ? acc : acc + (p.maxCap - p.currentMw), 0);
@@ -1036,7 +1081,7 @@
     const v = c[Math.floor(Math.random() * c.length)];
     v.fault = true; v.currentMw = 0;
     addLog(`AWARIA: ${v.name} wyłączyła się (−${v.maxCap} MW).`, 'crit');
-    pushToast({ title: `🚨 Awaria: ${v.name}`, desc: `Wypadło ${nf(v.maxCap)} MW z sieci. Napraw blok albo uzupełnij moc innymi elektrowniami.`, kind: 'crit', actionLabel: `Napraw (${REPAIR_COST} mln)`, onAction: () => window.repairPlant(v.id), ttl: 45 });
+    pushToast({ title: `🚨 Awaria: ${v.name}`, desc: `Wypadło ${nf(v.maxCap)} MW z sieci. Napraw blok albo uzupełnij moc innymi elektrowniami.`, kind: 'crit', actionLabel: `Napraw (${REPAIR_COST} mln)`, onAction: () => window.repairPlant(v.id), ttl: 65 });
     playTone(220, 0.22, 'sawtooth', 0.06);
   }
 
@@ -1051,7 +1096,7 @@
     const ttl = M().reqTtl;
     state.entsoRequests.push({ id: 'req_' + Date.now() + Math.floor(Math.random() * 1000), linkId: link.id, kind: pick.kind, title: pick.title, mw: pick.mw, reward: pick.reward, desc: pick.desc, ttl });
     addLog(pick.title, 'warn');
-    pushToast({ title: pick.title, desc: pick.desc, kind: 'warn', actionLabel: pick.btn, onAction: pick.fn, ttl: 35 });
+    pushToast({ title: pick.title, desc: pick.desc, kind: 'warn', actionLabel: pick.btn, onAction: pick.fn, ttl: 55 });
     playTone(780, 0.12, 'triangle', 0.05);
   }
   function resolveRequests() {
@@ -1068,7 +1113,7 @@
         state.reputation = Math.min(100, state.reputation + 4);
         state.stats.helped++; state.prog.helped++;
         addLog(`Pomoc zaliczona! Premia +${r.reward} mln zł.`, 'good');
-        pushToast({ title: `✅ Premia +${r.reward} mln zł`, desc: 'Sąsiedzi dziękują za współpracę.', kind: 'good', ttl: 8 });
+        pushToast({ title: `✅ Premia +${r.reward} mln zł`, desc: 'Sąsiedzi dziękują za współpracę.', kind: 'good', ttl: 28 });
         playTone(880, 0.14);
         state.entsoRequests.splice(i, 1);
       } else if (r.ttl <= 0) {
@@ -1113,7 +1158,7 @@
       state.done.push(m.id);
       state.budget = +(state.budget + m.reward).toFixed(1);
       addLog(`🎯 Cel wykonany: ${m.title} (+${m.reward} mln zł)`, 'good');
-      pushToast({ title: `🎯 Cel wykonany! +${m.reward} mln zł`, desc: m.title, kind: 'good', ttl: 10 });
+      pushToast({ title: `🎯 Cel wykonany! +${m.reward} mln zł`, desc: m.title, kind: 'good', ttl: 30 });
       playTone(900, 0.18);
     }
   }
@@ -1130,7 +1175,7 @@
       if (!state.ach[a.id] && a.test()) {
         state.ach[a.id] = true;
         addLog(`🏅 Osiągnięcie: ${a.title}`, 'good');
-        pushToast({ title: `🏅 Osiągnięcie: ${a.title}`, desc: 'Brawo!', kind: 'good', ttl: 8 });
+        pushToast({ title: `🏅 Osiągnięcie: ${a.title}`, desc: 'Brawo!', kind: 'good', ttl: 28 });
       }
     });
   }
@@ -1192,7 +1237,7 @@
     if (state.entsoRequests.length) out.push({ icon: '🌐', text: `Prośba sąsiadów (${state.entsoRequests.length})`, kind: 'amber', desc: 'Sąsiedzi proszą o pomoc. Szczegóły w zakładce „Sąsiedzi" — za pomoc dostajesz premię.' });
     return out;
   }
-  window.explainChip = (i) => { const c = curChips[i]; if (c) { pushToast({ title: `${c.icon} ${c.text}`, desc: c.desc, kind: 'info', ttl: 12 }); playTone(600, 0.04); } };
+  window.explainChip = (i) => { const c = curChips[i]; if (c) { pushToast({ title: `${c.icon} ${c.text}`, desc: c.desc, kind: 'info', ttl: 35 }); playTone(600, 0.04); } };
 
   function updateHud() {
     const day = currentDay();
@@ -1219,7 +1264,6 @@
     hist.push(dev); if (hist.length > 48) hist.shift();
     drawSpark();
 
-    // pasek celu
     const m = currentMission();
     if (m) {
       setText($('mTitle'), `${m.icon} ${m.title}`);
@@ -1264,7 +1308,7 @@
     setText($('spdBtn'), `${speed}×`);
     const a = $('autopilotBtn');
     a.classList.toggle('on', !!(state && state.autoBalance));
-    setText(a, `🤖 Autopilot: ${state && state.autoBalance ? 'WŁ' : 'WYŁ'}`);
+    setText(a, `🤖 Auto: ${state && state.autoBalance ? 'WŁ' : 'WYŁ'}`);
     if (state) {
       setText($('toggleAfrrBtn'), `Auto-korekta: ${state.afrrEnabled ? 'WŁĄCZONA' : 'WYŁĄCZONA'}`);
       setText($('afrrBandVal'), `±${state.afrrBand} MW`);
@@ -1317,10 +1361,10 @@
     if (tabId === 'tabEntso') renderEntsoTab();
     if (tabId === 'tabGoals') renderGoalsTab();
   }
-  function expandSheet() { $('sidePane').classList.remove('collapsed'); setText($('sheetHandle'), '▾ Zwiń panel'); }
+  function expandSheet() { $('sidePane').classList.remove('collapsed'); setText($('sheetHandle'), '▾ Zwiń panel sterowania'); }
   $('sheetHandle').onclick = () => {
     const sp = $('sidePane'); sp.classList.toggle('collapsed');
-    setText($('sheetHandle'), sp.classList.contains('collapsed') ? '▴ Rozwiń panel' : '▾ Zwiń panel');
+    setText($('sheetHandle'), sp.classList.contains('collapsed') ? '▴ Rozwiń panel sterowania' : '▾ Zwiń panel sterowania');
   };
   document.querySelectorAll('.tab-btn').forEach(btn => { btn.onclick = () => { switchTab(btn.dataset.tab); playTone(600, 0.03); }; });
   $('missionStrip').onclick = () => switchTab('tabGoals');
@@ -1403,7 +1447,6 @@
     }
   }
 
-  // lista obiektów (dostępność + wygoda na telefonie)
   let objSig = '';
   function renderObjectList() {
     const list = $('objectList');
@@ -1456,7 +1499,7 @@
     if (b.id === 'nuclear') state.prog.nuclearBuilt++;
     const names = nearest.map(n => n.name).join(' i ');
     addLog(`Wybudowano ${np.name} (+${b.cap} MW), podłączono do: ${names}.`, 'good');
-    pushToast({ title: `🏗️ Nowy obiekt: ${np.name}`, desc: `Podłączono liniami 400 kV do: ${names}.`, kind: 'good', ttl: 9 });
+    pushToast({ title: `🏗️ Nowy obiekt: ${np.name}`, desc: `Podłączono liniami 400 kV do: ${names}.`, kind: 'good', ttl: 30 });
     floatAt(np, `+${b.cap} MW`, '#34d399');
     playTone(740, 0.14);
     selectedEntity = { kind: 'plant', id: np.id }; inspSig = ''; objSig = '';
@@ -1511,9 +1554,9 @@
   $('actGasOn').onclick = () => quickGas();
   $('actRepairAll').onclick = () => {
     const f = state.plants.filter(p => p.fault);
-    if (!f.length) { pushToast({ title: '✅ Brak awarii', desc: 'Wszystkie elektrownie są sprawne.', kind: 'good', ttl: 5 }); return; }
+    if (!f.length) { pushToast({ title: '✅ Brak awarii', desc: 'Wszystkie elektrownie są sprawne.', kind: 'good', ttl: 28 }); return; }
     const cost = f.length * REPAIR_COST;
-    if (state.budget < cost) { pushToast({ title: '⚠️ Za mało środków', desc: `Potrzebujesz ${cost} mln zł.`, kind: 'warn', ttl: 6 }); return; }
+    if (state.budget < cost) { pushToast({ title: '⚠️ Za mało środków', desc: `Potrzebujesz ${cost} mln zł.`, kind: 'warn', ttl: 35 }); return; }
     state.budget = +(state.budget - cost).toFixed(1); f.forEach(p => p.fault = false);
     addLog(`Naprawiono wszystkie awarie (${f.length}) za ${cost} mln zł.`, 'good'); playTone(680, 0.1);
     inspSig = ''; renderInspector(); updateAdvisor();
@@ -1537,7 +1580,7 @@
     if (!state) return;
     state.autoBalance = !state.autoBalance; updateControlButtons();
     addLog(`Autopilot: ${state.autoBalance ? 'WŁĄCZONY' : 'WYŁĄCZONY'}.`);
-    pushToast({ title: `🤖 Autopilot ${state.autoBalance ? 'włączony' : 'wyłączony'}`, desc: state.autoBalance ? 'Sam dobiera moc gazu i węgla oraz ładuje magazyny. Awarie, budowa i sąsiedzi nadal zależą od Ciebie.' : 'Sterujesz sam.', kind: 'info', ttl: 7 });
+    pushToast({ title: `🤖 Autopilot ${state.autoBalance ? 'włączony' : 'wyłączony'}`, desc: state.autoBalance ? 'Sam dobiera moc gazu i węgla oraz ładuje magazyny. Awarie, budowa i sąsiedzi nadal zależą od Ciebie.' : 'Sterujesz sam.', kind: 'info', ttl: 32 });
   };
   $('menuBtn').onclick = () => window.openMenu();
   $('setSound').onclick = () => { settings.sound = !settings.sound; saveSettings(); applySettings(); playTone(600, 0.06); };
@@ -1550,12 +1593,12 @@
     if (e.key === 'Escape' && $('menuModal').style.display !== 'none') closeMenu();
   });
 
-  // ---------- MAPA ----------
+  // ---------- MAPA (DOPASOWANA + CZYTELNE ETYKIETY Z ODPYCHANIEM) ----------
   const canvas = $('mapCanvas');
   const ctx = canvas.getContext('2d');
   let hitTargets = [];
   let dashOffset = 0;
-  const ASPECT = 1.1;
+  const BASE_ASPECT = 1.1;
 
   function shapePath(type, x, y, r) {
     ctx.beginPath();
@@ -1567,6 +1610,10 @@
     else { for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i - Math.PI / 2; const px = x + Math.cos(a) * r * 1.1, py = y + Math.sin(a) * r * 1.1; if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); } ctx.closePath(); }
   }
 
+  function rectsOverlap(a, b) {
+    return !(a.x + a.w < b.x || a.x > b.x + b.w || a.y + a.h < b.y || a.y > b.y + b.h);
+  }
+
   function drawMap(ts) {
     if (!state) return;
     const rect = canvas.parentElement.getBoundingClientRect();
@@ -1575,10 +1622,23 @@
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const W = rect.width, H = rect.height;
-    const bw = Math.min(W, H * ASPECT), bh = bw / ASPECT;
+
+    // Dopasowanie mapy tak, aby wypełniała kadr bez marnowania dużej przestrzeni na telefonie ani szerokim ekranie
+    const ratio = W / Math.max(1, H);
+    let bw, bh;
+    if (ratio >= BASE_ASPECT) {
+      bh = H;
+      bw = Math.min(W, bh * Math.min(ratio, 1.38));
+    } else {
+      bw = W;
+      bh = Math.min(H, bw / Math.max(ratio, 0.78));
+    }
     const ox = (W - bw) / 2, oy = (H - bh) / 2;
     const toPx = (nx, ny) => [ox + nx * bw, oy + ny * bh];
-    const fs = Math.max(10, Math.min(13, bw / 52));
+    const minDim = Math.min(bw, bh);
+    const fs = Math.max(10.5, Math.min(13.5, minDim / 34));
+    const iconR = Math.max(8.5, Math.min(11.5, minDim / 38));
+    const hitPad = isTouch() ? 10 : 0;
     const pulse = settings.calm ? 1 : (Math.sin((ts || 0) / 280) + 1) / 2;
 
     ctx.fillStyle = '#05090f'; ctx.fillRect(0, 0, W, H);
@@ -1590,28 +1650,28 @@
     for (let y = oy; y < oy + bh; y += 36) { ctx.beginPath(); ctx.moveTo(ox, y); ctx.lineTo(ox + bw, y); ctx.stroke(); }
 
     ctx.save(); const [sx, sy] = toPx(0.39, 0.14); ctx.translate(sx, sy); ctx.rotate(-0.18);
-    ctx.font = `italic bold ${fs}px system-ui, sans-serif`; ctx.fillStyle = 'rgba(125,211,252,.45)'; ctx.textAlign = 'center'; ctx.fillText('MORZE BAŁTYCKIE', 0, 0); ctx.restore();
+    ctx.font = `italic bold ${Math.max(9.5, fs * 0.95)}px system-ui, sans-serif`; ctx.fillStyle = 'rgba(125,211,252,.45)'; ctx.textAlign = 'center'; ctx.fillText('MORZE BAŁTYCKIE', 0, 0); ctx.restore();
 
     NEIGHBOR_REGIONS.forEach(nb => {
       ctx.beginPath();
       nb.pts.forEach(([nx, ny], i) => { const [px, py] = toPx(nx, ny); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
       ctx.closePath(); ctx.fillStyle = nb.fill; ctx.fill(); ctx.strokeStyle = nb.stroke; ctx.lineWidth = 1.5; ctx.stroke();
       const [lx, ly] = toPx(nb.lx, nb.ly);
-      ctx.font = `bold ${fs}px system-ui, sans-serif`; ctx.fillStyle = 'rgba(226,232,240,.7)'; ctx.textAlign = 'center'; ctx.fillText(nb.name, lx, ly);
+      ctx.font = `bold ${Math.max(9.5, fs * 0.92)}px system-ui, sans-serif`; ctx.fillStyle = 'rgba(226,232,240,.72)'; ctx.textAlign = 'center'; ctx.fillText(nb.name, lx, ly);
     });
 
     // Polska — kolor obrysu i poświata zależą od częstotliwości
     const dev = state.freq - 50, ad = Math.abs(dev);
     const edge = ad < 0.08 ? '#34d399' : (ad < 0.25 ? '#fbbf24' : '#f87171');
-    const tint = ad < 0.08 ? null : (dev < 0 ? 'rgba(248,113,113,.10)' : 'rgba(56,189,248,.10)');
+    const tint = ad < 0.08 ? null : (dev < 0 ? 'rgba(248,113,113,.11)' : 'rgba(56,189,248,.11)');
     const poly = () => { ctx.beginPath(); PL_BORDER.forEach(([nx, ny], i) => { const [px, py] = toPx(nx, ny); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }); ctx.closePath(); };
     ctx.save(); poly(); ctx.shadowColor = edge; ctx.shadowBlur = 18; ctx.fillStyle = '#1b2838'; ctx.fill(); ctx.restore();
     if (tint) { poly(); ctx.fillStyle = tint; ctx.fill(); }
     poly(); ctx.strokeStyle = edge; ctx.lineWidth = 2.6; ctx.stroke();
     const [cx, cy] = toPx(0.49, 0.54);
-    ctx.fillStyle = 'rgba(251,146,60,.13)'; ctx.font = `900 ${bw / 17}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.fillText('POLSKA', cx, cy);
+    ctx.fillStyle = 'rgba(251,146,60,.14)'; ctx.font = `900 ${Math.max(20, Math.min(bw, bh) / 11)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.fillText('POLSKA', cx, cy);
 
-    ctx.strokeStyle = 'rgba(56,189,248,.22)'; ctx.lineWidth = 1.6;
+    ctx.strokeStyle = 'rgba(56,189,248,.24)'; ctx.lineWidth = 1.6;
     RIVERS.forEach(riv => { ctx.beginPath(); riv.forEach(([nx, ny], i) => { const [px, py] = toPx(nx, ny); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }); ctx.stroke(); });
 
     // linie 400 kV
@@ -1620,11 +1680,13 @@
       if (!a || !b) return;
       const [x1, y1] = toPx(a.x, a.y), [x2, y2] = toPx(b.x, b.y);
       const isNew = idx >= BASE_LINES.length;
-      ctx.strokeStyle = isNew ? 'rgba(251,146,60,.72)' : 'rgba(239,68,68,.45)'; ctx.lineWidth = isNew ? 2.4 : 2;
+      ctx.strokeStyle = isNew ? 'rgba(251,146,60,.75)' : 'rgba(239,68,68,.48)'; ctx.lineWidth = isNew ? 2.4 : 2;
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     });
 
     hitTargets = [];
+    const placedLabels = [];
+
     // łącza zagraniczne
     state.links.forEach(l => {
       const [px, py] = toPx(l.x, l.y);
@@ -1633,47 +1695,91 @@
         const [ax, ay] = toPx(anchor.x, anchor.y);
         ctx.save(); ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(px, py);
         if (l.flowMw !== 0) { ctx.strokeStyle = l.flowMw > 0 ? '#fbbf24' : '#38bdf8'; ctx.lineWidth = 2.6; ctx.setLineDash([7, 5]); ctx.lineDashOffset = l.flowMw > 0 ? -dashOffset : dashOffset; }
-        else { ctx.strokeStyle = 'rgba(125,211,252,.65)'; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]); }
+        else { ctx.strokeStyle = 'rgba(125,211,252,.68)'; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]); }
         ctx.stroke(); ctx.restore();
       }
-      hitTargets.push({ kind: 'link', id: l.id, x: px, y: py, r: 34 });
+      const bwid = Math.max(54, fs * 5.8), bhei = Math.max(26, fs * 2.55);
+      hitTargets.push({ kind: 'link', id: l.id, x: px, y: py, r: Math.max(bwid * 0.55, 28) + hitPad });
       const sel = selectedEntity && selectedEntity.kind === 'link' && selectedEntity.id === l.id;
-      const bwid = fs * 6.4, bhei = fs * 2.7;
       ctx.fillStyle = l.flowMw > 0 ? '#78350f' : (l.flowMw < 0 ? '#0c4a6e' : '#0f172a');
-      ctx.strokeStyle = sel ? '#fff' : (l.flowMw > 0 ? '#fbbf24' : '#38bdf8'); ctx.lineWidth = sel ? 2.5 : 1.5;
-      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(px - bwid / 2, py - bhei / 2, bwid, bhei, 5); else ctx.rect(px - bwid / 2, py - bhei / 2, bwid, bhei); ctx.fill(); ctx.stroke();
-      ctx.textAlign = 'center'; ctx.fillStyle = '#f8fafc'; ctx.font = `bold ${fs * 0.85}px monospace`; ctx.fillText(l.code, px, py - fs * 0.15);
-      ctx.fillStyle = l.flowMw > 0 ? '#fcd34d' : (l.flowMw < 0 ? '#7dd3fc' : '#a9b8cb'); ctx.font = `bold ${fs * 0.8}px monospace`;
-      ctx.fillText(l.flowMw === 0 ? '0 MW' : (l.flowMw > 0 ? `WYŚL ${l.flowMw}` : `KUP ${-l.flowMw}`), px, py + fs * 0.95);
+      ctx.strokeStyle = sel ? '#fff' : (l.flowMw > 0 ? '#fbbf24' : '#38bdf8'); ctx.lineWidth = sel ? 2.6 : 1.6;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(px - bwid / 2, py - bhei / 2, bwid, bhei, 6); else ctx.rect(px - bwid / 2, py - bhei / 2, bwid, bhei); ctx.fill(); ctx.stroke();
+      placedLabels.push({ x: px - bwid / 2 - 2, y: py - bhei / 2 - 2, w: bwid + 4, h: bhei + 4 });
+      ctx.textAlign = 'center'; ctx.fillStyle = '#f8fafc'; ctx.font = `bold ${Math.max(9.5, fs * 0.84)}px monospace`; ctx.fillText(l.code, px, py - fs * 0.14);
+      ctx.fillStyle = l.flowMw > 0 ? '#fcd34d' : (l.flowMw < 0 ? '#7dd3fc' : '#cbd5e1'); ctx.font = `bold ${Math.max(9, fs * 0.78)}px monospace`;
+      ctx.fillText(l.flowMw === 0 ? '0 MW' : (l.flowMw > 0 ? `WYŚL ${l.flowMw}` : `KUP ${-l.flowMw}`), px, py + fs * 0.92);
     });
 
     // sloty [+]
     state.slots.filter(s => !s.built).forEach(s => {
       const [px, py] = toPx(s.x, s.y);
-      hitTargets.push({ kind: 'slot', id: s.id, x: px, y: py, r: 24 });
+      hitTargets.push({ kind: 'slot', id: s.id, x: px, y: py, r: 22 + hitPad });
       const sel = selectedEntity && selectedEntity.kind === 'slot' && selectedEntity.id === s.id;
-      ctx.fillStyle = sel ? '#0284c7' : '#0f172a'; ctx.strokeStyle = sel ? '#fff' : '#38bdf8'; ctx.setLineDash([3, 2]); ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = sel ? '#0284c7' : '#0f172a'; ctx.strokeStyle = sel ? '#fff' : '#38bdf8'; ctx.setLineDash([3, 2]); ctx.lineWidth = 1.7;
+      ctx.beginPath(); ctx.arc(px, py, 11.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('+', px, py + 5);
     });
 
-    // elektrownie
-    const showMw = bw > 520;
-    state.plants.forEach(p => {
+    // elektrownie — znaki + odpychane etykiety
+    const showMw = bw > 440;
+    const plantDraws = state.plants.map(p => {
       const [px, py] = toPx(p.x, p.y);
-      hitTargets.push({ kind: 'plant', id: p.id, x: px, y: py, r: 26 });
+      return { p, px, py };
+    });
+
+    plantDraws.forEach(({ p, px, py }) => {
+      hitTargets.push({ kind: 'plant', id: p.id, x: px, y: py, r: iconR + 14 + hitPad });
       const sel = selectedEntity && selectedEntity.kind === 'plant' && selectedEntity.id === p.id;
       const col = p.fault ? '#ef4444' : (!p.online ? '#64748b' : COLORS[p.type]);
-      const r = 10;
-      shapePath(p.type, px, py, r + 2); ctx.fillStyle = '#09111c'; ctx.fill(); ctx.strokeStyle = sel ? '#fff' : col; ctx.lineWidth = sel ? 3 : 2; ctx.stroke();
+      shapePath(p.type, px, py, iconR + 2); ctx.fillStyle = '#09111c'; ctx.fill(); ctx.strokeStyle = sel ? '#fff' : col; ctx.lineWidth = sel ? 3 : 2.1; ctx.stroke();
       const load = p.fault || !p.online ? 0 : Math.min(1, Math.abs(p.currentMw) / (p.maxCap || 1));
-      shapePath(p.type, px, py, r - 3); ctx.globalAlpha = 0.25 + 0.75 * load; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = 1;
-      if (p.fault) { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('!', px + 14, py - 8); }
+      shapePath(p.type, px, py, iconR - 2.5); ctx.globalAlpha = 0.28 + 0.72 * load; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = 1;
+      if (p.fault) {
+        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('!', px + iconR + 5, py - iconR + 2);
+      }
+    });
+
+    plantDraws.forEach(({ p, px, py }) => {
+      const sel = selectedEntity && selectedEntity.kind === 'plant' && selectedEntity.id === p.id;
       const label = (showMw || sel) ? `${p.short} ${nf(Math.abs(p.currentMw))}` : p.short;
       ctx.font = `bold ${fs}px system-ui, sans-serif`;
-      const tw = ctx.measureText(label).width + 8;
-      ctx.fillStyle = 'rgba(8,13,20,.82)'; ctx.fillRect(px - tw / 2, py + 13, tw, fs + 4);
-      ctx.fillStyle = p.fault ? '#fca5a5' : '#e8eef6'; ctx.textAlign = 'center'; ctx.fillText(label, px, py + 13 + fs);
+      const tw = Math.ceil(ctx.measureText(label).width) + 10;
+      const th = Math.ceil(fs + 5);
+
+      const candidates = [
+        [px - tw / 2, py + iconR + 4],
+        [px - tw / 2, py - iconR - th - 4],
+        [px + iconR + 5, py - th / 2],
+        [px - tw - iconR - 5, py - th / 2],
+        [px - tw / 2, py + iconR + th + 6],
+        [px - tw / 2, py - iconR - th * 2 - 6]
+      ];
+      let bestBox = { x: Math.max(ox + 2, Math.min(ox + bw - tw - 2, px - tw / 2)), y: Math.max(oy + 2, Math.min(oy + bh - th - 2, py + iconR + 4)), w: tw, h: th };
+      for (const [cx0, cy0] of candidates) {
+        const bx = Math.max(ox + 2, Math.min(ox + bw - tw - 2, cx0));
+        const by = Math.max(oy + 2, Math.min(oy + bh - th - 2, cy0));
+        const cand = { x: bx, y: by, w: tw, h: th };
+        if (!placedLabels.some(r => rectsOverlap(cand, r))) {
+          bestBox = cand;
+          break;
+        }
+      }
+      placedLabels.push(bestBox);
+
+      ctx.fillStyle = sel ? 'rgba(14, 116, 144, .92)' : 'rgba(7, 12, 20, .88)';
+      ctx.strokeStyle = sel ? '#7dd3fc' : (p.fault ? 'rgba(248,113,113,.65)' : 'rgba(148,163,184,.25)');
+      ctx.lineWidth = sel ? 1.5 : 1;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(bestBox.x, bestBox.y, bestBox.w, bestBox.h, 4);
+      else ctx.rect(bestBox.x, bestBox.y, bestBox.w, bestBox.h);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = p.fault ? '#fca5a5' : '#f1f5f9';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, bestBox.x + bestBox.w / 2, bestBox.y + bestBox.h / 2 + 0.5);
+      ctx.textBaseline = 'alphabetic';
     });
 
     // podświetlenie podpowiedzi
@@ -1683,18 +1789,18 @@
       else if (advHl.kind === 'slot') e = state.slots.find(s => s.id === advHl.id && !s.built);
       if (e) {
         const [hx, hy] = toPx(e.x, e.y);
-        ctx.strokeStyle = `rgba(251,191,36,${0.55 + 0.45 * pulse})`; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(hx, hy, 19 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = `rgba(251,191,36,${0.6 + 0.4 * pulse})`; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(hx, hy, 20 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
       }
     }
 
     // unoszące się napisy
     const now = performance.now();
-    floaters = floaters.filter(f => now - f.t0 < 1800);
+    floaters = floaters.filter(f => now - f.t0 < 1900);
     floaters.forEach(f => {
-      const age = (now - f.t0) / 1800; const [fx, fy] = toPx(f.x, f.y);
+      const age = (now - f.t0) / 1900; const [fx, fy] = toPx(f.x, f.y);
       ctx.globalAlpha = 1 - age; ctx.fillStyle = f.color; ctx.font = `800 ${fs + 3}px system-ui, sans-serif`; ctx.textAlign = 'center';
-      ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.lineWidth = 3; ctx.strokeText(f.text, fx, fy - 18 - age * 34); ctx.fillText(f.text, fx, fy - 18 - age * 34); ctx.globalAlpha = 1;
+      ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.lineWidth = 3.2; ctx.strokeText(f.text, fx, fy - 18 - age * 34); ctx.fillText(f.text, fx, fy - 18 - age * 34); ctx.globalAlpha = 1;
     });
     ctx.restore();
     ctx.strokeStyle = '#26394f'; ctx.lineWidth = 1; ctx.strokeRect(ox + .5, oy + .5, bw - 1, bh - 1);
@@ -1713,7 +1819,6 @@
   function renderAll() {
     applySettings(); updateControlButtons();
     entsoBuilt = false; objSig = '';
-    const mc = M();
     last = { demand: getDemandMw(), gen: state.plants.reduce((a, p) => a + p.currentMw, 0), net: 0, resGen: 0, fuel: 0, corr: 0, reserve: 0 };
     updateHud(); updateAdvisor();
     switchTab('tabNode'); renderBuildTab(); renderEntsoTab(); renderGoalsTab();
@@ -1743,3 +1848,4 @@
 </script>
 </body>
 </html>
+```[cite: 14]
