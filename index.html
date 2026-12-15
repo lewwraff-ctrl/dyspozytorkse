@@ -507,6 +507,7 @@
       <button class="btn" onclick="saveGame(false)">💾 Zapisz grę</button>
       <button class="btn btn-red" onclick="resetToMenu()">Nowa gra / menu</button>
     </div>
+    <button class="btn" id="copyReportBtn" onclick="copyDebugReport()">📋 Kopiuj raport stanu gry (dla autora)</button>
     <button class="btn btn-primary" onclick="closeMenu()">▶ Wracam do gry</button>
     <div class="disclaimer-box"><b>Nota prawna:</b> © 2026 lewwraff-ctrl — wszelkie prawa zastrzeżone. Kopiowanie, rozpowszechnianie lub modyfikowanie kodu i układu projektu bez zgody autora jest zabronione. Postęp gry zapisuje się lokalnie w przeglądarce (localStorage). Gra zatrzymuje się, gdy karta przeglądarki jest w tle.</div>
   </div>
@@ -536,7 +537,7 @@
 <script>
 (() => {
   'use strict';
-  const SAVE_KEY = 'kse_sim_save_v7';
+  const SAVE_KEY = 'kse_sim_save_v8';
   const SET_KEY = 'kse_sim_settings_v1';
   const $ = (id) => document.getElementById(id);
   const REPAIR_COST = 35;
@@ -1069,6 +1070,30 @@
   window.openMenu = () => { menuPrevPaused = paused; paused = true; applySettings(); $('menuModal').style.display = 'flex'; updateControlButtons(); };
   window.closeMenu = () => { $('menuModal').style.display = 'none'; paused = menuPrevPaused; updateControlButtons(); };
   window.closeReport = () => { $('reportModal').style.display = 'none'; paused = false; updateControlButtons(); };
+  window.copyDebugReport = () => {
+    if (!state) return;
+    const hh = String(Math.floor((state.minute % 1440) / 60)).padStart(2, '0');
+    const mm = String(Math.floor(state.minute % 60)).padStart(2, '0');
+    const faults = state.plants.filter(p => p.fault).map(p => p.short).join(', ') || 'brak';
+    const logs = (state.logs || []).slice(0, 5).map(l => '  - ' + l.text).join('\n');
+    const txt = [
+      `=== KSE RAPORT TESTERA ===`,
+      `Tryb: ${state.mode} | Doba: ${currentDay()} (${hh}:${mm}) | Auto: ${state.autoBalance ? 'WŁ' : 'WYŁ'}`,
+      `Częstotliwość: ${fmtHz(state.freq)} Hz (ACE: ${state.ace} MW) | Budżet: ${nf(state.budget)} mln zł | Zaufanie: ${Math.round(state.reputation)}%`,
+      `Bilans: Zużycie ${nf(last.demand)} MW | Produkcja ${nf(last.gen)} MW | Wymiana ${last.net} MW | Wolna moc ${nf(last.reserve)} MW`,
+      `Awarie: ${faults} | Blackouty: ${state.blackouts}`,
+      `Ostatnie zdarzenia:\n${logs}`
+    ].join('\n');
+    const doneUi = () => {
+      const b = $('copyReportBtn');
+      if (b) { setText(b, '✅ Skopiowano raport do schowka!'); setTimeout(() => setText(b, '📋 Kopiuj raport stanu gry (dla autora)'), 2500); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(doneUi).catch(() => { prompt('Skopiuj raport ręcznie (Ctrl+C):', txt); });
+    } else {
+      prompt('Skopiuj raport ręcznie (Ctrl+C):', txt);
+    }
+  };
 
   
   function advanceTour() {
@@ -1603,7 +1628,7 @@
     else word = dev < 0 ? '⚠ ALARM: brakuje prądu!' : '⚠ ALARM: za dużo prądu!';
     setText($('freqWord'), word); $('freqWord').style.color = color;
     $('needle').style.left = Math.max(2, Math.min(98, 50 + dev / 0.6 * 50)) + '%';
-    setText($('balLine'), `Zużycie ${nf(last.demand)} MW · Produkcja ${nf(last.gen)} MW · Wolna moc ${nf(last.reserve)} MW${last.net ? ` · Wymiana ${last.net > 0 ? '+' : ''}${nf(last.net)}` : ''}`);
+    setText($('balLine'), `Zużycie ${nf(last.demand)} MW · Produkcja ${nf(last.gen)} MW${last.net ? ` · Wymiana ${last.net > 0 ? '+' : ''}${nf(last.net)} MW` : ''}`);
 
     // Podział generacji według źródeł i pełna dostępna moc
     const byType = { coal: 0, gas: 0, wind: 0, solar: 0, nuclear: 0, bess: 0 };
@@ -2123,12 +2148,19 @@
       }
     });
 
+    const fmtMapNum = (v) => {
+      const a = Math.abs(v);
+      const sign = v < 0 ? '−' : '';
+      return a >= 1000 ? `${sign}${(a / 1000).toFixed(1).replace('.', ',')}G` : `${sign}${Math.round(a)}`;
+    };
+
     plantDraws.forEach(({ p, px, py }) => {
       const sel = selectedEntity && selectedEntity.kind === 'plant' && selectedEntity.id === p.id;
-      const curVal = p.fault ? 'AWARIA' : (p.type === 'bess' && p.currentMw < 0 ? `−${nf(-p.currentMw)}` : nf(p.currentMw));
-      const mwTxt = p.fault ? 'AWARIA' : (showMaxOnMap ? `${curVal}/${nf(p.maxCap)}` : `${curVal} MW`);
+      const curVal = p.fault ? 'AWARIA' : fmtMapNum(p.currentMw);
+      const mwTxt = p.fault ? 'AWARIA' : (showMaxOnMap ? `${curVal}/${fmtMapNum(p.maxCap)}` : `${curVal}`);
       const label = (showMw || sel) ? `${p.short} ${mwTxt}` : p.short;
-      ctx.font = `bold ${fs}px system-ui, sans-serif`;
+      const labelFs = showMaxOnMap ? Math.max(9.5, fs - 1) : fs;
+      ctx.font = `bold ${labelFs}px system-ui, sans-serif`;
       const tw = Math.ceil(ctx.measureText(label).width) + 10;
       const th = Math.ceil(fs + 5);
 
