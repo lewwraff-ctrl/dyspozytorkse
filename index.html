@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <!--
   Projekt: KSE: Dyspozytornia Mocy (Symulator Systemu Elektroenergetycznego)
   Autor: lewwraff-ctrl (2026)
@@ -9,599 +10,419 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>KSE: Dyspozytornia Mocy — Symulator Systemu Elektroenergetycznego</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KSE: Dyspozytornia Mocy</title>
 <style>
   :root {
-    --bg: #080d14;
-    --panel: #0f1722;
-    --panel2: #15202e;
-    --border: #223349;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --green: #22c55e;
-    --amber: #f59e0b;
-    --red: #ef4444;
-    --purple: #a855f7;
-    --nixie: #ff7b00;
+    --bg: #070c13; --panel: #0e1621; --panel2: #142030; --border: #26394f;
+    --text: #e8eef6; --muted: #a9b8cb; --accent: #38bdf8;
+    --green: #34d399; --amber: #fbbf24; --red: #f87171; --purple: #c084fc;
     --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   }
+  html { font-size: 15px; }
+  html.big { font-size: 18px; }
+  html.calm *, html.calm *::before, html.calm *::after { animation: none !important; transition: none !important; }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    width: 100%; height: 100%; background: var(--bg); color: var(--text);
-    font-family: var(--font-sans); overflow: hidden; user-select: none;
-  }
-  #app {
-    display: flex; flex-direction: column; width: 100%; height: 100%;
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: env(safe-area-inset-bottom);
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
-  }
+  html, body { width: 100%; height: 100%; background: var(--bg); color: var(--text); font-family: var(--font-sans); overflow: hidden; }
+  button { font-family: inherit; color: inherit; }
+  button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  #app { display: flex; flex-direction: column; width: 100%; height: 100%; height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 
-  /* TOP BAR */
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between;
-    background: var(--panel); border-bottom: 1px solid var(--border);
-    padding: 6px 10px; gap: 8px; flex-wrap: wrap; z-index: 10;
-  }
-  .brand { display: flex; align-items: center; gap: 8px; }
-  .brand-badge {
-    background: linear-gradient(135deg, #0284c7, #1d4ed8);
-    color: #fff; font-weight: 800; font-size: 11px; padding: 3px 6px;
-    border-radius: 4px; letter-spacing: 0.5px;
-  }
-  .brand-title { font-weight: 700; font-size: 13px; letter-spacing: 0.3px; }
-  .clock-box {
-    font-family: var(--font-mono); font-size: 12px; color: var(--accent);
-    background: #09111c; border: 1px solid var(--border); padding: 3px 8px; border-radius: 4px;
-  }
-
-  .telemetry-strip {
-    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-  }
-  .tel-card {
-    background: #09111c; border: 1px solid var(--border); border-radius: 5px;
-    padding: 3px 8px; display: flex; flex-direction: column; min-width: 78px;
-  }
-  .tel-label { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-  .tel-val { font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
-  .tel-sub { font-size: 9px; color: var(--muted); }
-  .nixie-box {
-    background: #140b05; border: 1px solid #572b09; border-radius: 5px;
-    padding: 3px 8px; display: flex; flex-direction: column;
-  }
-  .nixie-val {
-    font-family: var(--font-mono); font-size: 14px; font-weight: 800;
-    color: var(--nixie); text-shadow: 0 0 8px rgba(255,123,0,0.75);
-    letter-spacing: 1px;
-  }
-
-  .controls-strip { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-  .btn-sm {
-    background: var(--panel2); border: 1px solid var(--border); color: var(--text);
-    font-size: 11px; font-weight: 600; padding: 5px 8px; border-radius: 4px;
-    cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; gap: 4px;
-  }
+  /* HUD */
+  .hud { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; background: var(--panel); border-bottom: 1px solid var(--border); padding: .4rem .6rem; }
+  .hud-left { display: flex; align-items: center; gap: .5rem; }
+  .brand-badge { background: linear-gradient(135deg, #0284c7, #1d4ed8); color: #fff; font-weight: 800; font-size: .75rem; padding: .25rem .45rem; border-radius: 5px; letter-spacing: .5px; }
+  .clock { display: flex; flex-direction: column; line-height: 1.15; font-family: var(--font-mono); }
+  .clock b { font-size: .85rem; } .clock span { font-size: .8rem; color: var(--accent); }
+  .gauge-block { flex: 1; min-width: 260px; display: grid; grid-template-columns: 1fr auto; gap: .15rem .7rem; align-items: center; }
+  .g-main { min-width: 0; }
+  .g-top { display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; }
+  .freq-num { font-family: var(--font-mono); font-size: 1.8rem; font-weight: 800; line-height: 1; }
+  .freq-unit { font-size: .8rem; color: var(--muted); }
+  .freq-word { font-size: .85rem; font-weight: 700; }
+  .gauge { position: relative; height: .7rem; border-radius: .4rem; margin: .35rem 0 .2rem;
+    background: linear-gradient(90deg, #7f1d1d 0 29%, #92650a 29% 43%, #166534 43% 57%, #92650a 57% 71%, #7f1d1d 71% 100%); }
+  .needle { position: absolute; top: -4px; width: 5px; height: calc(100% + 8px); background: #fff; border-radius: 3px; left: 50%; transform: translateX(-50%); transition: left .5s ease; box-shadow: 0 0 6px rgba(0,0,0,.8); }
+  .bal-line { font-size: .75rem; color: var(--muted); }
+  #spark { width: 120px; height: 46px; background: #09111c; border: 1px solid var(--border); border-radius: 6px; grid-row: 1 / span 2; grid-column: 2; }
+  .hud-money { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+  .hud-money .lbl { font-size: .65rem; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+  .hud-money b { font-family: var(--font-mono); font-size: 1.05rem; color: #fde047; }
+  .hud-money .sub { font-size: .7rem; font-family: var(--font-mono); }
+  .hud-ctrl { display: flex; gap: .3rem; align-items: center; }
+  .btn-sm { background: var(--panel2); border: 1px solid var(--border); font-size: .8rem; font-weight: 700; padding: .35rem .6rem; border-radius: 6px; cursor: pointer; min-height: 36px; min-width: 38px; }
   .btn-sm:hover { border-color: var(--accent); }
-  .btn-sm.active { background: #0c4a6e; border-color: var(--accent); color: #fff; }
-  .btn-sm.warn { background: #451a03; border-color: var(--amber); color: #fcd34d; }
-  .btn-sm.help-pulse { background: #064e3b; border-color: #34d399; color: #a7f3d0; }
+  .btn-sm.on { background: #0c4a6e; border-color: var(--accent); color: #fff; }
+  .btn-sm.warn { background: #5b2a04; border-color: var(--amber); color: #fde68a; }
+  @media (pointer: coarse) { .btn-sm, .btn, .tab-btn { min-height: 44px; } }
 
-  /* ANNUNCIATORS (CLICKABLE!) */
-  .annunciators {
-    display: flex; gap: 6px; padding: 5px 10px; background: #070b11;
-    border-bottom: 1px solid var(--border); overflow-x: auto; white-space: nowrap;
-  }
-  .ann {
-    font-family: var(--font-sans); font-size: 10.5px; font-weight: 700;
-    padding: 4px 9px; border-radius: 4px; border: 1px solid #1e293b;
-    background: #0d131d; color: #64748b; cursor: pointer; transition: 0.15s;
-    display: inline-flex; align-items: center; gap: 4px;
-  }
-  .ann:hover { border-color: #475569; color: #cbd5e1; }
-  .ann.on-amber { background: #451a03; border-color: #f59e0b; color: #fde68a; box-shadow: 0 0 8px rgba(245,158,11,0.3); }
-  .ann.on-red { background: #450a0a; border-color: #ef4444; color: #fecaca; box-shadow: 0 0 10px rgba(239,68,68,0.45); animation: pulse 1.1s infinite; }
-  .ann.on-green { background: #052e16; border-color: #22c55e; color: #bbf7d0; }
-  .ann.on-blue { background: #082f49; border-color: #38bdf8; color: #bae6fd; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.68; } }
+  /* MISSION + CHIPS */
+  .mission { display: flex; align-items: center; gap: .6rem; padding: .35rem .7rem; background: #0a1420; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .m-ico { font-size: 1.1rem; }
+  .m-body { flex: 1; min-width: 0; }
+  .m-title { font-size: .85rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-bar { height: 6px; background: #1b2b40; border-radius: 3px; margin-top: .25rem; overflow: hidden; }
+  .m-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #38bdf8, #34d399); transition: width .4s; }
+  .m-day { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); white-space: nowrap; }
+  .chips { display: flex; gap: .4rem; padding: .35rem .7rem; background: #070b11; border-bottom: 1px solid var(--border); overflow-x: auto; white-space: nowrap; min-height: 2.3rem; align-items: center; }
+  .chips-empty { font-size: .8rem; color: var(--muted); }
+  .chip { font-size: .8rem; font-weight: 700; padding: .25rem .6rem; border-radius: 999px; border: 1px solid; cursor: pointer; background: transparent; }
+  .chip.amber { background: #3a2503; border-color: var(--amber); color: #fde68a; }
+  .chip.red { background: #3f0d0d; border-color: var(--red); color: #fecaca; }
+  .chip.blue { background: #082f49; border-color: var(--accent); color: #bae6fd; }
+  .chip.green { background: #052e16; border-color: var(--green); color: #bbf7d0; }
 
-  /* MAIN WORKSPACE */
-  .workspace {
-    display: flex; flex: 1; overflow: hidden; position: relative;
-  }
-  .map-pane {
-    flex: 1.45; position: relative; background: #060b12; overflow: hidden;
-    display: flex; flex-direction: column;
-  }
-  #mapCanvas { width: 100%; height: 100%; display: block; touch-action: manipulation; }
+  /* WORKSPACE */
+  .workspace { display: flex; flex: 1; min-height: 0; position: relative; }
+  .map-pane { flex: 1.5; position: relative; background: #060b12; overflow: hidden; min-width: 0; }
+  #mapCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
+  .event-feed { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; flex-direction: column; gap: 6px; pointer-events: none; z-index: 15; max-width: 480px; }
+  .event-toast { pointer-events: auto; background: rgba(11, 19, 32, .95); border: 1px solid var(--accent); border-left: 5px solid var(--accent); border-radius: 8px; padding: .5rem .65rem; box-shadow: 0 8px 24px rgba(0,0,0,.65); display: flex; align-items: center; justify-content: space-between; gap: .6rem; animation: slideIn .22s ease-out; }
+  .event-toast.warn { border-color: var(--amber); background: rgba(40, 22, 4, .96); }
+  .event-toast.crit { border-color: var(--red); background: rgba(44, 9, 9, .97); }
+  .event-toast.good { border-color: var(--green); background: rgba(6, 36, 20, .96); }
+  .toast-title { font-size: .85rem; font-weight: 800; }
+  .toast-desc { font-size: .78rem; color: #d3dce8; line-height: 1.35; margin-top: .1rem; }
+  .toast-actions { display: flex; align-items: center; gap: .3rem; flex-shrink: 0; }
+  .toast-btn { background: #0284c7; border: 1px solid #38bdf8; color: #fff; font-size: .78rem; font-weight: 700; padding: .4rem .6rem; border-radius: 6px; cursor: pointer; min-height: 34px; }
+  .toast-btn.warn { background: #b45309; border-color: var(--amber); } .toast-btn.crit { background: #b91c1c; border-color: var(--red); } .toast-btn.good { background: #15803d; border-color: var(--green); }
+  .toast-close { background: none; border: none; color: var(--muted); font-size: 1rem; cursor: pointer; padding: .3rem .45rem; min-height: 34px; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  .map-legend { position: absolute; bottom: 6px; left: 6px; right: 6px; background: rgba(10, 16, 26, .9); border: 1px solid var(--border); border-radius: 6px; padding: .3rem .6rem; font-size: .72rem; display: flex; gap: .7rem; pointer-events: none; overflow: hidden; white-space: nowrap; }
+  .leg-item b { font-size: .9rem; margin-right: .15rem; }
 
-  /* CLEAR LIVE EVENT TOASTS ON MAP */
-  .event-feed {
-    position: absolute; top: 10px; left: 10px; right: 10px;
-    display: flex; flex-direction: column; gap: 6px;
-    pointer-events: none; z-index: 15; max-width: 470px;
-  }
-  .event-toast {
-    pointer-events: auto;
-    background: rgba(11, 19, 32, 0.94);
-    border: 1px solid var(--accent);
-    border-left: 5px solid var(--accent);
-    border-radius: 7px; padding: 8px 11px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.65);
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    animation: slideIn 0.22s ease-out;
-  }
-  .event-toast.warn { border-color: var(--amber); border-left-color: var(--amber); background: rgba(34, 18, 5, 0.95); }
-  .event-toast.crit { border-color: var(--red); border-left-color: var(--red); background: rgba(38, 8, 8, 0.96); }
-  .event-toast.good { border-color: var(--green); border-left-color: var(--green); background: rgba(6, 32, 16, 0.95); }
-  .toast-body { display: flex; flex-direction: column; gap: 2px; }
-  .toast-title { font-size: 12px; font-weight: 800; color: #fff; }
-  .toast-desc { font-size: 11px; color: #cbd5e1; line-height: 1.35; }
-  .toast-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-  .toast-btn {
-    background: #0284c7; border: 1px solid #38bdf8; color: #fff;
-    font-size: 11px; font-weight: 700; padding: 5px 8px; border-radius: 4px; cursor: pointer;
-  }
-  .toast-btn.warn { background: #b45309; border-color: #f59e0b; }
-  .toast-btn.crit { background: #b91c1c; border-color: #ef4444; }
-  .toast-close {
-    background: none; border: none; color: #94a3b8; font-size: 14px; cursor: pointer; padding: 2px 5px;
-  }
-  @keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
-
-  .map-legend {
-    position: absolute; bottom: 8px; left: 8px; right: 8px;
-    background: rgba(10, 16, 26, 0.92); border: 1px solid var(--border);
-    border-radius: 6px; padding: 6px 10px; font-size: 10px;
-    display: flex; flex-wrap: wrap; gap: 10px; pointer-events: none;
-    justify-content: space-between; align-items: center;
-  }
-  .leg-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .leg-item { display: flex; align-items: center; gap: 4px; color: var(--text); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-  .line-sample { width: 14px; height: 2px; display: inline-block; }
-
-  .side-pane {
-    flex: 1; max-width: 450px; min-width: 325px; background: var(--panel);
-    border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden;
-  }
-  .tabs {
-    display: flex; background: #09111c; border-bottom: 1px solid var(--border);
-  }
-  .tab-btn {
-    flex: 1; padding: 10px 4px; background: none; border: none; color: var(--muted);
-    font-size: 11px; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent;
-    min-height: 42px;
-  }
-  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(56,189,248,0.06); }
-  .tab-content { flex: 1; overflow-y: auto; padding: 10px; display: none; }
+  /* SIDE PANE */
+  .side-pane { flex: 1; max-width: 460px; min-width: 330px; background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+  .sheet-handle { display: none; width: 100%; background: #0a1420; border: none; border-bottom: 1px solid var(--border); font-size: .75rem; color: var(--muted); padding: .3rem; cursor: pointer; }
+  .tabs { display: flex; background: #09111c; border-bottom: 1px solid var(--border); }
+  .tab-btn { flex: 1; padding: .6rem .2rem; background: none; border: none; color: var(--muted); font-size: .78rem; font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent; min-height: 42px; }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(56,189,248,.07); }
+  .tab-content { flex: 1; overflow-y: auto; padding: .6rem; display: none; min-height: 0; }
   .tab-content.active { display: block; }
 
-  /* HUMAN COACH / ADVISOR BOX */
-  .advisor-card {
-    background: linear-gradient(135deg, rgba(14, 116, 144, 0.25), rgba(15, 23, 42, 0.96));
-    border: 1px solid rgba(56, 189, 248, 0.5);
-    border-radius: 7px; padding: 10px; margin-bottom: 10px;
-  }
-  .advisor-head {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 11px; font-weight: 800; color: #7dd3fc; margin-bottom: 4px;
-    text-transform: uppercase; letter-spacing: 0.4px;
-  }
-  .advisor-msg { font-size: 12.5px; color: #f8fafc; line-height: 1.45; margin-bottom: 8px; }
-  .plain-box {
-    background: rgba(8, 13, 20, 0.72); border-left: 3px solid var(--accent);
-    padding: 7px 9px; border-radius: 4px; font-size: 11.5px; color: #cbd5e1;
-    margin-top: 6px; line-height: 1.42;
-  }
-
-  /* CARDS & CONTROLS */
-  .card {
-    background: var(--panel2); border: 1px solid var(--border); border-radius: 6px;
-    padding: 10px; margin-bottom: 10px;
-  }
-  .card-title {
-    font-size: 12.5px; font-weight: 700; color: var(--accent); margin-bottom: 6px;
-    display: flex; justify-content: space-between; align-items: center; gap: 6px;
-  }
-  .row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 5px; gap: 8px; }
+  .advisor-card { background: linear-gradient(135deg, rgba(14,116,144,.28), rgba(15,23,42,.96)); border: 1px solid rgba(56,189,248,.5); border-radius: 8px; padding: .6rem; margin-bottom: .6rem; }
+  .advisor-head { display: flex; justify-content: space-between; align-items: center; font-size: .72rem; font-weight: 800; color: #7dd3fc; margin-bottom: .25rem; text-transform: uppercase; letter-spacing: .4px; }
+  .advisor-msg { font-size: .88rem; line-height: 1.45; margin-bottom: .5rem; }
+  .plain-box { background: rgba(8,13,20,.72); border-left: 3px solid var(--accent); padding: .4rem .55rem; border-radius: 4px; font-size: .8rem; color: #d3dce8; margin: .3rem 0; line-height: 1.42; }
+  .card { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: .6rem; margin-bottom: .6rem; }
+  .card.hl { border-color: var(--amber); }
+  .card-title { font-size: .88rem; font-weight: 700; color: var(--accent); margin-bottom: .3rem; display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+  .row { display: flex; justify-content: space-between; align-items: center; font-size: .82rem; margin-bottom: .25rem; gap: .5rem; }
+  .muted { color: var(--muted); }
+  .small { font-size: .78rem; line-height: 1.4; }
   .mono { font-family: var(--font-mono); }
-  .btn {
-    width: 100%; padding: 9px 10px; border-radius: 5px; border: 1px solid var(--border);
-    background: #1e293b; color: var(--text); font-weight: 700; font-size: 12px;
-    cursor: pointer; margin-top: 5px; min-height: 38px;
-  }
+  .btn { width: 100%; padding: .55rem .6rem; border-radius: 7px; border: 1px solid var(--border); background: #1e293b; font-weight: 700; font-size: .82rem; cursor: pointer; margin-top: .3rem; min-height: 38px; }
   .btn:hover:not(:disabled) { border-color: var(--accent); background: #263549; }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
   .btn-primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
-  .btn-primary:hover:not(:disabled) { background: #0369a1; }
-  .btn-green { background: #15803d; border-color: #22c55e; color: #fff; }
-  .btn-amber { background: #b45309; border-color: #f59e0b; color: #fff; }
-  .btn-red { background: #b91c1c; border-color: #ef4444; color: #fff; }
-  .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 6px; }
-  .btn-preset {
-    padding: 6px 4px; font-size: 11px; font-weight: 700; border-radius: 4px;
-    border: 1px solid var(--border); background: #0f172a; color: var(--text); cursor: pointer;
-  }
-  .btn-preset:hover { border-color: var(--accent); background: #1e293b; }
-
-  input[type=range] { width: 100%; accent-color: var(--accent); height: 24px; cursor: pointer; }
-
-  .log-list { font-family: var(--font-sans); font-size: 11.5px; display: flex; flex-direction: column; gap: 5px; }
-  .log-entry { padding: 6px 8px; border-radius: 4px; background: #09111c; border-left: 3px solid var(--accent); line-height: 1.35; }
-  .log-entry.warn { border-left-color: var(--amber); color: #fde68a; }
-  .log-entry.crit { border-left-color: var(--red); color: #fecaca; }
-  .log-entry.good { border-left-color: var(--green); color: #bbf7d0; }
+  .btn-green { background: #15803d; border-color: var(--green); color: #fff; }
+  .btn-amber { background: #b45309; border-color: var(--amber); color: #fff; }
+  .btn-red { background: #b91c1c; border-color: var(--red); color: #fff; }
+  .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
+  .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; margin-top: .35rem; }
+  .btn-preset { padding: .45rem .2rem; font-size: .8rem; font-weight: 700; border-radius: 6px; border: 1px solid var(--border); background: #0f172a; cursor: pointer; min-height: 38px; }
+  .btn-preset:hover { border-color: var(--accent); }
+  input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; cursor: pointer; }
+  details.card > summary { cursor: pointer; font-weight: 700; font-size: .88rem; color: var(--accent); list-style: none; }
+  details.card > summary::-webkit-details-marker { display: none; }
+  details.card[open] > summary { margin-bottom: .5rem; }
+  .obj-row { display: flex; align-items: center; justify-content: space-between; width: 100%; background: #0f172a; border: 1px solid var(--border); border-radius: 6px; padding: .4rem .55rem; margin-bottom: .25rem; font-size: .82rem; cursor: pointer; text-align: left; }
+  .obj-row:hover { border-color: var(--accent); }
+  .log-entry { padding: .35rem .5rem; border-radius: 5px; background: #09111c; border-left: 3px solid var(--accent); line-height: 1.35; font-size: .8rem; margin-bottom: .3rem; }
+  .log-entry.warn { border-left-color: var(--amber); color: #fde68a; } .log-entry.crit { border-left-color: var(--red); color: #fecaca; } .log-entry.good { border-left-color: var(--green); color: #bbf7d0; }
+  .mis { display: flex; gap: .5rem; align-items: flex-start; padding: .4rem 0; border-bottom: 1px solid #1d2c40; font-size: .82rem; }
+  .mis:last-child { border-bottom: none; }
+  .mis.done { opacity: .6; }
+  .mis .bar { height: 5px; background: #1b2b40; border-radius: 3px; margin-top: .3rem; overflow: hidden; } .mis .bar i { display: block; height: 100%; background: var(--green); }
+  .badge-lock { font-size: .75rem; color: var(--amber); }
 
   /* MODALS */
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(4, 8, 14, 0.88);
-    display: flex; align-items: center; justify-content: center;
-    z-index: 100; padding: 14px;
-  }
-  .modal {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-    max-width: 540px; width: 100%; padding: 18px; max-height: 90vh; overflow-y: auto;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-  }
-  .modal h2 { font-size: 18px; margin-bottom: 6px; color: #fff; }
-  .modal p { font-size: 13px; color: var(--muted); line-height: 1.45; margin-bottom: 12px; }
-  .mode-card {
-    background: var(--panel2); border: 1px solid var(--border); border-radius: 7px;
-    padding: 10px 12px; margin-bottom: 8px; cursor: pointer; transition: 0.15s;
-  }
-  .mode-card:hover { border-color: var(--accent); background: #1a283a; }
-  .mode-card h3 { font-size: 14px; color: var(--accent); margin-bottom: 3px; }
-  .mode-card span { font-size: 12px; color: var(--text); display: block; }
-  .disclaimer-box {
-    font-size: 11px; color: #94a3b8; background: #09111c; border: 1px solid #1e293b;
-    padding: 8px 10px; border-radius: 6px; margin-top: 10px; line-height: 1.4;
-  }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(4,8,14,.9); display: flex; align-items: center; justify-content: center; z-index: 100; padding: .9rem; }
+  .modal { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; max-width: 560px; width: 100%; padding: 1.1rem; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,.7); }
+  .modal h2 { font-size: 1.25rem; margin-bottom: .4rem; }
+  .modal p { font-size: .88rem; color: var(--muted); line-height: 1.5; margin-bottom: .7rem; }
+  .mode-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 9px; padding: .65rem .8rem; margin-bottom: .5rem; cursor: pointer; }
+  .mode-card:hover, .mode-card:focus-visible { border-color: var(--accent); background: #1a283a; }
+  .mode-card h3 { font-size: .98rem; color: var(--accent); margin-bottom: .15rem; }
+  .mode-card span { font-size: .84rem; display: block; }
+  .mode-card.rec { border-color: var(--green); }
+  .disclaimer-box { font-size: .72rem; color: var(--muted); background: #09111c; border: 1px solid #1e293b; padding: .5rem .65rem; border-radius: 7px; margin-top: .7rem; line-height: 1.45; }
+  .stars { font-size: 1.6rem; letter-spacing: 3px; color: #fde047; }
 
-  /* TUTORIAL BANNER */
-  .tut-banner {
-    position: absolute; bottom: 44px; left: 10px; right: 10px;
-    background: rgba(12, 74, 110, 0.96); border: 1px solid #38bdf8;
-    border-radius: 6px; padding: 8px 10px; z-index: 20;
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-size: 12px; color: #fff; box-shadow: 0 4px 16px rgba(0,0,0,0.5);
-  }
-
-  /* MOBILE RESPONSIVE */
   @media (max-width: 860px) {
     .workspace { flex-direction: column; }
-    .map-pane { flex: 1.15; min-height: 45%; }
-    .side-pane { max-width: 100%; min-width: 100%; flex: 1; border-left: none; border-top: 1px solid var(--border); }
-    .brand-title { display: none; }
-    .tel-card { min-width: 62px; padding: 2px 6px; }
-    .tel-val { font-size: 12px; }
+    .map-pane { flex: 1 1 38%; min-height: 170px; }
+    .side-pane { flex: 1 1 56%; max-width: none; min-width: 0; border-left: none; border-top: 1px solid var(--border); }
+    .side-pane.collapsed { flex: 0 0 auto; }
+    .side-pane.collapsed .tab-content { display: none !important; }
+    .sheet-handle { display: block; }
+    .gauge-block { order: 3; flex-basis: 100%; }
+    .hud-money { margin-left: auto; }
+    .event-feed { max-width: none; }
+    .map-legend { display: none; }
   }
 </style>
 </head>
 <body>
 <div id="app">
-  <!-- TOP TELEMETRY BAR -->
-  <div class="topbar">
-    <div class="brand">
-      <span class="brand-badge">KSE SIM</span>
-      <span class="brand-title">Dyspozytornia Mocy</span>
-      <span class="clock-box" id="clockDisplay">Dzień 1 • 06:00</span>
+  <header class="hud">
+    <div class="hud-left">
+      <span class="brand-badge">KSE</span>
+      <div class="clock"><b id="clockDay">Doba 1</b><span id="clockTime">06:00</span></div>
     </div>
-
-    <div class="telemetry-strip">
-      <div class="tel-card">
-        <span class="tel-label">Częstotliwość</span>
-        <span class="tel-val" id="freqDisplay" style="color:var(--green)">50.00 Hz</span>
-        <span class="tel-sub" id="freqHint">Idealnie w normie</span>
-      </div>
-      <div class="tel-card">
-        <span class="tel-label">Bilans w sieci</span>
-        <span class="tel-val" id="aceDisplay">0 MW</span>
-        <span class="tel-sub" id="aceHint">Produkcja = zużycie</span>
-      </div>
-      <div class="tel-card">
-        <span class="tel-label">Wolna moc</span>
-        <span class="tel-val" id="resDisplay">1450 MW</span>
-        <span class="tel-sub" id="resHint">Zapas w blokach</span>
-      </div>
-      <div class="nixie-box">
-        <span class="tel-label" style="color:#fdba74">Magazyny</span>
-        <span class="nixie-val" id="nixieDisplay">004800 MWh</span>
-      </div>
-      <div class="tel-card">
-        <span class="tel-label">Budżet</span>
-        <span class="tel-val" id="budgetDisplay" style="color:#fde047">480 mln zł</span>
-        <span class="tel-sub">Na budowę i naprawy</span>
-      </div>
-    </div>
-
-    <div class="controls-strip">
-      <button class="btn-sm help-pulse" id="coachBtn" title="Krótki przewodnik po ekranie">💡 Jak grać?</button>
-      <button class="btn-sm" id="pauseBtn" title="Pauza / Wznów">⏸</button>
-      <button class="btn-sm active" id="spd1Btn">1×</button>
-      <button class="btn-sm" id="spd2Btn">2×</button>
-      <button class="btn-sm" id="spd4Btn">4×</button>
-      <button class="btn-sm" id="autoBtn" title="Automatyczne ładowanie i oddawanie z magazynów">🤖 AUTO: WYŁ</button>
-      <button class="btn-sm" id="soundBtn" title="Dźwięk">🔊</button>
-      <button class="btn-sm" id="saveBtn" title="Zapisz grę">💾</button>
-      <button class="btn-sm" id="infoBtn" title="Pomoc i nota prawna">ℹ️</button>
-    </div>
-  </div>
-
-  <!-- CLICKABLE STATUS PILLS -->
-  <div class="annunciators">
-    <div class="ann" id="annFrost" onclick="explainPill('frost')">❄️ Pogoda: Normalna</div>
-    <div class="ann" id="annLowWind" onclick="explainPill('wind')">🌬️ Wiatr: Dobry</div>
-    <div class="ann" id="annLowRes" onclick="explainPill('reserve')">⚡ Wolna moc: OK</div>
-    <div class="ann" id="annDsr" onclick="explainPill('dsr')">🏭 Zakłady: Normalny pobór</div>
-    <div class="ann" id="annCurtail" onclick="explainPill('curtail')">⚠️ Ograniczenia: Brak</div>
-    <div class="ann on-green" id="annAfrr" onclick="explainPill('afrr')">🤖 Auto-korekta: ±450 MW</div>
-    <div class="ann" id="annMfrr" onclick="explainPill('mfrr')">🆘 Rezerwa ręczna: 0 MW</div>
-    <div class="ann" id="annEntso" onclick="explainPill('entso')">🌐 Sąsiedzi: Spokój</div>
-  </div>
-
-  <!-- MAIN WORKSPACE -->
-  <div class="workspace">
-    <div class="map-pane">
-      <!-- LIVE CLEAR EVENT TOASTS -->
-      <div class="event-feed" id="eventFeed"></div>
-
-      <div class="tut-banner" id="tutBanner" style="display:none;">
-        <span id="tutText">Krok 1/3: Pilnuj 50.00 Hz. Klikaj elektrownie na mapie, aby zwiększać lub zmniejszać ich moc.</span>
-        <div style="display:flex;gap:4px;flex-shrink:0;">
-          <button class="btn-sm active" id="tutNextBtn">Dalej</button>
-          <button class="btn-sm" id="tutSkipBtn">✕</button>
+    <div class="gauge-block" id="gaugeBlock">
+      <div class="g-main">
+        <div class="g-top">
+          <span class="freq-num" id="freqNum">50,00</span><span class="freq-unit">Hz</span>
+          <span class="freq-word" id="freqWord">Równo</span>
         </div>
+        <div class="gauge" role="img" aria-label="Wskaźnik częstotliwości sieci"><div class="needle" id="needle"></div></div>
+        <div class="bal-line" id="balLine">—</div>
       </div>
+      <canvas id="spark" aria-label="Wykres częstotliwości z ostatnich godzin"></canvas>
+    </div>
+    <div class="hud-money">
+      <span class="lbl">Budżet</span>
+      <b id="budgetVal">480 mln zł</b>
+      <span class="sub" id="trendVal">—</span>
+    </div>
+    <div class="hud-ctrl">
+      <button class="btn-sm" id="autopilotBtn" aria-label="Autopilot dyspozytora">🤖 Autopilot: WYŁ</button>
+      <button class="btn-sm" id="pauseBtn" aria-label="Pauza lub wznowienie">⏸</button>
+      <button class="btn-sm" id="spdBtn" aria-label="Zmień prędkość gry">1×</button>
+      <button class="btn-sm" id="menuBtn" aria-label="Menu i ustawienia">☰</button>
+    </div>
+  </header>
 
-      <canvas id="mapCanvas"></canvas>
+  <div class="mission" id="missionStrip" role="button" tabindex="0" aria-label="Aktualny cel — kliknij, aby zobaczyć wszystkie">
+    <span class="m-ico">🎯</span>
+    <div class="m-body"><div class="m-title" id="mTitle">—</div><div class="m-bar"><i id="mFill"></i></div></div>
+    <span class="m-day" id="mDay">Doba 1</span>
+  </div>
+  <div class="chips" id="chips"></div>
 
+  <main class="workspace">
+    <section class="map-pane">
+      <canvas id="mapCanvas" aria-label="Mapa sieci energetycznej Polski. Obiekty są też dostępne na liście w zakładce Sterowanie."></canvas>
+      <div class="event-feed" id="eventFeed" aria-live="polite"></div>
       <div class="map-legend">
-        <div class="leg-group">
-          <div class="leg-item"><span class="dot" style="background:#f97316"></span>Węgiel</div>
-          <div class="leg-item"><span class="dot" style="background:#eab308"></span>Gaz (szybki)</div>
-          <div class="leg-item"><span class="dot" style="background:#38bdf8"></span>Wiatr / Słońce</div>
-          <div class="leg-item"><span class="dot" style="background:#22c55e"></span>Magazyn</div>
-          <div class="leg-item"><span class="dot" style="background:#a855f7"></span>Atom</div>
-          <div class="leg-item"><span class="dot" style="background:#ef4444"></span>Awaria</div>
-        </div>
-        <div class="leg-group">
-          <div class="leg-item"><span class="line-sample" style="background:#ef4444"></span>Linie 400 kV</div>
-          <div class="leg-item"><span class="line-sample" style="border-top:2px dashed #38bdf8"></span>Kable z Europą</div>
-        </div>
+        <span class="leg-item"><b style="color:#fb923c">■</b>Węgiel</span>
+        <span class="leg-item"><b style="color:#facc15">▲</b>Gaz</span>
+        <span class="leg-item"><b style="color:#38bdf8">◆</b>Wiatr</span>
+        <span class="leg-item"><b style="color:#f472b6">●</b>Słońce</span>
+        <span class="leg-item"><b style="color:#34d399">▬</b>Magazyn</span>
+        <span class="leg-item"><b style="color:#c084fc">⬢</b>Atom</span>
+        <span class="leg-item"><b style="color:#ef4444">!</b>Awaria</span>
+        <span class="leg-item">Wypełnienie znaku = obciążenie</span>
       </div>
-    </div>
+    </section>
 
-    <div class="side-pane">
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="tabNode">🎛️ Obiekt</button>
-        <button class="tab-btn" data-tab="tabReserve">⚙️ Pomoc / Rezerwy</button>
+    <aside class="side-pane" id="sidePane">
+      <button class="sheet-handle" id="sheetHandle">▾ Zwiń panel</button>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="tabNode">🎛️ Sterowanie</button>
         <button class="tab-btn" data-tab="tabBuild">🏗️ Budowa</button>
         <button class="tab-btn" data-tab="tabEntso">🌐 Sąsiedzi</button>
-        <button class="tab-btn" data-tab="tabLog">📈 Historia</button>
-      </div>
+        <button class="tab-btn" data-tab="tabGoals">🎯 Cele</button>
+      </nav>
 
-      <!-- TAB 1: NODE CONTROL -->
       <div class="tab-content active" id="tabNode">
-        <div class="advisor-card" id="advisorBox">
-          <div class="advisor-head">
-            <span>🧭 Podpowiedź na teraz</span>
-            <span id="advisorBadge" style="color:var(--green)">WSZYSTKO GRA</span>
-          </div>
-          <div class="advisor-msg" id="advisorMsg">Częstotliwość trzyma się blisko 50.00 Hz. Kliknij elektrownię na mapie, żeby nią sterować, albo postaw nową w miejscu [+].</div>
-          <button class="btn btn-primary" id="advisorActionBtn" style="margin-top:0;padding:7px;min-height:34px;font-size:11.5px;">Przejdź do budowy elektrowni</button>
+        <div class="advisor-card">
+          <div class="advisor-head"><span>🧭 Podpowiedź</span><span id="advisorBadge">WSZYSTKO GRA</span></div>
+          <div class="advisor-msg" id="advisorMsg">—</div>
+          <button class="btn btn-primary" id="advisorBtn" style="margin-top:0">—</button>
         </div>
-
-        <div id="nodeInspector">
-          <div class="card">
-            <div class="card-title">Kliknij dowolny punkt na mapie</div>
-            <p style="font-size:12px;color:var(--muted);line-height:1.45;">
-              • <b>Kółko elektrowni:</b> zmienisz jej moc suwakiem lub jednym kliknięciem.<br>
-              • <b>Zielony magazyn:</b> włączysz oddawanie prądu do sieci albo ładowanie.<br>
-              • <b>Niebieskie pudełko na granicy:</b> kupisz lub sprzedasz prąd sąsiadom.<br>
-              • <b>Punkt [+]:</b> wybudujesz nową elektrownię (od razu podepnie się linią do sieci!).
-            </p>
-          </div>
-        </div>
-
+        <div id="nodeInspector"></div>
         <div class="card">
-          <div class="card-title">⚡ Szybkie akcje jednym kliknięciem</div>
+          <div class="card-title">⚡ Szybkie akcje</div>
           <div class="btn-grid">
-            <button class="btn" id="actGasOn">🔥 Gaz na 100% (więcej mocy)</button>
-            <button class="btn" id="actRepairAll">🔧 Napraw wszystkie awarie</button>
+            <button class="btn" id="actGasOn">🔥 Gaz na 100%</button>
+            <button class="btn" id="actRepairAll">🔧 Napraw awarie</button>
             <button class="btn" id="actChargeAll">🔋 Ładuj magazyny</button>
             <button class="btn" id="actDischargeAll">⚡ Oddaj z magazynów</button>
           </div>
         </div>
+        <details class="card">
+          <summary>🆘 Pomoc awaryjna (dla zaawansowanych)</summary>
+          <div class="plain-box"><b>Auto-korekta (aFRR):</b> automat sam gasi drobne wahania, ale to kosztuje. Im mniej z niej korzystasz, tym taniej.</div>
+          <div class="row"><span>Siła auto-korekty:</span><span class="mono" id="afrrBandVal">±450 MW</span></div>
+          <input type="range" id="afrrBandSlider" min="100" max="1500" step="50" value="450" aria-label="Siła auto-korekty">
+          <button class="btn btn-primary" id="toggleAfrrBtn">Auto-korekta: WŁĄCZONA</button>
+          <div class="plain-box" style="margin-top:.6rem"><b>Rezerwa awaryjna (mFRR):</b> szybki zastrzyk mocy z turbin rezerwowych.</div>
+          <div class="row"><span>Aktualnie:</span><span class="mono" id="mfrrVal">0 MW</span></div>
+          <div class="btn-grid">
+            <button class="btn btn-green" id="mfrrUpBtn">+300 MW</button>
+            <button class="btn btn-amber" id="mfrrDownBtn">−300 MW</button>
+          </div>
+          <button class="btn" id="mfrrZeroBtn">Wyzeruj rezerwę</button>
+          <div class="plain-box" style="margin-top:.6rem"><b>Gdy brakuje prądu:</b> poproś fabryki o oszczędzanie (−500 MW, ok. 2 mln zł/h) albo, w ostateczności, ogranicz pobór (−900 MW, spada zaufanie sąsiadów).</div>
+          <button class="btn btn-amber" id="dsrBtn">📢 Fabryki oszczędzają: WYŁ</button>
+          <button class="btn btn-red" id="curtailBtn">⚠️ Ograniczenia poboru: WYŁ</button>
+        </details>
+        <details class="card">
+          <summary>📋 Wszystkie obiekty (lista)</summary>
+          <div id="objectList"></div>
+        </details>
       </div>
 
-      <!-- TAB 2: RESERVES & FREQUENCY -->
-      <div class="tab-content" id="tabReserve">
-        <div class="card">
-          <div class="card-title">
-            <span>Automatyczna korekta częstotliwości (aFRR)</span>
-            <span class="mono" id="afrrStatusBadge" style="color:var(--green)">WŁĄCZONA</span>
-          </div>
-          <div class="plain-box">
-            <b>O co chodzi?</b> Ten automat sam dokłada lub zdejmuje trochę mocy na bieżąco, żeby nie musieć klikać przy każdej drobnej zmianie zużycia prądu w domach.
-          </div>
-          <div class="row" style="margin-top:8px;">
-            <span>Siła automatycznej korekty:</span>
-            <span class="mono" id="afrrBandVal">±450 MW</span>
-          </div>
-          <input type="range" id="afrrBandSlider" min="100" max="1500" step="50" value="450">
-          <button class="btn btn-primary" id="toggleAfrrBtn">Włącz / wyłącz auto-korektę</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            <span>Awaryjny zastrzyk mocy (mFRR)</span>
-            <span class="mono" id="mfrrVal">0 MW</span>
-          </div>
-          <div class="plain-box">
-            <b>O co chodzi?</b> Jeśli częstotliwość mocno spada i brakuje prądu, kliknij <b>+300 MW</b> — to szybkie uruchomienie dodatkowych turbin rezerwowych.
-          </div>
-          <div class="btn-grid" style="margin-top:6px;">
-            <button class="btn btn-green" id="mfrrUpBtn">+300 MW (Dodaj mocy)</button>
-            <button class="btn btn-amber" id="mfrrDownBtn">-300 MW (Zdejmij)</button>
-          </div>
-          <button class="btn" id="mfrrZeroBtn">Wyzeruj rezerwę ręczną</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Gdy w szczycie brakuje prądu</div>
-          <div class="plain-box" style="margin-bottom:6px;">
-            <b>O co chodzi?</b> Możesz poprosić duże fabryki, żeby na chwilę zmniejszyły zużycie (-500 MW). W ostateczności możesz wprowadzić ograniczenia (-900 MW), ale sąsiedzi to zauważą.
-          </div>
-          <button class="btn btn-amber" id="dsrBtn">📢 Poproś fabryki o zmniejszenie poboru (-500 MW)</button>
-          <button class="btn btn-red" id="curtailBtn">⚠️ Wprowadź ograniczenia poboru (-900 MW)</button>
-        </div>
-      </div>
-
-      <!-- TAB 3: BUILD / INVESTMENTS -->
       <div class="tab-content" id="tabBuild">
         <div class="card">
-          <div class="card-title">Budowa nowych elektrowni i magazynów</div>
-          <p style="font-size:11.5px;color:var(--muted);line-height:1.4;margin-bottom:6px;">
-            Kliknij punkt <b>[+]</b> na mapie i wybierz obiekt. Nowa elektrownia automatycznie połączy się liniami przesyłowymi z najbliższymi węzłami w kraju!
-          </p>
-          <div class="row">
-            <span>Wybrane miejsce:</span>
-            <span class="mono" id="selectedSlotLabel" style="color:var(--accent)">Pierwsze wolne miejsce</span>
-          </div>
+          <div class="card-title">Budowa nowych obiektów</div>
+          <p class="small muted">Kliknij <b>[+]</b> na mapie, żeby wybrać miejsce. Nowy obiekt sam podłączy się do dwóch najbliższych węzłów.</p>
+          <div class="row" style="margin-top:.4rem"><span>Wybrane miejsce:</span><span class="mono" id="selectedSlotLabel" style="color:var(--accent)">—</span></div>
         </div>
-
         <div id="buildCatalog"></div>
       </div>
 
-      <!-- TAB 4: ENTSO-E CROSS-BORDER -->
       <div class="tab-content" id="tabEntso">
         <div class="card">
-          <div class="card-title">
-            <span>Wymiana prądu z sąsiadami</span>
-            <span class="mono" id="repDisplay" style="color:var(--green)">Zaufanie: 75%</span>
-          </div>
-          <div class="plain-box">
-            <b>O co chodzi?</b> Przesuwając suwak w lewo — <b>sprowadzasz (kupujesz) prąd</b> z zagranicy, gdy w Polsce go brakuje. Przesuwając w prawo — <b>wysyłasz (sprzedajesz) prąd</b> sąsiadom i zarabiasz.
-          </div>
+          <div class="card-title"><span>Wymiana prądu z sąsiadami</span><span class="mono" id="repDisplay" style="color:var(--green)">Zaufanie: 75%</span></div>
+          <div class="plain-box"><b>Suwak w lewo</b> = kupujesz prąd z zagranicy (gdy w Polsce go brakuje). <b>Suwak w prawo</b> = sprzedajesz i zarabiasz.</div>
         </div>
-
         <div id="entsoRequests"></div>
         <div id="interconnectorsList"></div>
       </div>
 
-      <!-- TAB 5: HISTORY & STATS -->
-      <div class="tab-content" id="tabLog">
+      <div class="tab-content" id="tabGoals">
         <div class="card">
-          <div class="card-title">Podsumowanie na żywo</div>
-          <div class="row"><span>Zużycie prądu w Polsce:</span><span class="mono" id="statDemand">18 400 MW</span></div>
-          <div class="row"><span>Produkcja naszych elektrowni:</span><span class="mono" id="statGen">18 400 MW</span></div>
-          <div class="row"><span>Wymiana z zagranicą:</span><span class="mono" id="statExport">0 MW</span></div>
-          <div class="row"><span>Udział wiatru i słońca:</span><span class="mono" id="statResShare">24%</span></div>
-          <div class="row"><span>Koszt paliwa na godzinę:</span><span class="mono" id="statCost">1.2 mln zł/h</span></div>
+          <div class="card-title">🎯 Cele</div>
+          <div id="missionList"></div>
         </div>
-
         <div class="card">
-          <div class="card-title">Co wydarzyło się podczas zmiany</div>
-          <div class="log-list" id="logList"></div>
+          <div class="card-title">📅 Cel dnia</div>
+          <div id="dailyGoal" class="small"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">🏅 Osiągnięcia</div>
+          <div id="achList" class="small"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">📈 Na żywo</div>
+          <div id="liveStats"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">🗒️ Co się wydarzyło</div>
+          <div id="logList"></div>
         </div>
       </div>
-    </div>
-  </div>
+    </aside>
+  </main>
 </div>
 
-<!-- START MODAL -->
+<!-- START -->
 <div class="modal-backdrop" id="startModal">
   <div class="modal">
     <h2>⚡ KSE: Dyspozytornia Mocy</h2>
-    <p>
-      Zostań dyspozytorem polskiej sieci energetycznej. Wszystko jest podane prosto i czytelnie — pilnuj, aby częstotliwość była blisko <b>50.00 Hz</b>, reaguj na powiadomienia na ekranie i rozbudowuj sieć.
-    </p>
-
-    <div class="mode-card" onclick="startGame('standard')">
-      <h3>🎛️ Tryb Dyspozytora (Polecany)</h3>
-      <span>Spokojne tempo, jasne powiadomienia o pogodzie i awariach, podpowiedzi na żywo oraz rozbudowa sieci.</span>
+    <p>Jesteś dyspozytorem polskiej sieci. Pilnuj, żeby wskaźnik na górze był w zielonym, wykonuj cele i rozbudowuj system. Grę możesz robić „jednym okiem" — nic nie ucieknie, a autopilot zajmie się drobiazgami.</p>
+    <div class="mode-card rec" tabindex="0" role="button" onclick="startGame('chill')" onkeydown="if(event.key==='Enter')startGame('chill')">
+      <h3>😌 Na wykładzie (polecany)</h3>
+      <span>Autopilot włączony, mało awarii, dwie spokojne doby na start. Cel: przetrwać 7 dób.</span>
     </div>
-
-    <div class="mode-card" onclick="startGame('sandbox')">
-      <h3>🏗️ Tryb Budowniczego</h3>
-      <span>Duży budżet na start (1800 mln zł) i bardzo mało awarii — idealny do stawiania nowych elektrowni i obserwowania sieci.</span>
+    <div class="mode-card" tabindex="0" role="button" onclick="startGame('standard')" onkeydown="if(event.key==='Enter')startGame('standard')">
+      <h3>🎛️ Dyspozytor</h3>
+      <span>Sam sterujesz mocą. Więcej zdarzeń i awarii. Cel: 10 dób bez trzech blackoutów.</span>
     </div>
-
-    <div class="mode-card" onclick="startGame('winter')">
-      <h3>❄️ Tryb Zimy</h3>
-      <span>Większe zużycie prądu przez mróz i częstsze prośby o pomoc od sąsiadów z Europy.</span>
+    <div class="mode-card" tabindex="0" role="button" onclick="startGame('winter')" onkeydown="if(event.key==='Enter')startGame('winter')">
+      <h3>❄️ Zima</h3>
+      <span>Mróz od pierwszej godziny, większe zużycie i częstsze prośby sąsiadów.</span>
     </div>
-
-    <div id="resumeSaveWrap" style="display:none;margin-top:8px;">
-      <button class="btn btn-primary" onclick="loadSavedGame()">📂 Wczytaj zapisaną grę</button>
+    <div class="mode-card" tabindex="0" role="button" onclick="startGame('sandbox')" onkeydown="if(event.key==='Enter')startGame('sandbox')">
+      <h3>🏗️ Budowniczy</h3>
+      <span>1800 mln zł na start, bardzo mało awarii, bez końca. Do stawiania i obserwowania sieci.</span>
     </div>
-
-    <div class="disclaimer-box">
-      <b>Informacja prawna i autorstwo:</b> © 2026 lewwraff-ctrl — wszelkie prawa zastrzeżone. Niniejsza aplikacja jest fikcyjną grą symulacyjno-edukacyjną stworzoną wyłącznie w celach rozrywkowych. Wszelkie nazwy obiektów, dane telemetryczne, profile zapotrzebowania oraz zdarzenia są uproszczone i fikcyjne — projekt nie jest powiązany z żadnym rzeczywistym operatorem systemu przesyłowego ani spółką energetyczną.
-    </div>
+    <div id="resumeSaveWrap" style="display:none"><button class="btn btn-primary" onclick="loadSavedGame()">📂 Wczytaj zapisaną grę</button></div>
+    <div class="disclaimer-box"><b>Informacja prawna i autorstwo:</b> © 2026 lewwraff-ctrl — wszelkie prawa zastrzeżone. Fikcyjna gra symulacyjno-edukacyjna; nazwy obiektów, dane i zdarzenia są uproszczone i fikcyjne. Projekt nie jest powiązany z żadnym rzeczywistym operatorem systemu przesyłowego ani spółką energetyczną.</div>
   </div>
 </div>
 
-<!-- INFO MODAL -->
-<div class="modal-backdrop" id="infoModal" style="display:none;">
+<!-- MENU -->
+<div class="modal-backdrop" id="menuModal" style="display:none">
   <div class="modal">
-    <h2>ℹ️ Szybka instrukcja i Nota Prawna</h2>
-    <p>
-      <b>O co chodzi w grze (w 3 punktach):</b><br>
-      1. <b>Częstotliwość ~50.00 Hz:</b> Gdy spada poniżej 49.90 Hz — brakuje prądu (dodaj mocy z gazu, magazynów albo sprowadź z zagranicy). Gdy rośnie powyżej 50.10 Hz — prądu jest za dużo (zmniejsz moc lub ładuj magazyny).<br>
-      2. <b>Powiadomienia na mapie:</b> Gdy zmieni się pogoda, wystąpi awaria albo sąsiedzi poproszą o pomoc, na górze mapy wyskoczy jasna karta z przyciskiem szybkiej reakcji.<br>
-      3. <b>Budowa [+]:</b> Kliknij wolny punkt <b>[+]</b> na mapie i postaw nową elektrownię — od razu połączy się liniami z istniejącą siecią.
-    </p>
-    <div class="disclaimer-box">
-      <b>Nota prawna i własność intelektualna:</b> © 2026 lewwraff-ctrl — wszelkie prawa zastrzeżone. Gra jest w pełni autorskim, fikcyjnym symulatorem edukacyjno-rozrywkowym. Kopiowanie, rozpowszechnianie lub modyfikowanie kodu i układu projektu bez zgody autora jest zabronione. Postęp gry zapisywany jest lokalnie w pamięci przeglądarki użytkownika (localStorage).
+    <h2>☰ Menu</h2>
+    <p><b>Jak grać w 30 sekund:</b><br>
+    1. <b>Wskaźnik na górze</b> ma być w zielonym (~50,00 Hz). Brakuje prądu → dodaj mocy; za dużo → zmniejsz moc lub ładuj magazyny.<br>
+    2. <b>Karta na mapie</b> pojawia się, gdy coś się dzieje — ma przycisk szybkiej reakcji.<br>
+    3. <b>Pasek „🎯"</b> pokazuje aktualny cel. Za cele dostajesz pieniądze na budowę.</p>
+    <div class="btn-grid">
+      <button class="btn" id="setSound"></button>
+      <button class="btn" id="setBig"></button>
+      <button class="btn" id="setCalm"></button>
+      <button class="btn" id="setPauseCrit"></button>
     </div>
-    <div class="btn-grid" style="margin-top:12px;">
-      <button class="btn btn-primary" onclick="document.getElementById('infoModal').style.display='none'">Wracam do gry</button>
-      <button class="btn btn-red" onclick="resetToMenu()">Menu główne / Nowa gra</button>
+    <div class="btn-grid">
+      <button class="btn" onclick="saveGame(false)">💾 Zapisz grę</button>
+      <button class="btn btn-red" onclick="resetToMenu()">Nowa gra / menu</button>
     </div>
+    <button class="btn btn-primary" onclick="closeMenu()">▶ Wracam do gry</button>
+    <div class="disclaimer-box"><b>Nota prawna:</b> © 2026 lewwraff-ctrl — wszelkie prawa zastrzeżone. Kopiowanie, rozpowszechnianie lub modyfikowanie kodu i układu projektu bez zgody autora jest zabronione. Postęp gry zapisuje się lokalnie w przeglądarce (localStorage). Gra zatrzymuje się, gdy karta przeglądarki jest w tle.</div>
   </div>
 </div>
 
-<!-- DAILY REPORT MODAL -->
-<div class="modal-backdrop" id="reportModal" style="display:none;">
+<!-- DAILY REPORT -->
+<div class="modal-backdrop" id="reportModal" style="display:none">
   <div class="modal">
     <h2 id="repTitle">📋 Podsumowanie doby</h2>
-    <p id="repSubtitle">Tak minęła Twoja zmiana w dyspozytorni.</p>
+    <p id="repSubtitle">Tak minęła Twoja zmiana.</p>
     <div class="card" id="repBody"></div>
-    <button class="btn btn-primary" onclick="closeReport()">Jedziemy dalej (następny dzień)</button>
+    <div id="repExtra"></div>
+    <button class="btn btn-primary" onclick="closeReport()">Jedziemy dalej</button>
+  </div>
+</div>
+
+<!-- GAME OVER -->
+<div class="modal-backdrop" id="endModal" style="display:none">
+  <div class="modal">
+    <h2 id="endTitle">Koniec zmiany</h2>
+    <p id="endText"></p>
+    <div class="card" id="endBody"></div>
+    <button class="btn btn-primary" onclick="resetToMenu()">Zacznij od nowa</button>
   </div>
 </div>
 
 <script>
 (() => {
-  const SAVE_KEY = 'kse_sim_save_v6';
+  'use strict';
+  const SAVE_KEY = 'kse_sim_save_v7';
+  const SET_KEY = 'kse_sim_settings_v1';
+  const $ = (id) => document.getElementById(id);
+  const REPAIR_COST = 35;
+  const DEMAND_SCALE = 0.8;
 
-  // --- AUDIO (Web Audio API) ---
+  // ---------- USTAWIENIA ----------
+  let settings = { sound: false, big: false, calm: false, pauseCrit: false };
+  try {
+    const s = JSON.parse(localStorage.getItem(SET_KEY) || 'null');
+    if (s) settings = Object.assign(settings, s);
+    else if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) settings.calm = true;
+  } catch (e) {}
+  function saveSettings() { try { localStorage.setItem(SET_KEY, JSON.stringify(settings)); } catch (e) {} }
+  function applySettings() {
+    document.documentElement.classList.toggle('big', settings.big);
+    document.documentElement.classList.toggle('calm', settings.calm);
+    $('setSound').textContent = settings.sound ? '🔊 Dźwięk: WŁ' : '🔇 Dźwięk: WYŁ';
+    $('setBig').textContent = settings.big ? '🔠 Duża czcionka: WŁ' : '🔠 Duża czcionka: WYŁ';
+    $('setCalm').textContent = settings.calm ? '🧘 Bez migania: WŁ' : '🧘 Bez migania: WYŁ';
+    $('setPauseCrit').textContent = settings.pauseCrit ? '⏸ Pauza przy alarmach: WŁ' : '⏸ Pauza przy alarmach: WYŁ';
+  }
+
+  // ---------- AUDIO ----------
   let audioCtx = null;
-  let soundEnabled = true;
   function playTone(freq, dur = 0.06, type = 'sine', vol = 0.04) {
-    if (!soundEnabled) return;
+    if (!settings.sound) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.value = freq;
+      const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+      osc.type = type; osc.frequency.value = freq;
       gain.gain.setValueAtTime(vol, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + dur);
     } catch (e) {}
   }
 
-  // --- GEOGRAPHIC MAP POLYGONS (POLAND + ALL NEIGHBORS, normalized 0..1) ---
+  // ---------- GEOGRAFIA ----------
   const PL_BORDER = [
     [0.252, 0.292], [0.300, 0.258], [0.370, 0.215], [0.432, 0.195], [0.468, 0.225],
     [0.440, 0.238], [0.480, 0.245], [0.535, 0.242], [0.578, 0.242], [0.645, 0.242],
@@ -612,85 +433,28 @@
     [0.262, 0.650], [0.262, 0.570], [0.258, 0.490], [0.252, 0.415], [0.245, 0.350],
     [0.252, 0.292]
   ];
-
   const NEIGHBOR_REGIONS = [
-    {
-      name: 'NIEMCY', lx: 0.12, ly: 0.52,
-      fill: 'rgba(30, 64, 115, 0.55)', stroke: 'rgba(96, 165, 250, 0.45)',
-      pts: [
-        [0.0, 0.18], [0.10, 0.17], [0.15, 0.21], [0.21, 0.23], [0.252, 0.292],
-        [0.245, 0.350], [0.252, 0.415], [0.258, 0.490], [0.262, 0.570], [0.262, 0.650],
-        [0.225, 0.675], [0.185, 0.730], [0.155, 0.790], [0.185, 0.870], [0.130, 0.940],
-        [0.0, 0.940]
-      ]
-    },
-    {
-      name: 'CZECHY', lx: 0.29, ly: 0.78,
-      fill: 'rgba(20, 83, 55, 0.55)', stroke: 'rgba(52, 211, 153, 0.42)',
-      pts: [
-        [0.262, 0.650], [0.275, 0.688], [0.320, 0.710], [0.365, 0.755], [0.395, 0.765],
-        [0.435, 0.785], [0.415, 0.835], [0.370, 0.880], [0.285, 0.895], [0.215, 0.865],
-        [0.155, 0.790], [0.185, 0.730], [0.225, 0.675]
-      ]
-    },
-    {
-      name: 'SŁOWACJA', lx: 0.50, ly: 0.88,
-      fill: 'rgba(67, 56, 130, 0.55)', stroke: 'rgba(167, 139, 250, 0.42)',
-      pts: [
-        [0.435, 0.785], [0.475, 0.815], [0.520, 0.840], [0.570, 0.818], [0.630, 0.815],
-        [0.645, 0.865], [0.590, 0.925], [0.480, 0.945], [0.395, 0.935], [0.370, 0.880],
-        [0.415, 0.835]
-      ]
-    },
-    {
-      name: 'UKRAINA', lx: 0.85, ly: 0.72,
-      fill: 'rgba(120, 83, 18, 0.52)', stroke: 'rgba(251, 191, 36, 0.42)',
-      pts: [
-        [0.685, 0.835], [0.695, 0.775], [0.735, 0.720], [0.750, 0.655], [0.725, 0.595],
-        [0.710, 0.530], [0.795, 0.525], [0.890, 0.500], [1.0, 0.480], [1.0, 0.950],
-        [0.770, 0.950], [0.645, 0.865], [0.630, 0.815]
-      ]
-    },
-    {
-      name: 'BIAŁORUŚ', lx: 0.86, ly: 0.40,
-      fill: 'rgba(34, 84, 45, 0.52)', stroke: 'rgba(134, 239, 172, 0.40)',
-      pts: [
-        [0.710, 0.530], [0.695, 0.470], [0.718, 0.405], [0.708, 0.335], [0.695, 0.268],
-        [0.755, 0.260], [0.815, 0.220], [0.910, 0.195], [1.0, 0.220], [1.0, 0.480],
-        [0.890, 0.500], [0.795, 0.525]
-      ]
-    },
-    {
-      name: 'LITWA', lx: 0.72, ly: 0.11,
-      fill: 'rgba(101, 96, 28, 0.55)', stroke: 'rgba(217, 249, 157, 0.42)',
-      pts: [
-        [0.675, 0.220], [0.645, 0.242], [0.645, 0.185], [0.610, 0.145], [0.575, 0.140],
-        [0.575, 0.045], [0.690, 0.030], [0.810, 0.055], [0.840, 0.145], [0.815, 0.220],
-        [0.755, 0.260], [0.695, 0.268]
-      ]
-    },
-    {
-      name: 'ROSJA', lx: 0.565, ly: 0.205,
-      fill: 'rgba(92, 62, 34, 0.65)', stroke: 'rgba(217, 119, 6, 0.50)',
-      pts: [
-        [0.480, 0.245], [0.515, 0.190], [0.575, 0.140], [0.610, 0.145], [0.645, 0.185],
-        [0.645, 0.242], [0.578, 0.242], [0.535, 0.242]
-      ]
-    },
-    {
-      name: 'SZWECJA', lx: 0.24, ly: 0.05,
-      fill: 'rgba(113, 98, 22, 0.55)', stroke: 'rgba(250, 204, 21, 0.45)',
-      pts: [
-        [0.16, 0.0], [0.39, 0.0], [0.35, 0.08], [0.27, 0.11], [0.19, 0.09]
-      ]
-    }
+    { name: 'NIEMCY', lx: 0.12, ly: 0.52, fill: 'rgba(30, 64, 115, 0.55)', stroke: 'rgba(96, 165, 250, 0.45)',
+      pts: [[0.0, 0.18], [0.10, 0.17], [0.15, 0.21], [0.21, 0.23], [0.252, 0.292], [0.245, 0.350], [0.252, 0.415], [0.258, 0.490], [0.262, 0.570], [0.262, 0.650], [0.225, 0.675], [0.185, 0.730], [0.155, 0.790], [0.185, 0.870], [0.130, 0.940], [0.0, 0.940]] },
+    { name: 'CZECHY', lx: 0.29, ly: 0.80, fill: 'rgba(20, 83, 55, 0.55)', stroke: 'rgba(52, 211, 153, 0.42)',
+      pts: [[0.262, 0.650], [0.275, 0.688], [0.320, 0.710], [0.365, 0.755], [0.395, 0.765], [0.435, 0.785], [0.415, 0.835], [0.370, 0.880], [0.285, 0.895], [0.215, 0.865], [0.155, 0.790], [0.185, 0.730], [0.225, 0.675]] },
+    { name: 'SŁOWACJA', lx: 0.50, ly: 0.90, fill: 'rgba(67, 56, 130, 0.55)', stroke: 'rgba(167, 139, 250, 0.42)',
+      pts: [[0.435, 0.785], [0.475, 0.815], [0.520, 0.840], [0.570, 0.818], [0.630, 0.815], [0.645, 0.865], [0.590, 0.925], [0.480, 0.945], [0.395, 0.935], [0.370, 0.880], [0.415, 0.835]] },
+    { name: 'UKRAINA', lx: 0.85, ly: 0.72, fill: 'rgba(120, 83, 18, 0.52)', stroke: 'rgba(251, 191, 36, 0.42)',
+      pts: [[0.685, 0.835], [0.695, 0.775], [0.735, 0.720], [0.750, 0.655], [0.725, 0.595], [0.710, 0.530], [0.795, 0.525], [0.890, 0.500], [1.0, 0.480], [1.0, 0.950], [0.770, 0.950], [0.645, 0.865], [0.630, 0.815]] },
+    { name: 'BIAŁORUŚ', lx: 0.86, ly: 0.40, fill: 'rgba(34, 84, 45, 0.52)', stroke: 'rgba(134, 239, 172, 0.40)',
+      pts: [[0.710, 0.530], [0.695, 0.470], [0.718, 0.405], [0.708, 0.335], [0.695, 0.268], [0.755, 0.260], [0.815, 0.220], [0.910, 0.195], [1.0, 0.220], [1.0, 0.480], [0.890, 0.500], [0.795, 0.525]] },
+    { name: 'LITWA', lx: 0.72, ly: 0.11, fill: 'rgba(101, 96, 28, 0.55)', stroke: 'rgba(217, 249, 157, 0.42)',
+      pts: [[0.675, 0.220], [0.645, 0.242], [0.645, 0.185], [0.610, 0.145], [0.575, 0.140], [0.575, 0.045], [0.690, 0.030], [0.810, 0.055], [0.840, 0.145], [0.815, 0.220], [0.755, 0.260], [0.695, 0.268]] },
+    { name: 'ROSJA', lx: 0.565, ly: 0.205, fill: 'rgba(92, 62, 34, 0.65)', stroke: 'rgba(217, 119, 6, 0.50)',
+      pts: [[0.480, 0.245], [0.515, 0.190], [0.575, 0.140], [0.610, 0.145], [0.645, 0.185], [0.645, 0.242], [0.578, 0.242], [0.535, 0.242]] },
+    { name: 'SZWECJA', lx: 0.24, ly: 0.05, fill: 'rgba(113, 98, 22, 0.55)', stroke: 'rgba(250, 204, 21, 0.45)',
+      pts: [[0.16, 0.0], [0.39, 0.0], [0.35, 0.08], [0.27, 0.11], [0.19, 0.09]] }
   ];
-
   const RIVERS = [
     [[0.460,0.800],[0.505,0.760],[0.565,0.710],[0.585,0.630],[0.560,0.550],[0.530,0.485],[0.465,0.425],[0.415,0.375],[0.398,0.305],[0.365,0.238]],
     [[0.415,0.770],[0.368,0.710],[0.325,0.645],[0.278,0.575],[0.258,0.515],[0.255,0.450],[0.248,0.365],[0.252,0.295]]
   ];
-
   const BASE_LINES = [
     ['dolna_odra','bydgoszcz'],['bydgoszcz','gdansk'],['gdansk','bialystok'],
     ['bydgoszcz','poznan'],['poznan','patnow'],['patnow','belchatow'],['belchatow','warszawa'],
@@ -698,1371 +462,1284 @@
     ['opole','turow'],['opole','jaworzno'],['jaworzno','polaniec'],['jaworzno','zarnowiec_esp'],
     ['gdansk','zarnowiec_esp'],['poznan','zielona_gora'],['zielona_gora','turow'],['dolna_odra','zielona_gora']
   ];
+  const COLORS = { coal: '#fb923c', gas: '#facc15', wind: '#38bdf8', solar: '#f472b6', bess: '#34d399', nuclear: '#c084fc' };
+  const TYPE_NAMES = { coal: 'Elektrownia węglowa', gas: 'Elektrownia gazowa (szybka)', wind: 'Farma wiatrowa', solar: 'Farma słoneczna', bess: 'Magazyn energii', nuclear: 'Elektrownia jądrowa' };
 
   const BUILD_TYPES = [
-    {
-      id: 'coal', name: 'Elektrownia Węglowa', icon: '🏭',
-      cap: 900, cost: 280, fuelCost: 34, co2: 0.78, afrrCap: 120,
-      desc: 'Daje dużo stabilnego prądu przez całą dobę, ale ma wyższe koszty paliwa.'
-    },
-    {
-      id: 'gas', name: 'Elektrownia Gazowa', icon: '🔥',
-      cap: 650, cost: 240, fuelCost: 42, co2: 0.34, afrrCap: 260,
-      desc: 'Szybko reaguje na zmiany — świetna na szczyty i nagłe braki mocy.'
-    },
-    {
-      id: 'wind', name: 'Farma Wiatrowa', icon: '🌬️',
-      cap: 550, cost: 210, fuelCost: 0, co2: 0, afrrCap: 40,
-      desc: 'Darmowe paliwo, gdy wieje wiatr. Przy bezwietrznej pogodzie daje mniej prądu.'
-    },
-    {
-      id: 'solar', name: 'Farma Słoneczna (PV)', icon: '☀️',
-      cap: 500, cost: 160, fuelCost: 0, co2: 0, afrrCap: 30,
-      desc: 'Mocno pracuje w dzień, gdy świeci słońce. W nocy nie produkuje.'
-    },
-    {
-      id: 'bess', name: 'Duży Magazyn Energii', icon: '🔋',
-      cap: 400, cost: 190, fuelCost: 0, co2: 0, afrrCap: 350,
-      desc: 'Ładuje się, gdy prądu jest za dużo, i oddaje prąd, gdy zaczyna go brakować.'
-    },
-    {
-      id: 'nuclear', name: 'Elektrownia Jądrowa', icon: '⚛️',
-      cap: 1400, cost: 780, fuelCost: 14, co2: 0, afrrCap: 100,
-      desc: 'Ogromna, stabilna moc bez emisji. Droga w budowie, ale bardzo tania w utrzymaniu.'
-    }
+    { id: 'coal', name: 'Elektrownia Węglowa', short: 'Węgiel', icon: '🏭', cap: 900, cost: 280, afrrCap: 120, desc: 'Dużo stabilnego prądu całą dobę, ale droższe paliwo.' },
+    { id: 'gas', name: 'Elektrownia Gazowa', short: 'Gaz', icon: '🔥', cap: 650, cost: 240, afrrCap: 260, desc: 'Szybko reaguje na zmiany — świetna na szczyty i nagłe braki.' },
+    { id: 'wind', name: 'Farma Wiatrowa', short: 'Wiatr', icon: '🌬️', cap: 550, cost: 210, afrrCap: 40, desc: 'Darmowy prąd, gdy wieje. Przy ciszy daje mało.' },
+    { id: 'solar', name: 'Farma Słoneczna (PV)', short: 'PV', icon: '☀️', cap: 500, cost: 160, afrrCap: 30, desc: 'Mocno pracuje w dzień. W nocy nie daje nic.' },
+    { id: 'bess', name: 'Duży Magazyn Energii', short: 'Magazyn', icon: '🔋', cap: 400, cost: 190, afrrCap: 350, desc: 'Ładuje się przy nadmiarze, oddaje przy niedoborze.' },
+    { id: 'nuclear', name: 'Elektrownia Jądrowa', short: 'Atom', icon: '⚛️', cap: 1400, cost: 780, afrrCap: 100, desc: 'Ogromna, stabilna moc bez emisji. Droga, ale tania w utrzymaniu. Odblokowuje się w 4. dobie.' }
   ];
 
+  const MODES = {
+    chill:    { label: 'Na wykładzie', startBudget: 520, fault: 0.004, blackouts: 5, autopilot: true,  grace: 2, demandMul: 0.88, goalDays: 7,  events: 0.6, reqTtl: 480, frostStart: false },
+    standard: { label: 'Dyspozytor',   startBudget: 480, fault: 0.009, blackouts: 3, autopilot: false, grace: 1, demandMul: 1.0,  goalDays: 10, events: 1.0, reqTtl: 300, frostStart: false },
+    winter:   { label: 'Zima',         startBudget: 520, fault: 0.012, blackouts: 3, autopilot: false, grace: 0, demandMul: 1.0,  goalDays: 10, events: 1.3, reqTtl: 300, frostStart: true },
+    sandbox:  { label: 'Budowniczy',   startBudget: 1800, fault: 0.003, blackouts: 99, autopilot: true, grace: 1, demandMul: 0.9, goalDays: 0,  events: 0.6, reqTtl: 480, frostStart: false }
+  };
+
+  // ---------- STAN ----------
   let state = null;
   let selectedEntity = null;
   let activeTab = 'tabNode';
-  let paused = false;
+  let paused = true;
   let speed = 1;
-  let tutStep = 0;
   let toasts = [];
+  let floaters = [];
+  let advHl = null;
+  let last = { demand: 0, gen: 0, net: 0, resGen: 0, fuel: 0, corr: 0, reserve: 0 };
+  let curChips = [];
+  let menuPrevPaused = false;
+  const hist = [];
 
-  // --- CLEAR TOAST NOTIFICATIONS ---
-  function pushToast({ title, desc, kind = 'info', actionLabel = null, onAction = null, ttl = 14 }) {
-    const id = 't_' + Date.now() + Math.random();
-    toasts.unshift({ id, title, desc, kind, actionLabel, onAction, ttl });
+  const M = () => (state && MODES[state.mode]) || MODES.standard;
+  const fmt1 = (n) => n.toFixed(1).replace('.', ',');
+  const fmtHz = (n) => n.toFixed(2).replace('.', ',');
+  const nf = (n) => Math.round(n).toLocaleString('pl-PL');
+  const fmtDur = (m) => m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? (m % 60) + ' min' : ''}`.trim() : `${m} min`;
+  const rnd = (a, b) => Math.round((a + Math.random() * (b - a)) / 5) * 5;
+  const currentDay = () => Math.floor(state.minute / 1440) + 1;
+  function setHTML(el, html) { if (el._h !== html) { el.innerHTML = html; el._h = html; } }
+  function setText(el, t) { if (el.textContent !== t) el.textContent = t; }
+
+  // ---------- TOASTY ----------
+  function pushToast({ title, desc, kind = 'info', actionLabel = null, onAction = null, ttl = 25 }) {
+    const id = 't_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+    let d = desc;
+    if (state && (kind === 'warn' || kind === 'crit') && actionLabel) {
+      if (!state.flags.firstEvent) {
+        state.flags.firstEvent = true;
+        paused = true; updateControlButtons();
+        d += ' ⏸ Gra wstrzymana na czas czytania — kliknij ▶, gdy będziesz gotów.';
+      } else if (kind === 'crit' && settings.pauseCrit) {
+        paused = true; updateControlButtons();
+        d += ' ⏸ Pauza przy alarmie.';
+      }
+    }
+    toasts.unshift({ id, title, desc: d, kind, actionLabel, onAction, ttl });
     if (toasts.length > 3) toasts.pop();
     renderToasts();
   }
-
-  window.dismissToast = (id) => {
-    toasts = toasts.filter(t => t.id !== id);
-    renderToasts();
-  };
-
+  window.dismissToast = (id) => { toasts = toasts.filter(t => t.id !== id); renderToasts(); };
   window.triggerToastAction = (id) => {
     const t = toasts.find(x => x.id === id);
     if (t && t.onAction) t.onAction();
     dismissToast(id);
   };
-
   function renderToasts() {
-    const feed = document.getElementById('eventFeed');
-    feed.innerHTML = toasts.map(t => `
+    setHTML($('eventFeed'), toasts.map(t => `
       <div class="event-toast ${t.kind}">
-        <div class="toast-body">
-          <div class="toast-title">${t.title}</div>
-          <div class="toast-desc">${t.desc}</div>
-        </div>
+        <div class="toast-body"><div class="toast-title">${t.title}</div><div class="toast-desc">${t.desc}</div></div>
         <div class="toast-actions">
           ${t.actionLabel ? `<button class="toast-btn ${t.kind}" onclick="triggerToastAction('${t.id}')">${t.actionLabel}</button>` : ''}
-          <button class="toast-close" onclick="dismissToast('${t.id}')">✕</button>
+          <button class="toast-close" aria-label="Zamknij" onclick="dismissToast('${t.id}')">✕</button>
         </div>
-      </div>
-    `).join('');
+      </div>`).join(''));
+  }
+  function tickToasts(dt) {
+    let changed = false;
+    for (let i = toasts.length - 1; i >= 0; i--) {
+      toasts[i].ttl -= dt / 1000;
+      if (toasts[i].ttl <= 0) { toasts.splice(i, 1); changed = true; }
+    }
+    if (changed) renderToasts();
   }
 
-  // --- CLICKABLE STATUS PILLS EXPLANATION ---
-  window.explainPill = (key) => {
-    const info = {
-      frost: {
-        title: state.weather.frost ? '❄️ Mróz na zewnątrz (+13% zużycia)' : '🌤️ Pogoda umiarkowana',
-        desc: state.weather.frost
-          ? 'Ludzie dogrzewają domy, więc zapotrzebowanie na prąd wzrosło. Pilnuj zapasu w elektrowniach!'
-          : 'Temperatura jest normalna — zużycie prądu w kraju trzyma się standardowego poziomu.',
-        kind: state.weather.frost ? 'warn' : 'info'
-      },
-      wind: {
-        title: state.weather.lowWind ? '🌬️ Słaby wiatr — farmy wiatrowe ledwo kręcą' : `🌬️ Wiatr wieje na ${Math.round(state.weather.windFactor * 100)}%`,
-        desc: state.weather.lowWind
-          ? 'Wiatraki dają teraz mało prądu. Uzupełnij brakującą moc elektrowniami gazowymi, węglowymi lub z magazynów.'
-          : 'Wiatraki produkują teraz sporo taniego prądu i odciążają resztę elektrowni.',
-        kind: state.weather.lowWind ? 'warn' : 'good'
-      },
-      reserve: {
-        title: '⚡ Wolna moc w elektrowniach',
-        desc: 'Pokazuje, ile jeszcze megawatów możesz szybko dołożyć z pracujących elektrowni węglowych i gazowych.',
-        kind: 'info'
-      },
-      dsr: {
-        title: state.dsrActive ? '🏭 Fabryki zmniejszyły pobór (-500 MW)' : '🏭 Fabryki pracują normalnie',
-        desc: 'W zakładce „Pomoc / Rezerwy” możesz poprosić duże zakłady przemysłowe o chwilowe oszczędzanie energii.',
-        kind: state.dsrActive ? 'warn' : 'info'
-      },
-      curtail: {
-        title: state.curtailActive ? '⚠️ Wprowadzono ograniczenia poboru (-900 MW)' : '✅ Brak ograniczeń dla odbiorców',
-        desc: 'Ograniczenia ratują sieć w kryzysie, ale obniżają zaufanie sąsiadów. Wyłącz je, gdy sytuacja się uspokoi.',
-        kind: state.curtailActive ? 'crit' : 'good'
-      },
-      afrr: {
-        title: '🤖 Automatyczna korekta częstotliwości',
-        desc: 'Działa w tle i na bieżąco wygładza drobne wahania, żeby częstotliwość trzymała się blisko 50.00 Hz.',
-        kind: 'good'
-      },
-      mfrr: {
-        title: '🆘 Rezerwa ręczna (+300 MW)',
-        desc: 'Dodatkowy zastrzyk mocy uruchamiany ręcznie w zakładce „Pomoc / Rezerwy”, gdy brakuje prądu.',
-        kind: 'info'
-      },
-      entso: {
-        title: '🌐 Współpraca z sąsiadami (Europa)',
-        desc: 'Sąsiedzi czasem proszą o przesłanie prądu. Za spełnienie prośby dostajesz premię do budżetu!',
-        kind: state.entsoRequests.length ? 'warn' : 'info'
-      }
-    };
-    const item = info[key];
-    if (item) {
-      pushToast({ title: item.title, desc: item.desc, kind: item.kind, ttl: 10 });
-      playTone(600, 0.04);
-    }
-  };
+  function floatAt(ent, text, color = '#fff') {
+    if (!ent) return;
+    floaters.push({ x: ent.x, y: ent.y, text, color, t0: performance.now() });
+    if (floaters.length > 30) floaters.shift();
+  }
 
-  function createInitialState(mode = 'standard') {
-    const startBudget = mode === 'sandbox' ? 1800 : (mode === 'winter' ? 520 : 480);
+  // ---------- ZDARZENIA ----------
+  const EVENTS = {
+    frost: { icon: '❄️', title: 'Mróz', kind: 'warn', dur: [600, 1200], demandMul: 1.12, weight: 25,
+      desc: 'Ludzie dogrzewają domy — zużycie prądu wzrosło o ok. 12%.',
+      act: { label: 'Gaz na 100%', fn: () => quickGas() }, ok: () => !hasEv('frost') && !hasEv('heat') },
+    heat: { icon: '🌡️', title: 'Upał', kind: 'warn', dur: [360, 720], demandMul: 1.06, coalCap: 0.9, weight: 12,
+      desc: 'Klimatyzacje pracują na full, a bloki węglowe gorzej się chłodzą (max 90% mocy).',
+      act: { label: 'Gaz na 100%', fn: () => quickGas() }, ok: () => !hasEv('heat') && !hasEv('frost') && state.mode !== 'winter' },
+    storm: { icon: '⛈️', title: 'Burza', kind: 'warn', dur: [90, 180], windMul: 0.15, weight: 20,
+      desc: 'Farmy wiatrowe wyłączyły się na czas burzy. Zaraz zabraknie mocy — dołóż gaz.',
+      act: { label: 'Dodaj mocy', fn: () => addPower() }, ok: () => !hasEv('storm') },
+    match: { icon: '⚽', title: 'Wielki mecz', kind: 'warn', dur: [100, 140], demandAdd: 700, weight: 15,
+      desc: 'Miliony ludzi włączyły telewizory i czajniki w przerwie. Krótki skok zużycia.',
+      act: { label: 'Rezerwa +300 MW', fn: () => mfrrAdd(300) },
+      ok: () => { const h = (state.minute % 1440) / 60; return !hasEv('match') && h >= 16 && h <= 21; } },
+    factory: { icon: '🏭', title: 'Zakład stanął', kind: 'good', dur: [60, 120], demandAdd: -600, weight: 15,
+      desc: 'Duża fabryka przerwała produkcję — w sieci robi się nadmiar prądu.',
+      act: { label: 'Ładuj magazyny', fn: () => chargeAll() }, ok: () => !hasEv('factory') }
+  };
+  const hasEv = (k) => state.events.some(e => e.key === k);
+  function evEffects() {
+    const r = { demandMul: 1, demandAdd: 0, windMul: 1, coalCap: 1 };
+    state.events.forEach(e => {
+      const d = EVENTS[e.key]; if (!d) return;
+      if (d.demandMul) r.demandMul *= d.demandMul;
+      if (d.demandAdd) r.demandAdd += d.demandAdd;
+      if (d.windMul) r.windMul *= d.windMul;
+      if (d.coalCap) r.coalCap = Math.min(r.coalCap, d.coalCap);
+    });
+    return r;
+  }
+  function spawnEvent(forceKey) {
+    let key = forceKey;
+    if (!key) {
+      const valid = Object.keys(EVENTS).filter(k => EVENTS[k].ok());
+      if (!valid.length) return;
+      const total = valid.reduce((a, k) => a + EVENTS[k].weight, 0);
+      let r = Math.random() * total;
+      key = valid.find(k => (r -= EVENTS[k].weight) <= 0) || valid[0];
+    }
+    const d = EVENTS[key];
+    const ttl = rnd(d.dur[0], d.dur[1]);
+    state.events.push({ key, ttl });
+    addLog(`${d.icon} ${d.title} — ${d.desc}`, d.kind === 'good' ? 'good' : 'warn');
+    pushToast({ title: `${d.icon} ${d.title}`, desc: d.desc + ` (potrwa ok. ${fmtDur(ttl)})`, kind: d.kind, actionLabel: d.act.label, onAction: d.act.fn, ttl: 30 });
+    playTone(700, 0.1, 'triangle', 0.05);
+  }
+  function tickEvents() {
+    for (let i = state.events.length - 1; i >= 0; i--) {
+      const e = state.events[i];
+      e.ttl -= 5;
+      if (e.ttl <= 0) {
+        const d = EVENTS[e.key];
+        state.events.splice(i, 1);
+        if (d) { addLog(`Koniec: ${d.icon} ${d.title}.`, 'good'); pushToast({ title: `${d.icon} Koniec: ${d.title}`, desc: 'Sytuacja wróciła do normy.', kind: 'good', ttl: 6 }); }
+      }
+    }
+  }
+
+  // ---------- STAN POCZĄTKOWY ----------
+  function createInitialState(mode) {
+    const mc = MODES[mode];
     return {
-      mode,
-      day: 1,
-      minute: 360,
-      budget: startBudget,
-      reputation: 75,
-      freq: 50.00,
-      ace: 0,
-      autoBalance: false,
-      afrrEnabled: true,
-      afrrBand: 450,
-      mfrrTarget: 0,
-      mfrrActual: 0,
-      dsrActive: false,
-      curtailActive: false,
-      weather: {
-        windFactor: 0.58,
-        solarFactor: 0.2,
-        frost: mode === 'winter',
-        lowWind: false
-      },
-      stats: {
-        freqErrorSum: 0,
-        samples: 0,
-        entsoHelped: 0,
-        dayRevenue: 0
-      },
+      mode, minute: 360, budget: mc.startBudget, reputation: 75, freq: 50, ace: 0,
+      autoBalance: mc.autopilot, afrrEnabled: true, afrrBand: 450, mfrrTarget: 0, mfrrActual: 0,
+      dsrActive: false, curtailActive: false, blackouts: 0, blackoutCd: 0, over: false, won: false,
+      weather: { windFactor: 0.58, solarFactor: 0.1, lowWind: false },
+      events: [],
+      flags: { changedPlant: false, firstEvent: false },
+      prog: { stableMin: 0, built: 0, greenBuilt: 0, bessBuilt: 0, nuclearBuilt: 0, helped: 0, daysNoBlackout: 0 },
+      done: [], ach: {},
+      stats: { devSum: 0, samples: 0, green: 0, helped: 0, revenue: 0, blackouts: 0 },
+      run: { devSum: 0, samples: 0, green: 0, days: 0 },
+      lastRevH: 0,
       lines: [...BASE_LINES],
       plants: [
-        { id: 'belchatow', name: 'ELW Bełchatów', short: 'Bełchatów', type: 'coal', x: 0.47, y: 0.59, maxCap: 3600, targetPct: 82, currentMw: 2950, online: true, fault: false, arcm: true },
-        { id: 'kozienice', name: 'ELW Kozienice', short: 'Kozienice', type: 'coal', x: 0.58, y: 0.55, maxCap: 2600, targetPct: 78, currentMw: 2020, online: true, fault: false, arcm: true },
-        { id: 'jaworzno', name: 'ELW Jaworzno', short: 'Jaworzno', type: 'coal', x: 0.47, y: 0.73, maxCap: 2100, targetPct: 75, currentMw: 1575, online: true, fault: false, arcm: false },
-        { id: 'opole', name: 'ELW Opole', short: 'Opole', type: 'coal', x: 0.39, y: 0.68, maxCap: 1800, targetPct: 80, currentMw: 1440, online: true, fault: false, arcm: true },
-        { id: 'turow', name: 'ELW Turów', short: 'Turów', type: 'coal', x: 0.28, y: 0.66, maxCap: 1200, targetPct: 75, currentMw: 900, online: true, fault: false, arcm: false },
-        { id: 'polaniec', name: 'ELW Połaniec', short: 'Połaniec', type: 'coal', x: 0.58, y: 0.71, maxCap: 1400, targetPct: 72, currentMw: 1000, online: true, fault: false, arcm: false },
-        { id: 'patnow', name: 'Gaz Pątnów-Konin', short: 'Konin', type: 'gas', x: 0.43, y: 0.48, maxCap: 1100, targetPct: 55, currentMw: 605, online: true, fault: false, arcm: true },
-        { id: 'dolna_odra', name: 'Gaz Dolna Odra', short: 'Dolna Odra', type: 'gas', x: 0.27, y: 0.34, maxCap: 1350, targetPct: 50, currentMw: 675, online: true, fault: false, arcm: true },
-        { id: 'warszawa', name: 'EC Warszawa', short: 'Warszawa', type: 'gas', x: 0.56, y: 0.46, maxCap: 950, targetPct: 60, currentMw: 570, online: true, fault: false, arcm: true },
-        { id: 'zielona_gora', name: 'EC Zielona Góra', short: 'Zielona Góra', type: 'gas', x: 0.29, y: 0.51, maxCap: 450, targetPct: 70, currentMw: 315, online: true, fault: false, arcm: true },
-        { id: 'gdansk', name: 'Wiatr Pomorze', short: 'Gdańsk/Słupsk', type: 'wind', x: 0.42, y: 0.26, maxCap: 2200, targetPct: 100, currentMw: 1270, online: true, fault: false, arcm: false },
-        { id: 'bydgoszcz', name: 'Wiatr Kujawy', short: 'Bydgoszcz', type: 'wind', x: 0.43, y: 0.37, maxCap: 1600, targetPct: 100, currentMw: 920, online: true, fault: false, arcm: false },
-        { id: 'poznan', name: 'Słońce Wielkopolska', short: 'Poznań', type: 'solar', x: 0.36, y: 0.46, maxCap: 1900, targetPct: 100, currentMw: 380, online: true, fault: false, arcm: false },
-        { id: 'bialystok', name: 'Słońce Podlasie', short: 'Białystok', type: 'solar', x: 0.67, y: 0.38, maxCap: 1200, targetPct: 100, currentMw: 240, online: true, fault: false, arcm: false },
-        { id: 'zarnowiec_esp', name: 'Magazyn Żarnowiec', short: 'Magazyn Płn.', type: 'bess', x: 0.44, y: 0.21, maxCap: 1200, storedMwh: 4800, maxMwh: 7200, mode: 'idle', currentMw: 0, online: true, fault: false, arcm: true }
+        { id: 'belchatow', name: 'ELW Bełchatów', short: 'Bełchatów', type: 'coal', x: 0.47, y: 0.59, maxCap: 3600, targetPct: 70, currentMw: 0, online: true, fault: false },
+        { id: 'kozienice', name: 'ELW Kozienice', short: 'Kozienice', type: 'coal', x: 0.58, y: 0.55, maxCap: 2600, targetPct: 70, currentMw: 0, online: true, fault: false },
+        { id: 'jaworzno', name: 'ELW Jaworzno', short: 'Jaworzno', type: 'coal', x: 0.47, y: 0.73, maxCap: 2100, targetPct: 70, currentMw: 0, online: true, fault: false },
+        { id: 'opole', name: 'ELW Opole', short: 'Opole', type: 'coal', x: 0.39, y: 0.68, maxCap: 1800, targetPct: 70, currentMw: 0, online: true, fault: false },
+        { id: 'turow', name: 'ELW Turów', short: 'Turów', type: 'coal', x: 0.28, y: 0.66, maxCap: 1200, targetPct: 70, currentMw: 0, online: true, fault: false },
+        { id: 'polaniec', name: 'ELW Połaniec', short: 'Połaniec', type: 'coal', x: 0.58, y: 0.71, maxCap: 1400, targetPct: 70, currentMw: 0, online: true, fault: false },
+        { id: 'patnow', name: 'Gaz Pątnów-Konin', short: 'Konin', type: 'gas', x: 0.43, y: 0.48, maxCap: 1100, targetPct: 70, currentMw: 0, online: true, fault: false },
+        { id: 'dolna_odra', name: 'Gaz Dolna Odra', short: 'Dolna Odra', type: 'gas', x: 0.27, y: 0.34, maxCap: 1350, targetPct: 70, currentMw: 0, online: true, fault: false },
+        { id: 'warszawa', name: 'EC Warszawa', short: 'Warszawa', type: 'gas', x: 0.56, y: 0.46, maxCap: 950, targetPct: 70, currentMw: 0, online: true, fault: false },
+        { id: 'zielona_gora', name: 'EC Zielona Góra', short: 'Zielona Góra', type: 'gas', x: 0.29, y: 0.51, maxCap: 450, targetPct: 70, currentMw: 0, online: true, fault: false },
+        { id: 'gdansk', name: 'Wiatr Pomorze', short: 'Pomorze', type: 'wind', x: 0.42, y: 0.26, maxCap: 2200, targetPct: 100, currentMw: 0, online: true, fault: false },
+        { id: 'bydgoszcz', name: 'Wiatr Kujawy', short: 'Kujawy', type: 'wind', x: 0.43, y: 0.37, maxCap: 1600, targetPct: 100, currentMw: 0, online: true, fault: false },
+        { id: 'poznan', name: 'Słońce Wielkopolska', short: 'Poznań PV', type: 'solar', x: 0.36, y: 0.46, maxCap: 1900, targetPct: 100, currentMw: 0, online: true, fault: false },
+        { id: 'bialystok', name: 'Słońce Podlasie', short: 'Białystok PV', type: 'solar', x: 0.67, y: 0.38, maxCap: 1200, targetPct: 100, currentMw: 0, online: true, fault: false },
+        { id: 'zarnowiec_esp', name: 'Magazyn Żarnowiec', short: 'Żarnowiec', type: 'bess', x: 0.44, y: 0.21, maxCap: 1200, storedMwh: 4800, maxMwh: 7200, mode: 'idle', currentMw: 0, online: true, fault: false }
       ],
       slots: [
-        { id: 'slot_baltic', name: 'Choczewo (Bałtyk)', x: 0.38, y: 0.22, built: false },
+        { id: 'slot_baltic', name: 'Choczewo (Bałtyk)', x: 0.37, y: 0.22, built: false },
         { id: 'slot_mazury', name: 'Olsztyn / Mazury', x: 0.54, y: 0.29, built: false },
         { id: 'slot_lublin', name: 'Lublin / Chełm', x: 0.67, y: 0.59, built: false },
         { id: 'slot_podkarpacie', name: 'Rzeszów / Krosno', x: 0.64, y: 0.77, built: false },
-        { id: 'slot_koszalin', name: 'Koszalin', x: 0.31, y: 0.27, built: false }
+        { id: 'slot_koszalin', name: 'Koszalin', x: 0.31, y: 0.27, built: false },
+        { id: 'slot_lodz', name: 'Łódź', x: 0.52, y: 0.52, built: false },
+        { id: 'slot_wroclaw', name: 'Wrocław', x: 0.33, y: 0.60, built: false },
+        { id: 'slot_kielce', name: 'Kielce', x: 0.53, y: 0.65, built: false },
+        { id: 'slot_elk', name: 'Ełk / Suwałki', x: 0.64, y: 0.30, built: false }
       ],
       links: [
-        { id: 'se', code: 'PL ↔ SE', name: 'Kabel ze Szwecją (SwePol Link)', x: 0.33, y: 0.13, fromPlant: 'gdansk', cap: 600, flowMw: 0 },
-        { id: 'lt', code: 'PL ↔ LT', name: 'Łącze z Litwą (LitPol Link)', x: 0.72, y: 0.18, fromPlant: 'bialystok', cap: 500, flowMw: 0 },
-        { id: 'de', code: 'PL ↔ DE', name: 'Łącza z Niemcami', x: 0.17, y: 0.42, fromPlant: 'dolna_odra', cap: 1500, flowMw: 0 },
-        { id: 'cz', code: 'PL ↔ CZ', name: 'Łącza z Czechami', x: 0.34, y: 0.75, fromPlant: 'opole', cap: 1000, flowMw: 0 },
-        { id: 'sk', code: 'PL ↔ SK', name: 'Łącze ze Słowacją', x: 0.52, y: 0.85, fromPlant: 'polaniec', cap: 900, flowMw: 0 },
-        { id: 'ua', code: 'PL ↔ UA', name: 'Łącze z Ukrainą', x: 0.80, y: 0.63, fromPlant: 'polaniec', cap: 600, flowMw: 0 }
+        { id: 'se', code: 'PL↔SE', name: 'Kabel ze Szwecją', x: 0.33, y: 0.13, fromPlant: 'gdansk', cap: 600, flowMw: 0 },
+        { id: 'lt', code: 'PL↔LT', name: 'Łącze z Litwą', x: 0.72, y: 0.18, fromPlant: 'bialystok', cap: 500, flowMw: 0 },
+        { id: 'de', code: 'PL↔DE', name: 'Łącza z Niemcami', x: 0.17, y: 0.42, fromPlant: 'dolna_odra', cap: 1500, flowMw: 0 },
+        { id: 'cz', code: 'PL↔CZ', name: 'Łącza z Czechami', x: 0.34, y: 0.77, fromPlant: 'opole', cap: 1000, flowMw: 0 },
+        { id: 'sk', code: 'PL↔SK', name: 'Łącze ze Słowacją', x: 0.52, y: 0.87, fromPlant: 'polaniec', cap: 900, flowMw: 0 },
+        { id: 'ua', code: 'PL↔UA', name: 'Łącze z Ukrainą', x: 0.82, y: 0.63, fromPlant: 'polaniec', cap: 600, flowMw: 0 }
       ],
       entsoRequests: [],
-      logs: [
-        { text: '06:00 — Zaczynasz zmianę! Pilnuj, aby częstotliwość trzymała się okolic 50.00 Hz.', cls: 'good' }
-      ]
+      logs: [{ text: '06:00 — Zaczynasz zmianę! Pilnuj, żeby wskaźnik był w zielonym.', cls: 'good' }]
     };
+  }
+
+  function solarAt(h) { return Math.max(0, Math.sin(((h - 5.5) / 13.5) * Math.PI)); }
+  function getDemandMw() {
+    const h = (state.minute % 1440) / 60;
+    let base;
+    if (h < 5) base = 15200 + h * 150;
+    else if (h < 11) base = 15950 + (h - 5) * 680;
+    else if (h < 16) base = 20030 - (h - 11) * 140;
+    else if (h < 20.5) base = 19330 + (h - 16) * 520;
+    else base = 21670 - (h - 20.5) * 1450;
+    const em = evEffects();
+    base = base * DEMAND_SCALE * M().demandMul * em.demandMul + em.demandAdd;
+    if (state.dsrActive) base -= 500;
+    if (state.curtailActive) base -= 900;
+    return Math.round(base);
+  }
+  function renewOutput() {
+    const em = evEffects(); let s = 0;
+    state.plants.forEach(p => {
+      if (p.fault || !p.online) return;
+      if (p.type === 'wind') s += p.maxCap * state.weather.windFactor * em.windMul * p.targetPct / 100;
+      if (p.type === 'solar') s += p.maxCap * state.weather.solarFactor * p.targetPct / 100;
+    });
+    return s;
+  }
+  // ustawia moc bloków tak, żeby produkcja ≈ zużycie (start gry / po blackoucie)
+  function balanceThermal() {
+    const demand = getDemandMw();
+    const net = state.links.reduce((a, l) => a + l.flowMw, 0);
+    const bess = state.plants.filter(p => p.type === 'bess').reduce((a, p) => a + p.currentMw, 0);
+    const nuc = state.plants.filter(p => p.type === 'nuclear' && p.online && !p.fault).reduce((a, p) => a + p.maxCap * p.targetPct / 100, 0);
+    const need = demand + net - renewOutput() - bess - state.mfrrActual - nuc;
+    const th = state.plants.filter(p => (p.type === 'coal' || p.type === 'gas') && p.online && !p.fault);
+    const sumMax = th.reduce((a, p) => a + p.maxCap, 0) || 1;
+    const pct = Math.max(20, Math.min(100, need / sumMax * 100));
+    th.forEach(p => { p.targetPct = pct; p.currentMw = p.maxCap * pct / 100; });
   }
 
   function addLog(text, cls = '') {
     const hh = String(Math.floor(state.minute / 60) % 24).padStart(2, '0');
     const mm = String(Math.floor(state.minute % 60)).padStart(2, '0');
     state.logs.unshift({ text: `${hh}:${mm} — ${text}`, cls });
-    if (state.logs.length > 35) state.logs.pop();
-    if (activeTab === 'tabLog') renderLogTab();
+    if (state.logs.length > 40) state.logs.pop();
   }
 
-  window.startGame = function(mode) {
+  // ---------- START / ZAPIS ----------
+  window.startGame = function (mode) {
     state = createInitialState(mode);
-    toasts = [];
+    state.weather.solarFactor = solarAt((state.minute % 1440) / 60);
+    state.plants.forEach(p => { if (p.type === 'wind') p.currentMw = Math.round(p.maxCap * state.weather.windFactor); if (p.type === 'solar') p.currentMw = Math.round(p.maxCap * state.weather.solarFactor); });
+    if (MODES[mode].frostStart) { state.events.push({ key: 'frost', ttl: 1800 }); }
+    balanceThermal();
+    toasts = []; floaters = []; hist.length = 0; selectedEntity = null; inspSig = '';
+    $('startModal').style.display = 'none';
+    paused = false; speed = 1;
     renderToasts();
-    document.getElementById('startModal').style.display = 'none';
-    tutStep = 1;
-    updateTutorial();
+    pushToast({ title: '👋 Witaj w dyspozytorni!', desc: 'Twoje zadanie: trzymać wskaźnik częstotliwości w zielonym. Pierwszy cel jest na pasku pod górną belką — kliknij podświetloną elektrownię.', kind: 'good', ttl: 30 });
     playTone(520, 0.1);
     renderAll();
   };
-
-  window.loadSavedGame = function() {
+  window.loadSavedGame = function () {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return;
       state = JSON.parse(raw);
-      if (!state.lines) state.lines = [...BASE_LINES];
-      toasts = [];
-      renderToasts();
-      document.getElementById('startModal').style.display = 'none';
+      if (!MODES[state.mode]) state.mode = 'standard';
+      toasts = []; floaters = []; hist.length = 0; selectedEntity = null; inspSig = '';
+      $('startModal').style.display = 'none';
+      paused = false;
       addLog('Wczytano zapisaną grę.', 'good');
       renderAll();
-    } catch (e) {}
+    } catch (e) { pushToast({ title: 'Nie udało się wczytać zapisu', desc: 'Zacznij nową grę.', kind: 'warn', ttl: 8 }); }
   };
-
-  window.resetToMenu = function() {
-    document.getElementById('infoModal').style.display = 'none';
-    document.getElementById('startModal').style.display = 'flex';
-    checkSavedGame();
+  window.resetToMenu = function () {
+    $('menuModal').style.display = 'none'; $('endModal').style.display = 'none'; $('reportModal').style.display = 'none';
+    $('startModal').style.display = 'flex';
+    paused = true; checkSavedGame();
   };
-
-  window.closeReport = function() {
-    document.getElementById('reportModal').style.display = 'none';
-    paused = false;
-    updateControlButtons();
-  };
-
-  function saveGame(silent = false) {
-    if (!state) return;
+  window.saveGame = function (silent) {
+    if (!state || state.over) return;
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-      if (!silent) {
-        addLog('Zapisano grę w przeglądarce.', 'good');
-        pushToast({ title: '💾 Gra zapisana', desc: 'Twój postęp został bezpiecznie zapisany.', kind: 'good', ttl: 5 });
-        playTone(660, 0.08);
-      }
+      if (!silent) { addLog('Zapisano grę w przeglądarce.', 'good'); pushToast({ title: '💾 Gra zapisana', desc: 'Twój postęp jest bezpieczny.', kind: 'good', ttl: 5 }); playTone(660, 0.08); }
     } catch (e) {}
-  }
-
+  };
   function checkSavedGame() {
-    const raw = localStorage.getItem(SAVE_KEY);
-    document.getElementById('resumeSaveWrap').style.display = raw ? 'block' : 'none';
+    let raw = null; try { raw = localStorage.getItem(SAVE_KEY); } catch (e) {}
+    $('resumeSaveWrap').style.display = raw ? 'block' : 'none';
+  }
+  window.openMenu = () => { menuPrevPaused = paused; paused = true; applySettings(); $('menuModal').style.display = 'flex'; updateControlButtons(); };
+  window.closeMenu = () => { $('menuModal').style.display = 'none'; paused = menuPrevPaused; updateControlButtons(); };
+  window.closeReport = () => { $('reportModal').style.display = 'none'; paused = false; updateControlButtons(); };
+
+  // ---------- AKCJE GRACZA ----------
+  const gasPlants = () => state.plants.filter(p => p.type === 'gas' && !p.fault);
+  function setTarget(p, pct, silentFloat) {
+    const old = p.targetPct;
+    p.targetPct = pct;
+    const delta = Math.round((pct - old) / 100 * p.maxCap);
+    if (!silentFloat && Math.abs(delta) >= 10) floatAt(p, `${delta > 0 ? '+' : ''}${delta} MW`, delta > 0 ? '#34d399' : '#fbbf24');
+  }
+  function quickGas() {
+    gasPlants().forEach(p => { p.online = true; setTarget(p, 100); });
+    state.flags.changedPlant = true;
+    addLog('Elektrownie gazowe ustawione na 100% mocy.', 'good'); playTone(580, 0.08);
+  }
+  function addPower() {
+    gasPlants().forEach(p => { p.online = true; setTarget(p, Math.min(100, p.targetPct + 20)); });
+    state.plants.filter(p => p.type === 'bess' && !p.fault && p.storedMwh > 200).forEach(b => { b.mode = 'discharge'; floatAt(b, 'oddaje', '#34d399'); });
+    state.flags.changedPlant = true;
+    addLog('Dodano mocy z gazu i magazynów.', 'good'); playTone(620, 0.08);
+  }
+  function reducePower() {
+    state.plants.filter(p => p.type === 'bess' && !p.fault && p.storedMwh < p.maxMwh - 200).forEach(b => { b.mode = 'charge'; floatAt(b, 'ładuje', '#38bdf8'); });
+    state.plants.filter(p => (p.type === 'coal' || p.type === 'gas') && !p.fault).forEach(p => setTarget(p, Math.max(25, p.targetPct - 10)));
+    state.flags.changedPlant = true;
+    addLog('Zmniejszono moc bloków i naładowano magazyny.', 'good'); playTone(540, 0.08);
+  }
+  function chargeAll() { state.plants.filter(p => p.type === 'bess' && !p.fault).forEach(p => { p.mode = 'charge'; floatAt(p, 'ładuje', '#38bdf8'); }); addLog('Magazyny ładują się z sieci.'); }
+  function dischargeAll() { state.plants.filter(p => p.type === 'bess' && !p.fault).forEach(p => { p.mode = 'discharge'; floatAt(p, 'oddaje', '#34d399'); }); addLog('Magazyny oddają prąd do sieci.', 'good'); }
+  function mfrrAdd(n) { state.mfrrTarget = Math.min(1500, Math.max(n, state.mfrrTarget)); addLog(`Rezerwa awaryjna: +${state.mfrrTarget} MW.`, 'good'); }
+  window.repairPlant = (id) => {
+    const p = state.plants.find(x => x.id === id);
+    if (!p || !p.fault) return;
+    if (state.budget < REPAIR_COST) { pushToast({ title: '⚠️ Za mało środków', desc: `Naprawa kosztuje ${REPAIR_COST} mln zł.`, kind: 'warn', ttl: 6 }); return; }
+    state.budget = +(state.budget - REPAIR_COST).toFixed(1);
+    p.fault = false;
+    addLog(`Naprawiono: ${p.name}.`, 'good');
+    pushToast({ title: `🔧 Naprawiono: ${p.name}`, desc: 'Elektrownia znów podaje moc do sieci.', kind: 'good', ttl: 6 });
+    playTone(640, 0.08);
+    inspSig = ''; renderInspector(); updateAdvisor();
+  };
+  window.setPlantTarget = (id, val, commit) => {
+    const p = state.plants.find(x => x.id === id);
+    if (!p) return;
+    const old = p.targetPct;
+    p.targetPct = Number(val);
+    state.flags.changedPlant = true;
+    if (commit && Math.abs(p.targetPct - old) > 0.5) {
+      const d = Math.round((p.targetPct - old) / 100 * p.maxCap);
+      floatAt(p, `${d > 0 ? '+' : ''}${d} MW`, d > 0 ? '#34d399' : '#fbbf24');
+    }
+    updateInspectorLive();
+  };
+  window.presetTarget = (id, pct) => {
+    const p = state.plants.find(x => x.id === id);
+    if (!p) return;
+    setTarget(p, pct); state.flags.changedPlant = true; playTone(560, 0.04);
+    updateInspectorLive();
+  };
+  window.togglePlantOnline = (id) => {
+    const p = state.plants.find(x => x.id === id);
+    if (p) { p.online = !p.online; state.flags.changedPlant = true; playTone(480, 0.06); inspSig = ''; renderInspector(); }
+  };
+  window.modernizePlant = (id) => {
+    const p = state.plants.find(x => x.id === id);
+    if (!p || p.upgraded || p.fault || state.budget < 90) return;
+    state.budget = +(state.budget - 90).toFixed(1);
+    p.upgraded = true;
+    p.maxCap = Math.round(p.maxCap * 1.15);
+    if (p.type === 'bess') p.maxMwh = Math.round(p.maxMwh * 1.15);
+    floatAt(p, '+15% mocy', '#c084fc');
+    addLog(`Zmodernizowano ${p.name} (+15% mocy).`, 'good');
+    playTone(700, 0.1);
+    inspSig = ''; renderInspector();
+  };
+  window.setBessMode = (id, mode) => {
+    const p = state.plants.find(x => x.id === id);
+    if (p) { p.mode = mode; state.flags.changedPlant = true; playTone(540, 0.05); inspSig = ''; renderInspector(); }
+  };
+  window.setLinkFlow = (id, val, commit) => {
+    const l = state.links.find(x => x.id === id);
+    if (!l) return;
+    l.flowMw = Number(val);
+    if (commit !== false) { floatAt(l, l.flowMw === 0 ? '0 MW' : (l.flowMw > 0 ? `wysyłamy ${l.flowMw}` : `kupujemy ${-l.flowMw}`), l.flowMw > 0 ? '#fbbf24' : '#38bdf8'); }
+    inspSig = ''; renderInspector(); updateEntsoLive();
+  };
+  window.selectEntity = (ent) => {
+    selectedEntity = ent; inspSig = '';
+    if (ent.kind === 'slot') { switchTab('tabBuild'); renderBuildTab(); }
+    else { switchTab('tabNode'); renderInspector(); }
+    expandSheet();
+  };
+
+  // ---------- AUTOPILOT ----------
+  function autopilot(rawIn) {
+    const em = evEffects();
+    const bessAll = state.plants.filter(p => p.type === 'bess' && !p.fault);
+    // bilans bez magazynów: najpierw dopasowujemy bloki cieplne, magazyny tylko gdy to nie wystarcza
+    const raw = rawIn - bessAll.reduce((a, p) => a + p.currentMw, 0);
+    const thermal = state.plants.filter(p => (p.type === 'gas' || p.type === 'coal') && p.online && !p.fault);
+    // uwzględnij zmiany już zlecone, do których bloki jeszcze dochodzą (inaczej autopilot "przeregulowuje")
+    const pending = thermal.reduce((acc, p) => acc + (p.maxCap * Math.min(p.targetPct, p.type === 'coal' ? em.coalCap * 100 : 100) / 100 - p.currentMw), 0);
+    let need = (-raw - pending) * 0.6;
+    if (Math.abs(need) >= 120) {
+      const groups = [thermal.filter(p => p.type === 'gas'), thermal.filter(p => p.type === 'coal')];
+      for (const grp of groups) {
+        if (Math.abs(need) < 20 || !grp.length) continue;
+        const room = grp.map(p => {
+          const maxPct = p.type === 'coal' ? em.coalCap * 100 : 100;
+          return need > 0 ? Math.max(0, (maxPct - p.targetPct) / 100 * p.maxCap) : Math.max(0, (p.targetPct - 20) / 100 * p.maxCap);
+        });
+        const totalRoom = room.reduce((a, b) => a + b, 0);
+        if (totalRoom <= 0) continue;
+        const apply = Math.min(Math.abs(need), totalRoom);
+        grp.forEach((p, i) => { p.targetPct += (need > 0 ? 1 : -1) * (apply * room[i] / totalRoom) / p.maxCap * 100; });
+        need -= (need > 0 ? 1 : -1) * apply;
+      }
+    }
+    // magazyny pomagają tylko przy tym, czego bloki nie dały rady pokryć
+    bessAll.forEach(b => {
+      if (need > 150 && b.storedMwh > 150) b.mode = 'discharge';
+      else if (need < -200 && b.storedMwh < b.maxMwh - 150) b.mode = 'charge';
+      else b.mode = 'idle';
+    });
   }
 
-  const TUT_STEPS = [
-    'Krok 1/3: Patrz na Częstotliwość (cel: ok. 50.00 Hz). Kliknij dowolną elektrownię na mapie Polski, żeby zmienić jej moc.',
-    'Krok 2/3: Gdy na górze mapy wyskoczy powiadomienie (np. awaria albo zmiana pogody), możesz kliknąć przycisk od razu na karcie!',
-    'Krok 3/3: Masz gotówkę? Kliknij punkt [+] na mapie i postaw nową elektrownię — od razu połączy się liniami z resztą sieci.'
-  ];
-  function updateTutorial() {
-    const b = document.getElementById('tutBanner');
-    if (tutStep >= 1 && tutStep <= 3) {
-      b.style.display = 'flex';
-      document.getElementById('tutText').textContent = TUT_STEPS[tutStep - 1];
-    } else {
-      b.style.display = 'none';
-    }
+  // ---------- BLACKOUT / KONIEC ----------
+  function triggerBlackout(deficit) {
+    state.blackouts++; state.stats.blackouts++; state.prog.daysNoBlackout = 0;
+    state.budget = +(state.budget - 150).toFixed(1);
+    state.reputation = Math.max(0, state.reputation - 12);
+    state.freq = 50; state.blackoutCd = 12;
+    balanceThermal();
+    const left = M().blackouts - state.blackouts;
+    addLog(`BLACKOUT! Zadziałała automatyka obronna — koszt 150 mln zł. (${state.blackouts}/${M().blackouts})`, 'crit');
+    let extra = '';
+    if (deficit && !state.dsrActive) { state.dsrActive = true; extra = ' Automatyka odłączyła część fabryk (−500 MW) — możesz je włączyć z powrotem w „Pomoc awaryjna".'; }
+    pushToast({ title: `🚨 Blackout (${state.blackouts}/${M().blackouts})`, desc: `Odchylenie częstotliwości było za duże. System przywrócił równowagę kosztem 150 mln zł.${extra}${left > 0 && left < 99 ? ` Zostało prób: ${left}.` : ''}`, kind: 'crit', ttl: 40 });
+    playTone(160, 0.4, 'sawtooth', 0.08);
+    if (state.blackouts >= M().blackouts) gameOver('blackout');
   }
-  document.getElementById('tutNextBtn').onclick = () => { tutStep++; updateTutorial(); playTone(500, 0.05); };
-  document.getElementById('tutSkipBtn').onclick = () => { tutStep = 0; updateTutorial(); };
-
-  function getDemandMw() {
-    const h = (state.minute % 1440) / 60;
-    let base = 17500;
-    if (h < 5) base = 15200 + h * 150;
-    else if (h < 11) base = 15950 + (h - 5) * 680;
-    else if (h < 16) base = 20030 - (h - 11) * 140;
-    else if (h < 20.5) base = 19330 + (h - 16) * 520;
-    else base = 21670 - (h - 20.5) * 1450;
-
-    if (state.weather.frost) base *= 1.13;
-    if (state.dsrActive) base -= 500;
-    if (state.curtailActive) base -= 900;
-    return Math.round(base);
+  function gameOver(reason) {
+    state.over = true; paused = true;
+    const t = { blackout: ['⚡ Zbyt wiele blackoutów', 'Sieć nie wytrzymała — zbyt wiele awaryjnych wyłączeń. Dyspozytor zmieniony na innego.'],
+      bankrupt: ['💸 Bankructwo', 'Budżet spadł tak nisko, że nie masz już czym finansować napraw i zakupów prądu.'],
+      reputation: ['🌐 Utrata zaufania', 'Sąsiedzi przestali ufać polskiej sieci i odłączyli połączenia.'] }[reason];
+    $('endTitle').textContent = t[0]; $('endText').textContent = t[1];
+    $('endBody').innerHTML = `
+      <div class="row"><span>Przetrwane doby:</span><b>${state.run.days}</b></div>
+      <div class="row"><span>Blackouty:</span><b>${state.blackouts}</b></div>
+      <div class="row"><span>Czas w zielonej strefie:</span><b>${state.run.samples ? Math.round(state.run.green / state.run.samples * 100) : 0}%</b></div>
+      <div class="row"><span>Zrealizowane cele:</span><b>${state.done.length}/${MISSIONS.length}</b></div>`;
+    $('endModal').style.display = 'flex';
+    updateControlButtons();
   }
 
-  function updateAdvisor() {
-    if (!state) return;
-    const msgEl = document.getElementById('advisorMsg');
-    const badgeEl = document.getElementById('advisorBadge');
-    const btnEl = document.getElementById('advisorActionBtn');
-
-    const faulted = state.plants.find(p => p.fault);
-    if (faulted) {
-      badgeEl.textContent = 'AWARIA';
-      badgeEl.style.color = 'var(--red)';
-      msgEl.textContent = `Wyłączyła się elektrownia ${faulted.name} (brakuje ${faulted.maxCap} MW). Napraw ją, żeby odzyskać moc.`;
-      btnEl.textContent = `🔧 Napraw ${faulted.short} (35 mln zł)`;
-      btnEl.onclick = () => {
-        if (state.budget >= 35) {
-          state.budget = +(state.budget - 35).toFixed(1);
-          faulted.fault = false;
-          addLog(`Naprawiono blok: ${faulted.name}.`, 'good');
-          playTone(660, 0.08);
-          updateAdvisor();
-          drawMap();
-        }
-      };
-      return;
-    }
-
-    if (state.freq < 49.90) {
-      badgeEl.textContent = 'ZA MAŁO PRĄDU';
-      badgeEl.style.color = 'var(--amber)';
-      msgEl.textContent = `Częstotliwość spadła do ${state.freq.toFixed(2)} Hz — ludzie zużywają teraz więcej prądu, niż produkujemy. Dodaj mocy z gazu lub magazynów.`;
-      btnEl.textContent = '⚡ Dodaj mocy (Gaz + Magazyny)';
-      btnEl.onclick = () => {
-        state.plants.filter(p => p.type === 'gas' && !p.fault).forEach(p => { p.online = true; p.targetPct = Math.min(100, p.targetPct + 20); });
-        state.plants.filter(p => p.type === 'bess' && !p.fault && p.storedMwh > 200).forEach(b => b.mode = 'discharge');
-        addLog('Dodano mocy z elektrowni gazowych i magazynów.', 'good');
-        playTone(620, 0.08);
-      };
-      return;
-    }
-
-    if (state.freq > 50.10) {
-      badgeEl.textContent = 'ZA DUŻO PRĄDU';
-      badgeEl.style.color = 'var(--amber)';
-      msgEl.textContent = `Częstotliwość wzrosła do ${state.freq.toFixed(2)} Hz — mamy nadwyżkę prądu w sieci. Naładuj magazyny albo lekko przykręć bloki.`;
-      btnEl.textContent = '🔋 Naładuj magazyny z nadwyżki';
-      btnEl.onclick = () => {
-        state.plants.filter(p => p.type === 'bess' && !p.fault && p.storedMwh < p.maxMwh - 200).forEach(b => b.mode = 'charge');
-        state.plants.filter(p => (p.type === 'coal' || p.type === 'gas') && !p.fault).forEach(p => { p.targetPct = Math.max(25, p.targetPct - 10); });
-        addLog('Skierowano nadwyżkę prądu do ładowania magazynów.', 'good');
-        playTone(540, 0.08);
-      };
-      return;
-    }
-
-    badgeEl.textContent = 'WSZYSTKO GRA';
-    badgeEl.style.color = 'var(--green)';
-    msgEl.textContent = `Sieć pracuje równo (częstotliwość ~50.00 Hz). Możesz rozbudować system o nowe źródła w punktach [+] albo poeksperymentować z wymianą zagraniczną.`;
-    btnEl.textContent = '🏗️ Przejdź do budowy elektrowni';
-    btnEl.onclick = () => switchTab('tabBuild');
-  }
-
+  // ---------- SYMULACJA ----------
   function simStep() {
-    if (!state || paused) return;
-
+    if (!state || paused || state.over) return;
+    const mc = M();
+    const prevDay = Math.floor(state.minute / 1440);
     state.minute += 5;
+    const newDay = Math.floor(state.minute / 1440);
     const h = (state.minute % 1440) / 60;
+    const grace = (newDay + 1) <= mc.grace;
 
-    // Update toast TTLs
-    for (let i = toasts.length - 1; i >= 0; i--) {
-      toasts[i].ttl -= 1;
-      if (toasts[i].ttl <= 0) toasts.splice(i, 1);
-    }
-    renderToasts();
-
-    if (state.minute >= state.day * 1440) {
-      showDailyReport();
-      state.day++;
-    }
-
-    // Weather dynamics with clear human explanations
-    state.weather.solarFactor = Math.max(0, Math.sin(((h - 5.5) / 13.5) * Math.PI));
+    tickEvents();
+    state.weather.solarFactor = solarAt(h);
     if (Math.random() < 0.08) {
       const prevLow = state.weather.lowWind;
       state.weather.windFactor = Math.max(0.08, Math.min(0.95, state.weather.windFactor + (Math.random() - 0.5) * 0.14));
       state.weather.lowWind = state.weather.windFactor < 0.22;
       if (!prevLow && state.weather.lowWind) {
-        addLog('Wiatr osłabł — farmy wiatrowe produkują mniej prądu.', 'warn');
-        pushToast({
-          title: '🌬️ Wiatr osłabł (cisza wiatrowa)',
-          desc: 'Farmy wiatrowe dają teraz mało mocy. Jeśli częstotliwość zacznie spadać, podkręć gaz lub węgiel.',
-          kind: 'warn',
-          actionLabel: 'Podkręć gaz',
-          onAction: () => {
-            state.plants.filter(p => p.type === 'gas' && !p.fault).forEach(p => { p.online = true; p.targetPct = Math.min(100, p.targetPct + 20); });
-          }
-        });
+        addLog('Wiatr osłabł — farmy wiatrowe dają mało prądu.', 'warn');
+        pushToast({ title: '🌬️ Cisza wiatrowa', desc: 'Wiatraki dają teraz mało mocy. Jeśli częstotliwość spada, dołóż gaz.', kind: 'warn', actionLabel: 'Dodaj mocy', onAction: () => addPower(), ttl: 25 });
       } else if (prevLow && !state.weather.lowWind) {
-        addLog('Wiatr znów wieje mocniej — farmy wiatrowe wróciły do pracy.', 'good');
-        pushToast({
-          title: '🌬️ Wiatr znów mocniejszy',
-          desc: 'Farmy wiatrowe zwiększają produkcję — możesz lekko przykręcić droższe bloki gazowe.',
-          kind: 'good',
-          ttl: 8
-        });
+        addLog('Wiatr znów mocniejszy.', 'good');
       }
     }
+    if (!grace && Math.random() < 0.007 * mc.events) spawnEvent();
+    if (!grace && Math.random() < mc.fault) spawnFault();
+    if (state.entsoRequests.length < 2 && state.minute >= 480 && Math.random() < 0.012 * (state.mode === 'winter' ? 1.6 : 1)) spawnRequest();
 
-    if (Math.random() < 0.015) {
-      state.weather.frost = !state.weather.frost;
-      if (state.weather.frost) {
-        addLog('Przyszedł mróz — zużycie prądu w domach wzrosło o 13%.', 'warn');
-        pushToast({
-          title: '❄️ Przyszedł mróz (+13% zużycia)',
-          desc: 'W całej Polsce wzrósł pobór prądu na ogrzewanie. Obserwuj częstotliwość i dokładaj mocy w razie potrzeby.',
-          kind: 'warn',
-          actionLabel: 'Zwiększ moc gazu',
-          onAction: () => {
-            state.plants.filter(p => p.type === 'gas' && !p.fault).forEach(p => { p.online = true; p.targetPct = 100; });
-          }
-        });
-      } else {
-        addLog('Ociepliło się — zużycie prądu spadło do normalnego poziomu.', 'good');
-        pushToast({
-          title: '🌤️ Ociepliło się — mniejszy pobór prądu',
-          desc: 'Zapotrzebowanie w domach spadło. Jeśli częstotliwość rośnie powyżej 50.10 Hz, przykręć bloki.',
-          kind: 'good',
-          ttl: 8
-        });
-      }
-    }
-
-    // Plant faults with instant 1-click toast repair
-    const faultChance = state.mode === 'sandbox' ? 0.004 : (state.mode === 'winter' ? 0.015 : 0.009);
-    if (Math.random() < faultChance) {
-      const candidates = state.plants.filter(p => !p.fault && p.online && (p.type === 'coal' || p.type === 'gas'));
-      if (candidates.length) {
-        const victim = candidates[Math.floor(Math.random() * candidates.length)];
-        victim.fault = true;
-        victim.currentMw = 0;
-        addLog(`AWARIA: ${victim.name} wyłączyła się (utrata ${victim.maxCap} MW).`, 'crit');
-        pushToast({
-          title: `🚨 Awaria: ${victim.name}`,
-          desc: `Wypadło ${victim.maxCap} MW z sieci. Napraw blok albo uzupełnij moc innymi elektrowniami.`,
-          kind: 'crit',
-          actionLabel: 'Napraw (35 mln)',
-          onAction: () => window.repairPlant(victim.id),
-          ttl: 18
-        });
-        playTone(220, 0.22, 'sawtooth', 0.06);
-      }
-    }
-
-    // Neighbor support requests with instant action button
-    if (state.entsoRequests.length < 2 && Math.random() < 0.032) {
-      const link = state.links[Math.floor(Math.random() * state.links.length)];
-      const types = [
-        {
-          kind: 'export',
-          title: `🌐 Sąsiedzi proszą o prąd (${link.code})`,
-          mw: 350, reward: 55,
-          desc: `${link.name}: wyślij min. 350 MW, aby zarobić +55 mln zł.`,
-          btn: 'Wyślij 400 MW',
-          fn: () => { window.setLinkFlow(link.id, Math.min(400, link.cap)); }
-        },
-        {
-          kind: 'mfrr',
-          title: `🌐 Sąsiedzi proszą o rezerwę (${link.code})`,
-          mw: 300, reward: 70,
-          desc: `Włącz rezerwę ręczną (+300 MW), aby wesprzeć stabilność w regionie (+70 mln zł).`,
-          btn: 'Włącz +300 MW',
-          fn: () => {
-            state.mfrrTarget = Math.max(300, state.mfrrTarget);
-            document.getElementById('mfrrVal').textContent = `+${state.mfrrTarget} MW`;
-          }
-        }
-      ];
-      const pick = types[Math.floor(Math.random() * types.length)];
-      state.entsoRequests.push({
-        id: 'req_' + Date.now() + Math.random(),
-        linkId: link.id,
-        kind: pick.kind,
-        title: pick.title,
-        mw: pick.mw,
-        reward: pick.reward,
-        desc: pick.desc,
-        ttl: 90
-      });
-      addLog(pick.title, 'warn');
-      pushToast({
-        title: pick.title,
-        desc: pick.desc,
-        kind: 'warn',
-        actionLabel: pick.btn,
-        onAction: pick.fn,
-        ttl: 16
-      });
-      playTone(780, 0.12, 'triangle', 0.05);
-    }
-
-    let totalGen = 0;
-    let resGen = 0;
-    let hourlyFuelCost = 0;
-
+    // produkcja
+    const em = evEffects();
+    let totalGen = 0, resGen = 0, fuel = 0;
     state.plants.forEach(p => {
-      if (p.fault || !p.online) {
-        p.currentMw = 0;
-        return;
-      }
+      if (p.fault || !p.online) { p.currentMw = 0; return; }
       if (p.type === 'coal' || p.type === 'gas' || p.type === 'nuclear') {
-        const target = (p.maxCap * p.targetPct) / 100;
+        let tp = p.targetPct; if (p.type === 'coal') tp = Math.min(tp, em.coalCap * 100);
+        const target = p.maxCap * tp / 100;
         const ramp = p.type === 'gas' ? p.maxCap * 0.25 : (p.type === 'coal' ? p.maxCap * 0.10 : p.maxCap * 0.04);
         if (p.currentMw < target) p.currentMw = Math.min(target, p.currentMw + ramp);
         else if (p.currentMw > target) p.currentMw = Math.max(target, p.currentMw - ramp);
         totalGen += p.currentMw;
-        const rate = p.type === 'coal' ? 0.00045 : (p.type === 'gas' ? 0.00052 : 0.00018);
-        hourlyFuelCost += p.currentMw * rate;
+        fuel += p.currentMw * (p.type === 'coal' ? 0.00045 : (p.type === 'gas' ? 0.00052 : 0.00018));
       } else if (p.type === 'wind') {
-        p.currentMw = Math.round(p.maxCap * state.weather.windFactor * (p.targetPct / 100));
-        totalGen += p.currentMw;
-        resGen += p.currentMw;
+        p.currentMw = Math.round(p.maxCap * state.weather.windFactor * em.windMul * (p.targetPct / 100));
+        totalGen += p.currentMw; resGen += p.currentMw;
       } else if (p.type === 'solar') {
         p.currentMw = Math.round(p.maxCap * state.weather.solarFactor * (p.targetPct / 100));
-        totalGen += p.currentMw;
-        resGen += p.currentMw;
+        totalGen += p.currentMw; resGen += p.currentMw;
       } else if (p.type === 'bess') {
         if (p.mode === 'discharge' && p.storedMwh > 10) {
-          p.currentMw = p.maxCap;
-          p.storedMwh = Math.max(0, p.storedMwh - (p.maxCap * 5 / 60));
+          p.currentMw = p.maxCap; p.storedMwh = Math.max(0, p.storedMwh - (p.maxCap * 5 / 60));
           if (p.storedMwh <= 10) p.mode = 'idle';
         } else if (p.mode === 'charge' && p.storedMwh < p.maxMwh - 10) {
-          p.currentMw = -p.maxCap * 0.85;
-          p.storedMwh = Math.min(p.maxMwh, p.storedMwh + (p.maxCap * 0.85 * 5 / 60));
+          p.currentMw = -p.maxCap * 0.85; p.storedMwh = Math.min(p.maxMwh, p.storedMwh + (p.maxCap * 0.85 * 5 / 60));
           if (p.storedMwh >= p.maxMwh - 10) p.mode = 'idle';
-        } else {
-          p.currentMw = 0;
-        }
+        } else p.currentMw = 0;
         totalGen += p.currentMw;
       }
     });
-
     if (state.mfrrActual < state.mfrrTarget) state.mfrrActual = Math.min(state.mfrrTarget, state.mfrrActual + 100);
     else if (state.mfrrActual > state.mfrrTarget) state.mfrrActual = Math.max(state.mfrrTarget, state.mfrrActual - 100);
     totalGen += state.mfrrActual;
 
     const demand = getDemandMw();
-    const netCrossBorder = state.links.reduce((acc, l) => acc + l.flowMw, 0);
-
-    if (state.autoBalance) {
-      const prelimImb = totalGen - demand - netCrossBorder;
-      state.plants.filter(p => p.type === 'bess' && !p.fault).forEach(b => {
-        if (prelimImb < -250 && b.storedMwh > 150) b.mode = 'discharge';
-        else if (prelimImb > 300 && b.storedMwh < b.maxMwh - 150) b.mode = 'charge';
-        else b.mode = 'idle';
-      });
-    }
-
-    let rawAce = totalGen - demand - netCrossBorder;
-    let afrrCorrection = 0;
-    if (state.afrrEnabled) {
-      afrrCorrection = Math.max(-state.afrrBand, Math.min(state.afrrBand, -rawAce));
-    }
-
-    const finalAce = Math.round(rawAce + afrrCorrection);
+    const net = state.links.reduce((a, l) => a + l.flowMw, 0);
+    const raw = totalGen - demand - net;
+    let corr = 0;
+    if (state.afrrEnabled) corr = Math.max(-state.afrrBand, Math.min(state.afrrBand, -raw));
+    const finalAce = Math.round(raw + corr);
     state.ace = finalAce;
-    state.freq = +(50.00 + (finalAce / 5500)).toFixed(2);
+    const targetF = 50 + finalAce / 4500;
+    state.freq = state.freq + (targetF - state.freq) * 0.65;
+    const dev = Math.abs(state.freq - 50);
 
-    state.stats.freqErrorSum += Math.abs(50.00 - state.freq);
-    state.stats.samples++;
+    // statystyki
+    [state.stats, state.run].forEach(s => { s.devSum += dev; s.samples++; if (dev < 0.08) s.green++; });
+    if (dev < 0.08) state.prog.stableMin += 5; else if (dev >= 0.15) state.prog.stableMin = 0;
 
-    const rev = (demand * 0.00055 + Math.max(0, netCrossBorder) * 0.00075 - hourlyFuelCost) / 12;
-    state.budget = +(state.budget + rev).toFixed(1);
-    state.stats.dayRevenue += rev;
+    // pieniądze
+    const trade = net > 0 ? net * 0.00075 : net * 0.0009;
+    let rev = (demand * 0.0006 + trade - fuel) / 12;
+    rev += dev < 0.05 ? 0.25 : (dev < 0.12 ? 0.08 : (dev < 0.3 ? -0.1 : -0.35));
+    rev -= Math.abs(corr) * 0.0003;
+    if (state.dsrActive) rev -= 0.15;
+    if (state.curtailActive) state.reputation = Math.max(0, state.reputation - 0.05);
+    state.budget = +(state.budget + rev).toFixed(2);
+    state.stats.revenue += rev;
+    state.lastRevH = state.lastRevH * 0.8 + rev * 12 * 0.2;
 
+    // blackout
+    if (state.blackoutCd > 0) state.blackoutCd--;
+    else if (dev >= 0.55) triggerBlackout(state.freq < 50);
+
+    // prośby sąsiadów
+    resolveRequests();
+
+    const reserve = state.plants.reduce((acc, p) => (p.fault || !p.online || (p.type !== 'coal' && p.type !== 'gas')) ? acc : acc + (p.maxCap - p.currentMw), 0);
+    last = { demand, gen: totalGen, net, resGen, fuel, corr, reserve };
+
+    if (state.autoBalance) autopilot(raw);
+
+    checkMissions(); checkAch();
+
+    if (state.minute % 60 === 0) saveGame(true);
+    if (newDay > prevDay && !state.over) endOfDay(prevDay + 1);
+
+    if (state.budget < -150 && !state.over) gameOver('bankrupt');
+    if (state.reputation <= 0 && !state.over) gameOver('reputation');
+
+    updateHud(); updateAdvisor();
+    if (activeTab === 'tabNode') { renderInspector(); renderObjectList(); }
+    if (activeTab === 'tabBuild') renderBuildTab();
+    if (activeTab === 'tabEntso') renderEntsoTab();
+    if (activeTab === 'tabGoals') renderGoalsTab();
+  }
+
+  function spawnFault() {
+    const c = state.plants.filter(p => !p.fault && p.online && (p.type === 'coal' || p.type === 'gas'));
+    if (!c.length) return;
+    const v = c[Math.floor(Math.random() * c.length)];
+    v.fault = true; v.currentMw = 0;
+    addLog(`AWARIA: ${v.name} wyłączyła się (−${v.maxCap} MW).`, 'crit');
+    pushToast({ title: `🚨 Awaria: ${v.name}`, desc: `Wypadło ${nf(v.maxCap)} MW z sieci. Napraw blok albo uzupełnij moc innymi elektrowniami.`, kind: 'crit', actionLabel: `Napraw (${REPAIR_COST} mln)`, onAction: () => window.repairPlant(v.id), ttl: 45 });
+    playTone(220, 0.22, 'sawtooth', 0.06);
+  }
+
+  function spawnRequest() {
+    const link = state.links[Math.floor(Math.random() * state.links.length)];
+    const defs = [
+      { kind: 'export', title: `🌐 Sąsiedzi proszą o prąd (${link.code})`, mw: 350, reward: 55, desc: `${link.name}: wyślij min. 350 MW, aby zarobić +55 mln zł.`, btn: 'Wyślij 400 MW', fn: () => window.setLinkFlow(link.id, Math.min(400, link.cap)) },
+      { kind: 'mfrr', title: `🌐 Sąsiedzi proszą o rezerwę (${link.code})`, mw: 300, reward: 70, desc: 'Włącz rezerwę awaryjną (+300 MW), aby wesprzeć stabilność regionu (+70 mln zł).', btn: 'Włącz +300 MW', fn: () => mfrrAdd(300) },
+      { kind: 'import', title: `🌐 Tani prąd z zagranicy (${link.code})`, mw: 400, reward: 35, desc: `${link.name} oferuje nadwyżkę. Sprowadź min. 400 MW, a dostaniesz +35 mln zł.`, btn: 'Sprowadź 400 MW', fn: () => window.setLinkFlow(link.id, -Math.min(400, link.cap)) }
+    ];
+    const pick = defs[Math.floor(Math.random() * defs.length)];
+    const ttl = M().reqTtl;
+    state.entsoRequests.push({ id: 'req_' + Date.now() + Math.floor(Math.random() * 1000), linkId: link.id, kind: pick.kind, title: pick.title, mw: pick.mw, reward: pick.reward, desc: pick.desc, ttl });
+    addLog(pick.title, 'warn');
+    pushToast({ title: pick.title, desc: pick.desc, kind: 'warn', actionLabel: pick.btn, onAction: pick.fn, ttl: 35 });
+    playTone(780, 0.12, 'triangle', 0.05);
+  }
+  function resolveRequests() {
     for (let i = state.entsoRequests.length - 1; i >= 0; i--) {
       const r = state.entsoRequests[i];
       r.ttl -= 5;
-      let fulfilled = false;
       const link = state.links.find(l => l.id === r.linkId);
-      if (r.kind === 'export' && link && link.flowMw >= r.mw) fulfilled = true;
-      if (r.kind === 'afrr' && state.afrrEnabled && state.afrrBand >= 350 && Math.abs(state.ace) < 120) fulfilled = true;
-      if (r.kind === 'mfrr' && state.mfrrActual >= 300) fulfilled = true;
-
-      if (fulfilled) {
+      let ok = false;
+      if (r.kind === 'export' && link && link.flowMw >= r.mw) ok = true;
+      if (r.kind === 'import' && link && link.flowMw <= -r.mw) ok = true;
+      if (r.kind === 'mfrr' && state.mfrrActual >= r.mw) ok = true;
+      if (ok) {
         state.budget = +(state.budget + r.reward).toFixed(1);
         state.reputation = Math.min(100, state.reputation + 4);
-        state.stats.entsoHelped++;
+        state.stats.helped++; state.prog.helped++;
         addLog(`Pomoc zaliczona! Premia +${r.reward} mln zł.`, 'good');
-        pushToast({ title: `✅ Premia +${r.reward} mln zł`, desc: 'Sąsiedzi dziękują za wsparcie z polskiej sieci.', kind: 'good', ttl: 7 });
+        pushToast({ title: `✅ Premia +${r.reward} mln zł`, desc: 'Sąsiedzi dziękują za współpracę.', kind: 'good', ttl: 8 });
         playTone(880, 0.14);
         state.entsoRequests.splice(i, 1);
       } else if (r.ttl <= 0) {
-        state.reputation = Math.max(10, state.reputation - 5);
-        addLog(`Minął czas na pomoc sąsiadom (${r.title}).`, 'warn');
+        state.reputation = Math.max(0, state.reputation - 2);
+        addLog(`Minął czas na prośbę sąsiadów (${r.title}).`, 'warn');
         state.entsoRequests.splice(i, 1);
       }
     }
+  }
 
-    if (state.freq < 48.8 || state.freq > 51.2) {
-      addLog(`DUŻE ZACHWIANIE SIECI (${state.freq.toFixed(2)} Hz)! Zadziałała automatyka — koszt 150 mln zł.`, 'crit');
-      pushToast({
-        title: `🚨 Zadziałała automatyka obronna (${state.freq.toFixed(2)} Hz)`,
-        desc: 'Zbyt duże odchylenie częstotliwości! System przywrócił równowagę kosztem 150 mln zł.',
-        kind: 'crit',
-        ttl: 12
-      });
-      state.budget = Math.max(0, +(state.budget - 150).toFixed(1));
-      state.freq = 50.00;
-      state.dsrActive = true;
-      playTone(160, 0.4, 'sawtooth', 0.08);
+  // ---------- CELE I OSIĄGNIĘCIA ----------
+  const storedRatio = () => { const b = state.plants.filter(p => p.type === 'bess'); const m = b.reduce((a, p) => a + p.maxMwh, 0); return m ? b.reduce((a, p) => a + p.storedMwh, 0) / m : 0; };
+  const firstFreeSlot = () => state.slots.find(s => !s.built);
+  const MISSIONS = [
+    { id: 'm_click', icon: '👆', title: 'Zmień moc dowolnej elektrowni', hint: 'Kliknij podświetlony Bełchatów na mapie i przesuń suwak lub wybierz 80%.', reward: 10,
+      progress: () => state.flags.changedPlant ? 1 : 0, hl: () => ({ kind: 'plant', id: 'belchatow' }),
+      act: { label: '👆 Pokaż Bełchatów', fn: () => selectEntity({ kind: 'plant', id: 'belchatow' }) } },
+    { id: 'm_stable', icon: '🟢', title: 'Utrzymaj zieloną strefę przez 2 godziny', hint: 'Pilnuj, żeby wskaźnik był w zielonym. Autopilot ci w tym pomaga.', reward: 25,
+      progress: () => state.prog.stableMin / 120 },
+    { id: 'm_build1', icon: '🏗️', title: 'Zbuduj pierwszą własną elektrownię lub magazyn', hint: 'Wybierz punkt [+] na mapie i coś wybuduj. Wiatr i PV są najtańsze.', reward: 40,
+      progress: () => state.prog.built >= 1 ? 1 : 0, hl: () => { const s = firstFreeSlot(); return s ? { kind: 'slot', id: s.id } : null; },
+      act: { label: '🏗️ Przejdź do budowy', fn: () => { const s = firstFreeSlot(); if (s) selectEntity({ kind: 'slot', id: s.id }); else switchTab('tabBuild'); } } },
+    { id: 'm_help', icon: '🤝', title: 'Pomóż sąsiadom 2 razy', hint: 'Gdy sąsiedzi poproszą o prąd, kliknij przycisk na karcie. Dostajesz premię.', reward: 50,
+      progress: () => state.prog.helped / 2, act: { label: '🌐 Zakładka Sąsiedzi', fn: () => switchTab('tabEntso') } },
+    { id: 'm_green', icon: '🌱', title: 'Zbuduj 2 farmy wiatrowe lub słoneczne', hint: 'Darmowy prąd z pogody obniża koszty paliwa.', reward: 60,
+      progress: () => state.prog.greenBuilt / 2, act: { label: '🏗️ Zakładka Budowa', fn: () => switchTab('tabBuild') } },
+    { id: 'm_storage', icon: '🔋', title: 'Naładuj magazyny powyżej 70%', hint: 'Gdy w nocy jest nadmiar prądu, kliknij „Ładuj magazyny".', reward: 40,
+      progress: () => storedRatio() / 0.7, hl: () => { const b = state.plants.find(p => p.type === 'bess'); return b ? { kind: 'plant', id: b.id } : null; },
+      act: { label: '🔋 Ładuj magazyny', fn: () => { chargeAll(); } } },
+    { id: 'm_nodark', icon: '🛡️', title: 'Przetrwaj 5 dób bez blackoutu', hint: 'Trzymaj wolną moc i reaguj na awarie.', reward: 100,
+      progress: () => state.prog.daysNoBlackout / 5 },
+    { id: 'm_rich', icon: '💰', title: 'Uzbieraj 1500 mln zł', hint: 'Stabilna sieć i tani prąd z pogody dają największy zysk.', reward: 100,
+      progress: () => state.budget / 1500 },
+    { id: 'm_atom', icon: '⚛️', title: 'Zbuduj elektrownię jądrową', hint: 'Odblokowuje się w 4. dobie. Kosztuje 780 mln zł.', reward: 150,
+      progress: () => state.prog.nuclearBuilt >= 1 ? 1 : 0, act: { label: '🏗️ Zakładka Budowa', fn: () => switchTab('tabBuild') } }
+  ];
+  const currentMission = () => MISSIONS.find(m => !state.done.includes(m.id)) || null;
+  function checkMissions() {
+    for (let i = 0; i < 6; i++) {
+      const m = currentMission();
+      if (!m || m.progress() < 1) return;
+      state.done.push(m.id);
+      state.budget = +(state.budget + m.reward).toFixed(1);
+      addLog(`🎯 Cel wykonany: ${m.title} (+${m.reward} mln zł)`, 'good');
+      pushToast({ title: `🎯 Cel wykonany! +${m.reward} mln zł`, desc: m.title, kind: 'good', ttl: 10 });
+      playTone(900, 0.18);
     }
-
-    if (state.minute % 60 === 0) saveGame(true);
-
-    updateTelemetry(demand, totalGen + afrrCorrection, netCrossBorder, resGen, hourlyFuelCost);
-    updateAdvisor();
-    drawMap();
-    if (activeTab === 'tabEntso') renderEntsoTab();
-    if (activeTab === 'tabLog') renderLogTab();
-    if (activeTab === 'tabNode' && selectedEntity) renderInspector();
+  }
+  const ACH = [
+    { id: 'cable', icon: '🔌', title: 'Pierwsza wymiana z zagranicą', test: () => state.links.some(l => l.flowMw !== 0) },
+    { id: 'green50', icon: '🌿', title: 'Ponad 50% prądu z wiatru i słońca', test: () => last.gen > 3000 && last.resGen / last.gen >= 0.5 },
+    { id: 'builder3', icon: '🏗️', title: 'Zbudowano 3 obiekty', test: () => state.prog.built >= 3 },
+    { id: 'rescuer', icon: '🤝', title: 'Pomoc sąsiadom 3 razy', test: () => state.prog.helped >= 3 },
+    { id: 'calmday', icon: '🌙', title: 'Doba w zielonej strefie ponad 90%', test: () => !!state.ach.calmday },
+    { id: 'atom', icon: '⚛️', title: 'Pierwszy atom w Polsce', test: () => state.prog.nuclearBuilt >= 1 }
+  ];
+  function checkAch() {
+    ACH.forEach(a => {
+      if (!state.ach[a.id] && a.test()) {
+        state.ach[a.id] = true;
+        addLog(`🏅 Osiągnięcie: ${a.title}`, 'good');
+        pushToast({ title: `🏅 Osiągnięcie: ${a.title}`, desc: 'Brawo!', kind: 'good', ttl: 8 });
+      }
+    });
   }
 
-  function showDailyReport() {
-    paused = true;
-    updateControlButtons();
-    const avgDev = state.stats.samples ? (state.stats.freqErrorSum / state.stats.samples).toFixed(3) : '0.000';
-    let grade = 'S';
-    if (avgDev > 0.18) grade = 'C';
-    else if (avgDev > 0.09) grade = 'B';
-    else if (avgDev > 0.04) grade = 'A';
-
-    document.getElementById('repTitle').textContent = `📋 Podsumowanie — Dzień ${state.day}`;
-    document.getElementById('repBody').innerHTML = `
-      <div class="row"><span>Ocena zmiany:</span><strong style="font-size:18px;color:var(--green)">${grade}</strong></div>
-      <div class="row"><span>Średnie odchylenie od 50.00 Hz:</span><span class="mono">${avgDev} Hz</span></div>
-      <div class="row"><span>Pomoc sąsiadom:</span><span class="mono">${state.stats.entsoHelped} razy</span></div>
-      <div class="row"><span>Wynik finansowy doby:</span><span class="mono" style="color:#fde047">${state.stats.dayRevenue >= 0 ? '+' : ''}${state.stats.dayRevenue.toFixed(1)} mln zł</span></div>
-      <div class="row"><span>Zaufanie sąsiadów:</span><span class="mono">${state.reputation}%</span></div>
-    `;
-    state.stats = { freqErrorSum: 0, samples: 0, entsoHelped: 0, dayRevenue: 0 };
-    document.getElementById('reportModal').style.display = 'flex';
+  // ---------- KONIEC DOBY ----------
+  function endOfDay(dayNum) {
+    paused = true; updateControlButtons();
+    const s = state.stats;
+    const green = s.samples ? s.green / s.samples : 1;
+    const avgDev = s.samples ? s.devSum / s.samples : 0;
+    const grade = green >= 0.95 ? 'S' : green >= 0.85 ? 'A' : green >= 0.7 ? 'B' : green >= 0.5 ? 'C' : 'D';
+    let bonus = 0;
+    if (green >= 0.75) { bonus = 40; state.budget = +(state.budget + bonus).toFixed(1); }
+    if (green >= 0.9) state.ach.calmday = true;
+    if (s.blackouts === 0) state.prog.daysNoBlackout++;
+    state.run.days++;
+    document.getElementById('repTitle').textContent = `📋 Podsumowanie — doba ${dayNum}`;
+    $('repSubtitle').textContent = grade === 'S' || grade === 'A' ? 'Świetna zmiana!' : (grade === 'D' ? 'Ciężka doba — następna będzie lepsza.' : 'Tak minęła Twoja zmiana.');
+    $('repBody').innerHTML = `
+      <div class="row"><span>Ocena doby:</span><strong style="font-size:1.4rem;color:var(--green)">${grade}</strong></div>
+      <div class="row"><span>Czas w zielonej strefie:</span><span class="mono">${Math.round(green * 100)}%</span></div>
+      <div class="row"><span>Średnie odchylenie od 50 Hz:</span><span class="mono">${(avgDev).toFixed(3).replace('.', ',')} Hz</span></div>
+      <div class="row"><span>Blackouty:</span><span class="mono">${s.blackouts}</span></div>
+      <div class="row"><span>Pomoc sąsiadom:</span><span class="mono">${s.helped}×</span></div>
+      <div class="row"><span>Wynik finansowy doby:</span><span class="mono" style="color:#fde047">${s.revenue >= 0 ? '+' : ''}${fmt1(s.revenue)} mln zł</span></div>
+      <div class="row"><span>Cel dnia (≥75% w zielonym):</span><span class="mono">${bonus ? '✅ +40 mln zł' : '❌ nie tym razem'}</span></div>
+      <div class="row"><span>Zaufanie sąsiadów:</span><span class="mono">${Math.round(state.reputation)}%</span></div>`;
+    let extra = '';
+    const goal = M().goalDays;
+    if (goal && dayNum >= goal && !state.won) {
+      state.won = true;
+      const rg = state.run.samples ? state.run.green / state.run.samples : 0;
+      const stars = 1 + (state.blackouts === 0 ? 1 : 0) + (rg >= 0.8 ? 1 : 0);
+      extra = `<div class="card" style="border-color:var(--green);text-align:center">
+        <div style="font-size:1.1rem;font-weight:800;margin-bottom:.3rem">🏆 Cel osiągnięty — przetrwałeś ${goal} dób!</div>
+        <div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+        <div class="small muted" style="margin-top:.3rem">Blackouty: ${state.blackouts} • Zielona strefa: ${Math.round(rg * 100)}% • Budżet: ${nf(state.budget)} mln zł<br>Możesz grać dalej bez końca.</div></div>`;
+      playTone(1000, 0.3);
+    }
+    $('repExtra').innerHTML = extra;
+    state.stats = { devSum: 0, samples: 0, green: 0, helped: 0, revenue: 0, blackouts: 0 };
+    $('reportModal').style.display = 'flex';
+    saveGame(true);
   }
 
-  function updateTelemetry(demand, gen, exportMw, resGen, hourlyCost) {
-    const day = Math.floor(state.minute / 1440) + 1;
+  // ---------- HUD ----------
+  function computeChips() {
+    const out = [];
+    state.events.forEach(ev => {
+      const d = EVENTS[ev.key]; if (!d) return;
+      out.push({ icon: d.icon, text: d.title, kind: d.kind === 'good' ? 'blue' : 'amber', desc: `${d.desc} Zostało ok. ${fmtDur(ev.ttl)}.` });
+    });
+    if (state.weather.lowWind && !hasEv('storm')) out.push({ icon: '🌬️', text: 'Słaby wiatr', kind: 'amber', desc: 'Wiatraki dają teraz mało prądu — resztę muszą dołożyć gaz, węgiel i magazyny.' });
+    if (state.afrrEnabled && Math.abs(last.corr) > state.afrrBand * 0.8) out.push({ icon: '🤖', text: 'Auto-korekta na limicie', kind: 'red', desc: 'Automat korekty pracuje na maksa i zaraz zabraknie mu zapasu. Dodaj lub zdejmij moc z elektrowni.' });
+    if (last.reserve < 1000 && state.minute > 360) out.push({ icon: '⚡', text: 'Mało wolnej mocy', kind: 'red', desc: 'Elektrownie są prawie pod korek. Zbuduj nową, sprowadź prąd z zagranicy lub poproś fabryki o oszczędzanie.' });
+    if (state.dsrActive) out.push({ icon: '🏭', text: 'Fabryki oszczędzają', kind: 'amber', desc: 'Duże zakłady zmniejszyły pobór o 500 MW (koszt ok. 2 mln zł/h). Wyłączysz to w „Pomoc awaryjna".' });
+    if (state.curtailActive) out.push({ icon: '⚠️', text: 'Ograniczenia poboru', kind: 'red', desc: 'Wprowadzono ograniczenia (−900 MW). Ratują sieć, ale obniżają zaufanie sąsiadów. Wyłącz, gdy się uspokoi.' });
+    if (state.mfrrActual !== 0) out.push({ icon: '🆘', text: `Rezerwa ${state.mfrrActual > 0 ? '+' : ''}${state.mfrrActual} MW`, kind: 'blue', desc: 'Awaryjna rezerwa mocy jest włączona. Wyzerujesz ją w „Pomoc awaryjna".' });
+    if (state.entsoRequests.length) out.push({ icon: '🌐', text: `Prośba sąsiadów (${state.entsoRequests.length})`, kind: 'amber', desc: 'Sąsiedzi proszą o pomoc. Szczegóły w zakładce „Sąsiedzi" — za pomoc dostajesz premię.' });
+    return out;
+  }
+  window.explainChip = (i) => { const c = curChips[i]; if (c) { pushToast({ title: `${c.icon} ${c.text}`, desc: c.desc, kind: 'info', ttl: 12 }); playTone(600, 0.04); } };
+
+  function updateHud() {
+    const day = currentDay();
     const hh = String(Math.floor((state.minute % 1440) / 60)).padStart(2, '0');
     const mm = String(Math.floor(state.minute % 60)).padStart(2, '0');
-    document.getElementById('clockDisplay').textContent = `Dzień ${day} • ${hh}:${mm}`;
+    const goal = M().goalDays;
+    setText($('clockDay'), `Doba ${day}${goal ? ' / ' + goal : ''}`);
+    setText($('clockTime'), `${hh}:${mm}`);
+    const dev = state.freq - 50, ad = Math.abs(dev);
+    setText($('freqNum'), fmtHz(state.freq));
+    const color = ad < 0.08 ? 'var(--green)' : (ad < 0.25 ? 'var(--amber)' : 'var(--red)');
+    $('freqNum').style.color = color;
+    let word;
+    if (ad < 0.08) word = '✓ Równo';
+    else if (ad < 0.25) word = dev < 0 ? 'Brakuje prądu' : 'Za dużo prądu';
+    else word = dev < 0 ? '⚠ ALARM: brakuje prądu!' : '⚠ ALARM: za dużo prądu!';
+    setText($('freqWord'), word); $('freqWord').style.color = color;
+    $('needle').style.left = Math.max(2, Math.min(98, 50 + dev / 0.6 * 50)) + '%';
+    setText($('balLine'), `Zużycie ${nf(last.demand)} MW · Produkcja ${nf(last.gen)} MW · Wolna moc ${nf(last.reserve)} MW${last.net ? ` · Wymiana ${last.net > 0 ? '+' : ''}${nf(last.net)}` : ''}`);
+    setText($('budgetVal'), `${nf(state.budget)} mln zł`);
+    const t = $('trendVal'); setText(t, `${state.lastRevH >= 0 ? '+' : ''}${fmt1(state.lastRevH)} mln/h`); t.style.color = state.lastRevH >= 0 ? 'var(--green)' : 'var(--red)';
+    document.title = `${(ad >= 0.25 ? '🚨 ' : '')}${fmtHz(state.freq)} Hz • KSE Dyspozytornia`;
 
-    const fEl = document.getElementById('freqDisplay');
-    const fHint = document.getElementById('freqHint');
-    fEl.textContent = `${state.freq.toFixed(2)} Hz`;
-    const dev = Math.abs(state.freq - 50);
-    if (dev < 0.08) {
-      fEl.style.color = 'var(--green)';
-      fHint.textContent = 'W normie (~50.00)';
-    } else if (dev < 0.22) {
-      fEl.style.color = 'var(--amber)';
-      fHint.textContent = state.freq < 50 ? 'Lekki brak mocy' : 'Lekki nadmiar mocy';
+    hist.push(dev); if (hist.length > 48) hist.shift();
+    drawSpark();
+
+    // pasek celu
+    const m = currentMission();
+    if (m) {
+      setText($('mTitle'), `${m.icon} ${m.title}`);
+      $('mFill').style.width = Math.max(0, Math.min(100, m.progress() * 100)) + '%';
     } else {
-      fEl.style.color = 'var(--red)';
-      fHint.textContent = state.freq < 50 ? 'Brakuje mocy! Dodaj' : 'Za dużo mocy! Zmniejsz';
+      setText($('mTitle'), '🏆 Wszystkie cele wykonane — graj dalej, ile chcesz!');
+      $('mFill').style.width = '100%';
     }
+    setText($('mDay'), `${state.done.length}/${MISSIONS.length}`);
 
-    const aceEl = document.getElementById('aceDisplay');
-    const aceHint = document.getElementById('aceHint');
-    aceEl.textContent = `${state.ace > 0 ? '+' : ''}${state.ace} MW`;
-    aceEl.style.color = Math.abs(state.ace) < 150 ? 'var(--text)' : 'var(--amber)';
-    aceHint.textContent = state.ace > 150 ? 'Nadwyżka w sieci' : (state.ace < -150 ? 'Niedobór w sieci' : 'Produkcja = zużycie');
-
-    const maxAvail = state.plants.reduce((acc, p) => {
-      if (p.fault || !p.online) return acc;
-      if (p.type === 'coal' || p.type === 'gas') return acc + (p.maxCap - p.currentMw);
-      return acc;
-    }, 0);
-    const resEl = document.getElementById('resDisplay');
-    const resHint = document.getElementById('resHint');
-    resEl.textContent = `${Math.round(maxAvail)} MW`;
-    resEl.style.color = maxAvail < 900 ? 'var(--red)' : 'var(--green)';
-    resHint.textContent = maxAvail < 900 ? 'Mało wolnej mocy!' : 'Zapas w blokach';
-
-    const totalStored = Math.round(state.plants.filter(p => p.type === 'bess').reduce((a, b) => a + b.storedMwh, 0));
-    document.getElementById('nixieDisplay').textContent = String(totalStored).padStart(6, '0') + ' MWh';
-    document.getElementById('budgetDisplay').textContent = `${state.budget.toFixed(0)} mln zł`;
-
-    // Clear, human-readable status pills
-    const frostAnn = document.getElementById('annFrost');
-    frostAnn.className = 'ann' + (state.weather.frost ? ' on-blue' : '');
-    frostAnn.textContent = state.weather.frost ? '❄️ Pogoda: Mróz (+13% poboru)' : '🌤️ Pogoda: Normalna';
-
-    const windAnn = document.getElementById('annLowWind');
-    windAnn.className = 'ann' + (state.weather.lowWind ? ' on-amber' : '');
-    windAnn.textContent = state.weather.lowWind ? '🌬️ Wiatr: Słaby (mało mocy)' : `🌬️ Wiatr: ${Math.round(state.weather.windFactor * 100)}%`;
-
-    const resAnn = document.getElementById('annLowRes');
-    resAnn.className = 'ann' + (maxAvail < 900 ? ' on-red' : '');
-    resAnn.textContent = maxAvail < 900 ? '⚡ Wolna moc: Mało!' : '⚡ Wolna moc: OK';
-
-    const dsrAnn = document.getElementById('annDsr');
-    dsrAnn.className = 'ann' + (state.dsrActive ? ' on-amber' : '');
-    dsrAnn.textContent = state.dsrActive ? '🏭 Fabryki: Przykręcone (-500 MW)' : '🏭 Fabryki: Normalny pobór';
-
-    const curtAnn = document.getElementById('annCurtail');
-    curtAnn.className = 'ann' + (state.curtailActive ? ' on-red' : '');
-    curtAnn.textContent = state.curtailActive ? '⚠️ Ograniczenia: Aktywne' : '⚠️ Ograniczenia: Brak';
-
-    const afrrAnn = document.getElementById('annAfrr');
-    afrrAnn.className = 'ann' + (state.afrrEnabled ? ' on-green' : '');
-    afrrAnn.textContent = `🤖 Auto-korekta: ${state.afrrEnabled ? '±' + state.afrrBand + ' MW' : 'WYŁ'}`;
-
-    const mfrrAnn = document.getElementById('annMfrr');
-    mfrrAnn.className = 'ann' + (state.mfrrActual !== 0 ? ' on-blue' : '');
-    mfrrAnn.textContent = `🆘 Rezerwa ręczna: ${state.mfrrActual !== 0 ? (state.mfrrActual > 0 ? '+' : '') + state.mfrrActual + ' MW' : '0 MW'}`;
-
-    const entsoAnn = document.getElementById('annEntso');
-    entsoAnn.className = 'ann' + (state.entsoRequests.length ? ' on-amber' : '');
-    entsoAnn.textContent = state.entsoRequests.length ? `🌐 Sąsiedzi: Prośba (${state.entsoRequests.length})` : '🌐 Sąsiedzi: Spokój';
-
-    document.getElementById('statDemand').textContent = `${Math.round(demand)} MW`;
-    document.getElementById('statGen').textContent = `${Math.round(gen)} MW`;
-    document.getElementById('statExport').textContent = `${exportMw > 0 ? '+' : ''}${exportMw} MW`;
-    document.getElementById('statResShare').textContent = `${gen > 0 ? Math.round((resGen / gen) * 100) : 0}%`;
-    document.getElementById('statCost').textContent = `${hourlyCost.toFixed(2)} mln zł/h`;
+    curChips = computeChips();
+    setHTML($('chips'), curChips.length
+      ? curChips.map((c, i) => `<button class="chip ${c.kind}" onclick="explainChip(${i})" title="Kliknij po wyjaśnienie">${c.icon} ${c.text}</button>`).join('')
+      : '<span class="chips-empty">☕ Spokojna zmiana — nic się nie dzieje</span>');
+    setText($('repDisplay'), `Zaufanie: ${Math.round(state.reputation)}%`);
+    updateControlButtons();
   }
 
+  function fitSpark() {
+    const c = $('spark'); const dpr = window.devicePixelRatio || 1;
+    const w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr);
+    if (w && (c.width !== w || c.height !== h)) { c.width = w; c.height = h; }
+  }
+  function drawSpark() {
+    const c = $('spark'); fitSpark();
+    const g = c.getContext('2d'); if (!g || !c.width) return;
+    const dpr = window.devicePixelRatio || 1; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const w = c.clientWidth, h = c.clientHeight;
+    g.clearRect(0, 0, w, h);
+    const y = (d) => h / 2 - Math.max(-0.4, Math.min(0.4, d)) / 0.4 * (h / 2 - 2);
+    g.fillStyle = 'rgba(52,211,153,.18)'; g.fillRect(0, y(0.08), w, y(-0.08) - y(0.08));
+    g.strokeStyle = 'rgba(255,255,255,.15)'; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+    if (hist.length < 2) return;
+    g.strokeStyle = '#7dd3fc'; g.lineWidth = 1.6; g.beginPath();
+    hist.forEach((d, i) => { const x = i / 47 * w; if (i === 0) g.moveTo(x, y(d)); else g.lineTo(x, y(d)); });
+    g.stroke();
+  }
+
+  function updateControlButtons() {
+    $('pauseBtn').classList.toggle('warn', paused);
+    setText($('pauseBtn'), paused ? '▶' : '⏸');
+    setText($('spdBtn'), `${speed}×`);
+    const a = $('autopilotBtn');
+    a.classList.toggle('on', !!(state && state.autoBalance));
+    setText(a, `🤖 Autopilot: ${state && state.autoBalance ? 'WŁ' : 'WYŁ'}`);
+    if (state) {
+      setText($('toggleAfrrBtn'), `Auto-korekta: ${state.afrrEnabled ? 'WŁĄCZONA' : 'WYŁĄCZONA'}`);
+      setText($('afrrBandVal'), `±${state.afrrBand} MW`);
+      $('afrrBandSlider').value = state.afrrBand;
+      setText($('mfrrVal'), `${state.mfrrTarget > 0 ? '+' : ''}${state.mfrrTarget} MW`);
+      setText($('dsrBtn'), `📢 Fabryki oszczędzają: ${state.dsrActive ? 'WŁ' : 'WYŁ'}`);
+      setText($('curtailBtn'), `⚠️ Ograniczenia poboru: ${state.curtailActive ? 'WŁ' : 'WYŁ'}`);
+    }
+  }
+
+  // ---------- PODPOWIEDZI ----------
+  function updateAdvisor() {
+    const badge = $('advisorBadge'), msg = $('advisorMsg'), btn = $('advisorBtn');
+    const dev = state.freq - 50;
+    const faulted = state.plants.find(p => p.fault);
+    const req = state.entsoRequests[0];
+    const cur = currentMission();
+    let a;
+    if (faulted) {
+      a = { badge: 'AWARIA', color: 'var(--red)', msg: `${faulted.name} się wyłączyła (brakuje ${nf(faulted.maxCap)} MW). Napraw ją, żeby odzyskać moc.`, label: `🔧 Napraw ${faulted.short} (${REPAIR_COST} mln zł)`, fn: () => window.repairPlant(faulted.id), hl: { kind: 'plant', id: faulted.id } };
+    } else if (dev < -0.12) {
+      const g = gasPlants().sort((x, y) => (y.maxCap - y.currentMw) - (x.maxCap - x.currentMw))[0];
+      a = { badge: 'ZA MAŁO PRĄDU', color: 'var(--amber)', msg: `Częstotliwość spadła do ${fmtHz(state.freq)} Hz — zużywamy więcej, niż produkujemy. Dodaj mocy z gazu i magazynów.`, label: '⚡ Dodaj mocy (gaz + magazyny)', fn: addPower, hl: g ? { kind: 'plant', id: g.id } : null };
+    } else if (dev > 0.12) {
+      a = { badge: 'ZA DUŻO PRĄDU', color: 'var(--amber)', msg: `Częstotliwość wzrosła do ${fmtHz(state.freq)} Hz — mamy nadwyżkę. Naładuj magazyny albo przykręć bloki.`, label: '🔋 Zmniejsz nadwyżkę', fn: reducePower, hl: null };
+    } else if (state.afrrEnabled && Math.abs(last.corr) > 250) {
+      const more = last.corr > 0;
+      a = { badge: 'AUTO-KOREKTA PRACUJE', color: 'var(--amber)', msg: `Auto-korekta ${more ? 'dokłada' : 'zdejmuje'} ${nf(Math.abs(last.corr))} MW — to kosztuje. ${more ? 'Podnieś moc elektrowni' : 'Zmniejsz moc elektrowni'}, żeby ją odciążyć.`, label: more ? '🔥 Dodaj mocy z gazu' : '⬇️ Zmniejsz moc bloków', fn: more ? addPower : reducePower, hl: null };
+    } else if (req) {
+      a = { badge: 'SĄSIEDZI PROSZĄ', color: 'var(--accent)', msg: req.desc, label: '🌐 Zobacz prośbę', fn: () => switchTab('tabEntso'), hl: null };
+    } else if (cur) {
+      a = { badge: 'CEL', color: 'var(--green)', msg: `${cur.title}. ${cur.hint}`, label: cur.act ? cur.act.label : '🎯 Zobacz wszystkie cele', fn: cur.act ? cur.act.fn : () => switchTab('tabGoals'), hl: cur.hl ? cur.hl() : null };
+    } else {
+      a = { badge: 'WSZYSTKO GRA', color: 'var(--green)', msg: 'Sieć pracuje równo. Rozbuduj system w punktach [+] albo spróbuj handlu z zagranicą.', label: '🏗️ Przejdź do budowy', fn: () => switchTab('tabBuild'), hl: null };
+    }
+    setText(badge, a.badge); badge.style.color = a.color;
+    setText(msg, a.msg); setText(btn, a.label); btn.onclick = a.fn;
+    advHl = a.hl;
+  }
+
+  // ---------- ZAKŁADKI ----------
   function switchTab(tabId) {
     activeTab = tabId;
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
     document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === tabId));
+    expandSheet();
+    if (!state) return;
+    if (tabId === 'tabNode') { renderInspector(); renderObjectList(); }
     if (tabId === 'tabBuild') renderBuildTab();
     if (tabId === 'tabEntso') renderEntsoTab();
-    if (tabId === 'tabLog') renderLogTab();
+    if (tabId === 'tabGoals') renderGoalsTab();
   }
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.onclick = () => { switchTab(btn.dataset.tab); playTone(600, 0.03); };
-  });
+  function expandSheet() { $('sidePane').classList.remove('collapsed'); setText($('sheetHandle'), '▾ Zwiń panel'); }
+  $('sheetHandle').onclick = () => {
+    const sp = $('sidePane'); sp.classList.toggle('collapsed');
+    setText($('sheetHandle'), sp.classList.contains('collapsed') ? '▴ Rozwiń panel' : '▾ Zwiń panel');
+  };
+  document.querySelectorAll('.tab-btn').forEach(btn => { btn.onclick = () => { switchTab(btn.dataset.tab); playTone(600, 0.03); }; });
+  $('missionStrip').onclick = () => switchTab('tabGoals');
+  $('missionStrip').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); switchTab('tabGoals'); } };
 
+  // ---------- INSPEKTOR ----------
+  let inspSig = '';
   function renderInspector() {
-    const box = document.getElementById('nodeInspector');
-    if (!selectedEntity) return;
+    const box = $('nodeInspector');
+    if (!selectedEntity) {
+      setHTML(box, `<div class="card"><div class="card-title">Kliknij punkt na mapie</div><p class="small muted">
+        • <b>Elektrownia</b> — zmienisz jej moc.<br>• <b>Zielony magazyn</b> — ładowanie / oddawanie.<br>
+        • <b>Skrzynka na granicy</b> — kupno / sprzedaż prądu.<br>• <b>[+]</b> — nowa budowa.<br>Wszystko jest też na liście niżej.</p></div>`);
+      inspSig = ''; return;
+    }
+    let sig = '';
+    if (selectedEntity.kind === 'plant') {
+      const p = state.plants.find(x => x.id === selectedEntity.id); if (!p) return;
+      sig = `p:${p.id}:${p.fault}:${p.online}:${p.mode || ''}:${!!p.upgraded}:${state.budget >= 90}:${state.budget >= REPAIR_COST}`;
+    } else if (selectedEntity.kind === 'link') sig = `l:${selectedEntity.id}`;
+    else sig = `s:${selectedEntity.id}`;
+    if (sig === inspSig) { updateInspectorLive(); return; }
+    inspSig = sig;
 
     if (selectedEntity.kind === 'plant') {
       const p = state.plants.find(x => x.id === selectedEntity.id);
-      if (!p) return;
-      const typeNames = {
-        coal: 'Elektrownia węglowa',
-        gas: 'Elektrownia gazowa (szybka)',
-        wind: 'Farma wiatrowa',
-        solar: 'Farma słoneczna',
-        bess: 'Magazyn energii',
-        nuclear: 'Elektrownia jądrowa'
-      };
-
-      let controlsHtml = '';
+      let ctl = '';
       if (p.fault) {
-        controlsHtml = `
-          <div style="color:var(--red);font-weight:700;font-size:12px;margin:6px 0;">⚠️ AWARIA — obiekt jest teraz wyłączony</div>
-          <button class="btn btn-red" onclick="repairPlant('${p.id}')">🔧 Napraw awarię (35 mln zł)</button>
-        `;
+        ctl = `<div style="color:var(--red);font-weight:700;font-size:.85rem;margin:.3rem 0">⚠️ AWARIA — obiekt jest wyłączony</div>
+          <button class="btn btn-red" ${state.budget < REPAIR_COST ? 'disabled' : ''} onclick="repairPlant('${p.id}')">🔧 Napraw awarię (${REPAIR_COST} mln zł)</button>`;
       } else if (p.type === 'bess') {
-        controlsHtml = `
-          <div class="row"><span>Stan naładowania:</span><span class="mono">${Math.round(p.storedMwh)} / ${p.maxMwh} MWh</span></div>
+        ctl = `<div class="row"><span>Naładowanie:</span><span class="mono" id="inspBess">—</span></div>
           <div class="row"><span>Co teraz robi:</span><span class="mono">${p.mode === 'charge' ? 'ŁADUJE SIĘ' : (p.mode === 'discharge' ? 'ODDAJE PRĄD' : 'CZEKA')}</span></div>
-          <div class="btn-grid">
-            <button class="btn btn-green" onclick="setBessMode('${p.id}','discharge')">⚡ Oddaj prąd</button>
-            <button class="btn btn-primary" onclick="setBessMode('${p.id}','charge')">🔋 Ładuj z sieci</button>
-          </div>
-          <button class="btn" onclick="setBessMode('${p.id}','idle')">⏸ Postaw w stan czuwania</button>
-        `;
+          <div class="btn-grid"><button class="btn btn-green" onclick="setBessMode('${p.id}','discharge')">⚡ Oddaj prąd</button><button class="btn btn-primary" onclick="setBessMode('${p.id}','charge')">🔋 Ładuj z sieci</button></div>
+          <button class="btn" onclick="setBessMode('${p.id}','idle')">⏸ Czuwanie</button>`;
       } else {
-        controlsHtml = `
-          <div class="row"><span>Ustawiona moc:</span><span class="mono">${p.targetPct}% (${Math.round(p.maxCap * p.targetPct / 100)} MW)</span></div>
-          <input type="range" min="0" max="100" step="5" value="${p.targetPct}" oninput="setPlantTarget('${p.id}', this.value)">
+        const manual = (p.type === 'wind' || p.type === 'solar') ? '<div class="small muted">Moc zależy od pogody — suwak ogranicza maksymalny udział.</div>' : '';
+        ctl = `<div class="row"><span>Ustawiona moc:</span><span class="mono" id="inspTgt">—</span></div>
+          <input type="range" id="inspSlider" min="0" max="100" step="5" value="${Math.round(p.targetPct)}" aria-label="Moc elektrowni w procentach"
+            oninput="setPlantTarget('${p.id}', this.value, false)" onchange="setPlantTarget('${p.id}', this.value, true)">
           <div class="preset-grid">
-            <button class="btn-preset" onclick="setPlantTarget('${p.id}', 25)">25%</button>
-            <button class="btn-preset" onclick="setPlantTarget('${p.id}', 50)">50%</button>
-            <button class="btn-preset" onclick="setPlantTarget('${p.id}', 80)">80%</button>
-            <button class="btn-preset" onclick="setPlantTarget('${p.id}', 100)">100%</button>
-          </div>
-          <div class="btn-grid" style="margin-top:6px;">
-            <button class="btn" onclick="togglePlantOnline('${p.id}')">${p.online ? '⏹ Wyłącz' : '▶️ Włącz'}</button>
-            ${(p.type === 'coal' && !p.arcm) ? `<button class="btn btn-primary" onclick="upgradeArcm('${p.id}')">⚙️ Ulepsz (+60 mln)</button>` : `<button class="btn" disabled>${p.arcm ? '✅ Szybka korekta OK' : 'Zależy od pogody'}</button>`}
-          </div>
-        `;
+            <button class="btn-preset" onclick="presetTarget('${p.id}',25)">25%</button><button class="btn-preset" onclick="presetTarget('${p.id}',50)">50%</button>
+            <button class="btn-preset" onclick="presetTarget('${p.id}',80)">80%</button><button class="btn-preset" onclick="presetTarget('${p.id}',100)">100%</button>
+          </div>${manual}
+          <button class="btn" onclick="togglePlantOnline('${p.id}')">${p.online ? '⏹ Wyłącz' : '▶️ Włącz'}</button>`;
       }
-
-      box.innerHTML = `
-        <div class="card">
-          <div class="card-title">
-            <span>${p.name}</span>
-            <span class="mono">${Math.round(p.currentMw)} / ${p.maxCap} MW</span>
-          </div>
-          <div class="row"><span>Rodzaj:</span><span>${typeNames[p.type]}</span></div>
-          ${controlsHtml}
-        </div>
-      `;
-    } else if (selectedEntity.kind === 'slot') {
-      const s = state.slots.find(x => x.id === selectedEntity.id);
-      document.getElementById('selectedSlotLabel').textContent = s.name;
-      box.innerHTML = `
-        <div class="card">
-          <div class="card-title">📍 Miejsce pod budowę: ${s.name}</div>
-          <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Postaw tu nową elektrownię lub magazyn — automatycznie połączy się liniami z resztą krajowej sieci.</p>
-          <button class="btn btn-primary" onclick="goBuildForSlot('${s.id}')">🏗️ Wybierz, co wybudować</button>
-        </div>
-      `;
+      const upg = p.fault ? '' : (p.upgraded ? '<button class="btn" disabled>✅ Zmodernizowano (+15%)</button>'
+        : `<button class="btn btn-primary" ${state.budget < 90 ? 'disabled' : ''} onclick="modernizePlant('${p.id}')">⬆️ Modernizacja +15% mocy (90 mln zł)</button>`);
+      setHTML(box, `<div class="card"><div class="card-title"><span>${p.name}</span><span class="mono" id="inspLive">—</span></div>
+        <div class="row"><span>Rodzaj:</span><span>${TYPE_NAMES[p.type]}</span></div>${ctl}${upg}</div>`);
     } else if (selectedEntity.kind === 'link') {
       const l = state.links.find(x => x.id === selectedEntity.id);
-      const dir = l.flowMw > 0 ? 'SPRZEDAJEMY / POMAGAMY' : (l.flowMw < 0 ? 'KUPUJEMY Z ZAGRANICY' : 'BEZ PRZEPŁYWU');
-      box.innerHTML = `
-        <div class="card">
-          <div class="card-title"><span>🌐 ${l.name}</span><span class="mono">max ±${l.cap} MW</span></div>
-          <div class="row"><span>Przepływ:</span><span class="mono">${l.flowMw > 0 ? '+' : ''}${l.flowMw} MW (${dir})</span></div>
-          <input type="range" min="${-l.cap}" max="${l.cap}" step="50" value="${l.flowMw}" oninput="setLinkFlow('${l.id}', this.value)">
-          <div class="btn-grid">
-            <button class="btn btn-primary" onclick="setLinkFlow('${l.id}', ${-Math.min(400, l.cap)})">⬅️ Sprowadź 400 MW</button>
-            <button class="btn btn-amber" onclick="setLinkFlow('${l.id}', ${Math.min(400, l.cap)})">➡️ Wyślij 400 MW</button>
-          </div>
-          <button class="btn" onclick="setLinkFlow('${l.id}', 0)">Wyzeruj połączenie</button>
-        </div>
-      `;
+      setHTML(box, `<div class="card"><div class="card-title"><span>🌐 ${l.name}</span><span class="mono">max ±${l.cap} MW</span></div>
+        <div class="row"><span>Przepływ:</span><span class="mono" id="inspLink">—</span></div>
+        <input type="range" id="inspLinkSlider" min="${-l.cap}" max="${l.cap}" step="50" value="${l.flowMw}" aria-label="Przepływ prądu przez łącze"
+          oninput="setLinkFlow('${l.id}', this.value, false)" onchange="setLinkFlow('${l.id}', this.value, true)">
+        <div class="btn-grid"><button class="btn btn-primary" onclick="setLinkFlow('${l.id}', ${-Math.min(400, l.cap)}, true)">⬅️ Sprowadź 400 MW</button>
+        <button class="btn btn-amber" onclick="setLinkFlow('${l.id}', ${Math.min(400, l.cap)}, true)">➡️ Wyślij 400 MW</button></div>
+        <button class="btn" onclick="setLinkFlow('${l.id}', 0, true)">Wyzeruj połączenie</button></div>`);
+    } else {
+      const s = state.slots.find(x => x.id === selectedEntity.id);
+      setHTML(box, `<div class="card"><div class="card-title">📍 ${s ? s.name : ''}</div><p class="small muted">Miejsce pod budowę. Wybierz, co tu postawić.</p>
+        <button class="btn btn-primary" onclick="switchTabPublic('tabBuild')">🏗️ Wybierz, co wybudować</button></div>`);
+    }
+    updateInspectorLive();
+  }
+  window.switchTabPublic = (t) => switchTab(t);
+  function updateInspectorLive() {
+    if (!selectedEntity) return;
+    if (selectedEntity.kind === 'plant') {
+      const p = state.plants.find(x => x.id === selectedEntity.id); if (!p) return;
+      const live = $('inspLive'); if (live) setText(live, `${nf(Math.abs(p.currentMw))} / ${nf(p.maxCap)} MW`);
+      const tg = $('inspTgt'); if (tg) setText(tg, `${Math.round(p.targetPct)}% (${nf(p.maxCap * p.targetPct / 100)} MW)`);
+      const sl = $('inspSlider'); if (sl && document.activeElement !== sl) sl.value = Math.round(p.targetPct);
+      const bs = $('inspBess'); if (bs) setText(bs, `${nf(p.storedMwh)} / ${nf(p.maxMwh)} MWh`);
+    } else if (selectedEntity.kind === 'link') {
+      const l = state.links.find(x => x.id === selectedEntity.id); if (!l) return;
+      const lk = $('inspLink'); if (lk) setText(lk, `${l.flowMw > 0 ? '+' : ''}${l.flowMw} MW (${l.flowMw > 0 ? 'wysyłamy' : (l.flowMw < 0 ? 'kupujemy' : 'brak przepływu')})`);
+      const sl = $('inspLinkSlider'); if (sl && document.activeElement !== sl) sl.value = l.flowMw;
     }
   }
 
-  window.setPlantTarget = (id, val) => {
-    const p = state.plants.find(x => x.id === id);
-    if (p) { p.targetPct = Number(val); renderInspector(); }
-  };
-  window.togglePlantOnline = (id) => {
-    const p = state.plants.find(x => x.id === id);
-    if (p) { p.online = !p.online; playTone(480, 0.06); renderInspector(); drawMap(); }
-  };
-  window.repairPlant = (id) => {
-    const p = state.plants.find(x => x.id === id);
-    if (p && p.fault && state.budget >= 35) {
-      state.budget = +(state.budget - 35).toFixed(1);
-      p.fault = false;
-      addLog(`Naprawiono blok: ${p.name}.`, 'good');
-      pushToast({ title: `🔧 Naprawiono: ${p.name}`, desc: 'Elektrownia znów podaje moc do sieci.', kind: 'good', ttl: 6 });
-      playTone(640, 0.08);
-      updateAdvisor();
-      renderInspector(); drawMap();
+  // lista obiektów (dostępność + wygoda na telefonie)
+  let objSig = '';
+  function renderObjectList() {
+    const list = $('objectList');
+    const sig = state.plants.map(p => `${p.id}${p.fault ? 'f' : ''}${p.online ? '' : 'o'}`).join(',') + '|' + state.links.length;
+    const sym = { coal: '■', gas: '▲', wind: '◆', solar: '●', bess: '▬', nuclear: '⬢' };
+    if (sig !== objSig) {
+      objSig = sig;
+      list.innerHTML = state.plants.map(p => `<button class="obj-row" onclick="selectEntity({kind:'plant',id:'${p.id}'})">
+        <span><b style="color:${p.fault ? '#ef4444' : COLORS[p.type]}">${p.fault ? '!' : sym[p.type]}</b> ${p.short}${p.online ? '' : ' (wył.)'}</span><span class="mono" id="lst_${p.id}">—</span></button>`).join('')
+        + state.links.map(l => `<button class="obj-row" onclick="selectEntity({kind:'link',id:'${l.id}'})"><span>🌐 ${l.name}</span><span class="mono" id="lst_${l.id}">—</span></button>`).join('');
     }
-  };
-  window.upgradeArcm = (id) => {
-    const p = state.plants.find(x => x.id === id);
-    if (p && !p.arcm && state.budget >= 60) {
-      state.budget = +(state.budget - 60).toFixed(1);
-      p.arcm = true;
-      state.afrrBand += 100;
-      addLog(`Ulepszono blok ${p.name} — większy zapas auto-korekty.`, 'good');
-      renderInspector();
-    }
-  };
-  window.setBessMode = (id, mode) => {
-    const p = state.plants.find(x => x.id === id);
-    if (p) { p.mode = mode; playTone(540, 0.05); renderInspector(); drawMap(); }
-  };
-  window.setLinkFlow = (id, val) => {
-    const l = state.links.find(x => x.id === id);
-    if (l) { l.flowMw = Number(val); renderInspector(); drawMap(); }
-  };
-  window.goBuildForSlot = (slotId) => {
-    selectedEntity = { kind: 'slot', id: slotId };
-    switchTab('tabBuild');
-  };
+    state.plants.forEach(p => { const e = $('lst_' + p.id); if (e) setText(e, p.fault ? 'AWARIA' : `${nf(Math.abs(p.currentMw))} MW`); });
+    state.links.forEach(l => { const e = $('lst_' + l.id); if (e) setText(e, `${l.flowMw > 0 ? '+' : ''}${l.flowMw} MW`); });
+  }
 
+  // ---------- BUDOWA ----------
+  function targetSlot() {
+    if (selectedEntity && selectedEntity.kind === 'slot') { const s = state.slots.find(x => x.id === selectedEntity.id && !x.built); if (s) return s; }
+    return firstFreeSlot();
+  }
+  const isUnlocked = (b) => b.id !== 'nuclear' || state.mode === 'sandbox' || currentDay() >= 4;
   function renderBuildTab() {
-    const slot = (selectedEntity && selectedEntity.kind === 'slot')
-      ? state.slots.find(s => s.id === selectedEntity.id && !s.built)
-      : state.slots.find(s => !s.built);
-
-    document.getElementById('selectedSlotLabel').textContent = slot ? slot.name : 'Wszystkie miejsca zajęte!';
-
-    const cat = document.getElementById('buildCatalog');
-    cat.innerHTML = BUILD_TYPES.map(b => `
-      <div class="card">
-        <div class="card-title">
-          <span>${b.icon} ${b.name}</span>
-          <span class="mono" style="color:#fde047">${b.cost} mln zł</span>
-        </div>
-        <p style="font-size:11.5px;color:var(--muted);margin-bottom:6px;line-height:1.4;">${b.desc}</p>
+    const slot = targetSlot();
+    setText($('selectedSlotLabel'), slot ? slot.name : 'Wszystkie miejsca zajęte');
+    setHTML($('buildCatalog'), BUILD_TYPES.map(b => {
+      const unlocked = isUnlocked(b);
+      const reason = !unlocked ? '🔒 Odblokuje się w dobie 4' : (!slot ? 'Brak wolnych miejsc' : (state.budget < b.cost ? `Brakuje ${nf(b.cost - state.budget)} mln zł` : ''));
+      return `<div class="card">
+        <div class="card-title"><span>${b.icon} ${b.name}</span><span class="mono" style="color:#fde047">${b.cost} mln zł</span></div>
+        <p class="small muted" style="margin-bottom:.3rem">${b.desc}</p>
         <div class="row"><span>Moc:</span><span class="mono">+${b.cap} MW</span></div>
-        <button class="btn btn-primary" ${(!slot || state.budget < b.cost) ? 'disabled' : ''} onclick="buildUnit('${b.id}')">
-          Wybuduj w: ${slot ? slot.name : 'Brak miejsca'}
-        </button>
-      </div>
-    `).join('');
+        <button class="btn btn-primary" ${reason ? 'disabled' : ''} onclick="buildUnit('${b.id}')">${reason ? reason : 'Wybuduj w: ' + slot.name}</button></div>`;
+    }).join(''));
   }
-
-  // AUTO-CONNECT NEWLY BUILT PLANT TO 2 NEAREST EXISTING PLANTS IN THE GRID
   window.buildUnit = (typeId) => {
-    const b = BUILD_TYPES.find(x => x.id === typeId);
-    const slot = (selectedEntity && selectedEntity.kind === 'slot')
-      ? state.slots.find(s => s.id === selectedEntity.id && !s.built)
-      : state.slots.find(s => !s.built);
-
-    if (!b || !slot || state.budget < b.cost) return;
+    const b = BUILD_TYPES.find(x => x.id === typeId); const slot = targetSlot();
+    if (!b || !slot || state.budget < b.cost || !isUnlocked(b)) return;
     state.budget = +(state.budget - b.cost).toFixed(1);
     slot.built = true;
-
-    const shortCity = slot.name.split(' ')[0];
-    const newId = 'plant_' + Date.now();
-    const newPlant = {
-      id: newId,
-      name: `${b.name.split(' ')[0]} ${shortCity}`,
-      short: shortCity,
-      type: b.id,
-      x: slot.x,
-      y: slot.y,
-      maxCap: b.cap,
-      targetPct: 80,
-      currentMw: b.id === 'bess' ? 0 : Math.round(b.cap * 0.5),
-      storedMwh: b.id === 'bess' ? 800 : 0,
-      maxMwh: b.id === 'bess' ? 1600 : 0,
-      mode: 'idle',
-      online: true,
-      fault: false,
-      arcm: true
-    };
-
-    // Find 2 closest existing plants and draw red 400 kV lines to them
-    const nearest = state.plants
-      .map(p => ({ id: p.id, name: p.short, dist: Math.hypot(p.x - newPlant.x, p.y - newPlant.y) }))
-      .sort((a, z) => a.dist - z.dist)
-      .slice(0, 2);
-
-    if (!state.lines) state.lines = [...BASE_LINES];
-    nearest.forEach(n => {
-      state.lines.push([newId, n.id]);
-    });
-
-    state.plants.push(newPlant);
+    const city = slot.name.split(' ')[0];
+    const np = { id: 'plant_' + Date.now(), name: `${b.short} ${city}`, short: `${b.short} ${city}`, type: b.id, x: slot.x, y: slot.y, maxCap: b.cap, targetPct: 80,
+      currentMw: b.id === 'bess' ? 0 : Math.round(b.cap * 0.5), storedMwh: b.id === 'bess' ? 800 : 0, maxMwh: b.id === 'bess' ? 1600 : 0, mode: 'idle', online: true, fault: false };
+    const nearest = state.plants.map(p => ({ id: p.id, name: p.short, d: Math.hypot(p.x - np.x, p.y - np.y) })).sort((a, z) => a.d - z.d).slice(0, 2);
+    nearest.forEach(n => state.lines.push([np.id, n.id]));
+    state.plants.push(np);
     state.afrrBand = Math.min(2000, state.afrrBand + Math.round(b.afrrCap * 0.5));
-
-    const connectedNames = nearest.map(n => n.name).join(' i ');
-    addLog(`Wybudowano ${newPlant.name} (+${b.cap} MW) i podłączono do: ${connectedNames}.`, 'good');
-    pushToast({
-      title: `🏗️ Nowy obiekt: ${newPlant.name}`,
-      desc: `Podłączono liniami 400 kV do węzłów: ${connectedNames}.`,
-      kind: 'good',
-      ttl: 9
-    });
+    state.prog.built++;
+    if (b.id === 'wind' || b.id === 'solar') state.prog.greenBuilt++;
+    if (b.id === 'bess') state.prog.bessBuilt++;
+    if (b.id === 'nuclear') state.prog.nuclearBuilt++;
+    const names = nearest.map(n => n.name).join(' i ');
+    addLog(`Wybudowano ${np.name} (+${b.cap} MW), podłączono do: ${names}.`, 'good');
+    pushToast({ title: `🏗️ Nowy obiekt: ${np.name}`, desc: `Podłączono liniami 400 kV do: ${names}.`, kind: 'good', ttl: 9 });
+    floatAt(np, `+${b.cap} MW`, '#34d399');
     playTone(740, 0.14);
-    selectedEntity = { kind: 'plant', id: newPlant.id };
-    renderBuildTab();
-    drawMap();
+    selectedEntity = { kind: 'plant', id: np.id }; inspSig = ''; objSig = '';
+    checkMissions(); updateHud(); updateAdvisor(); renderBuildTab(); renderObjectList();
   };
 
+  // ---------- SĄSIEDZI ----------
+  let entsoBuilt = false;
   function renderEntsoTab() {
-    document.getElementById('repDisplay').textContent = `Zaufanie: ${state.reputation}%`;
-    const reqBox = document.getElementById('entsoRequests');
-    if (!state.entsoRequests.length) {
-      reqBox.innerHTML = `<div class="card"><p style="font-size:12px;color:var(--muted);">Żaden sąsiad nie prosi teraz o pilne wsparcie.</p></div>`;
-    } else {
-      reqBox.innerHTML = state.entsoRequests.map(r => `
-        <div class="card" style="border-color:var(--amber)">
-          <div class="card-title"><span>${r.title}</span><span class="mono" style="color:#fde047">+${r.reward} mln zł</span></div>
-          <p style="font-size:11.5px;color:var(--text);margin-bottom:4px;">${r.desc}</p>
-          <div class="row"><span>Pozostały czas:</span><span class="mono">${r.ttl} min</span></div>
-        </div>
-      `).join('');
+    setHTML($('entsoRequests'), !state.entsoRequests.length
+      ? `<div class="card"><p class="small muted">Żaden sąsiad nie prosi teraz o pomoc. ☕</p></div>`
+      : state.entsoRequests.map(r => `<div class="card hl"><div class="card-title"><span>${r.title}</span><span class="mono" style="color:#fde047">+${r.reward} mln</span></div>
+          <p class="small" style="margin-bottom:.3rem">${r.desc}</p><div class="row"><span>Pozostały czas:</span><span class="mono">${fmtDur(r.ttl)}</span></div></div>`).join(''));
+    if (!entsoBuilt) {
+      entsoBuilt = true;
+      $('interconnectorsList').innerHTML = state.links.map(l => `<div class="card"><div class="card-title"><span>${l.name}</span><span class="mono" id="lnkLbl_${l.id}">—</span></div>
+        <input type="range" id="lnkSl_${l.id}" min="${-l.cap}" max="${l.cap}" step="50" value="${l.flowMw}" aria-label="Przepływ: ${l.name}"
+          oninput="setLinkFlow('${l.id}', this.value, false)" onchange="setLinkFlow('${l.id}', this.value, true)"></div>`).join('');
     }
-
-    const linksBox = document.getElementById('interconnectorsList');
-    linksBox.innerHTML = state.links.map(l => `
-      <div class="card">
-        <div class="card-title"><span>${l.name}</span><span class="mono">${l.flowMw > 0 ? '+' : ''}${l.flowMw} / ±${l.cap} MW</span></div>
-        <input type="range" min="${-l.cap}" max="${l.cap}" step="50" value="${l.flowMw}" oninput="setLinkFlow('${l.id}', this.value); renderEntsoTab();">
-      </div>
-    `).join('');
+    updateEntsoLive();
+  }
+  function updateEntsoLive() {
+    state.links.forEach(l => {
+      const lb = $('lnkLbl_' + l.id); if (lb) setText(lb, `${l.flowMw > 0 ? '+' : ''}${l.flowMw} / ±${l.cap} MW`);
+      const sl = $('lnkSl_' + l.id); if (sl && document.activeElement !== sl) sl.value = l.flowMw;
+    });
   }
 
-  function renderLogTab() {
-    const list = document.getElementById('logList');
-    list.innerHTML = state.logs.map(l => `<div class="log-entry ${l.cls}">${l.text}</div>`).join('');
+  // ---------- CELE / HISTORIA ----------
+  function renderGoalsTab() {
+    const cur = currentMission();
+    setHTML($('missionList'), MISSIONS.map(m => {
+      const done = state.done.includes(m.id);
+      const pr = Math.max(0, Math.min(1, m.progress()));
+      return `<div class="mis ${done ? 'done' : ''}"><span style="font-size:1.1rem">${done ? '✅' : m.icon}</span><div style="flex:1"><div><b>${m.title}</b> <span class="muted">· +${m.reward} mln zł</span></div>
+        ${!done ? `<div class="small muted">${m === cur ? m.hint : ''}</div><div class="bar"><i style="width:${Math.round(pr * 100)}%"></i></div>` : ''}</div></div>`;
+    }).join(''));
+    const s = state.stats; const g = s.samples ? Math.round(s.green / s.samples * 100) : 100;
+    setHTML($('dailyGoal'), `Bądź w zielonej strefie przez ≥75% doby → <b>+40 mln zł</b>.<br>Dziś: <b style="color:${g >= 75 ? 'var(--green)' : 'var(--amber)'}">${g}%</b>`);
+    setHTML($('achList'), ACH.map(a => `<div style="opacity:${state.ach[a.id] ? 1 : .45};margin-bottom:.2rem">${state.ach[a.id] ? a.icon : '🔒'} ${a.title}</div>`).join(''));
+    setHTML($('liveStats'), `
+      <div class="row"><span>Zużycie w Polsce:</span><span class="mono">${nf(last.demand)} MW</span></div>
+      <div class="row"><span>Nasza produkcja:</span><span class="mono">${nf(last.gen)} MW</span></div>
+      <div class="row"><span>Wymiana z zagranicą:</span><span class="mono">${last.net > 0 ? '+' : ''}${nf(last.net)} MW</span></div>
+      <div class="row"><span>Udział wiatru i słońca:</span><span class="mono">${last.gen > 0 ? Math.round(last.resGen / last.gen * 100) : 0}%</span></div>
+      <div class="row"><span>Koszt paliwa:</span><span class="mono">${fmt1(last.fuel)} mln zł/h</span></div>
+      <div class="row"><span>Blackouty:</span><span class="mono">${state.blackouts}${M().blackouts < 99 ? ' / ' + M().blackouts : ''}</span></div>`);
+    setHTML($('logList'), state.logs.map(l => `<div class="log-entry ${l.cls}">${l.text}</div>`).join(''));
   }
 
-  document.getElementById('actGasOn').onclick = () => {
-    state.plants.filter(p => p.type === 'gas' && !p.fault).forEach(p => { p.online = true; p.targetPct = 100; });
-    addLog('Ustawiono elektrownie gazowe na 100% mocy.', 'good');
-    playTone(580, 0.08);
+  // ---------- PRZYCISKI ----------
+  $('actGasOn').onclick = () => quickGas();
+  $('actRepairAll').onclick = () => {
+    const f = state.plants.filter(p => p.fault);
+    if (!f.length) { pushToast({ title: '✅ Brak awarii', desc: 'Wszystkie elektrownie są sprawne.', kind: 'good', ttl: 5 }); return; }
+    const cost = f.length * REPAIR_COST;
+    if (state.budget < cost) { pushToast({ title: '⚠️ Za mało środków', desc: `Potrzebujesz ${cost} mln zł.`, kind: 'warn', ttl: 6 }); return; }
+    state.budget = +(state.budget - cost).toFixed(1); f.forEach(p => p.fault = false);
+    addLog(`Naprawiono wszystkie awarie (${f.length}) za ${cost} mln zł.`, 'good'); playTone(680, 0.1);
+    inspSig = ''; renderInspector(); updateAdvisor();
   };
-  document.getElementById('actRepairAll').onclick = () => {
-    const faulted = state.plants.filter(p => p.fault);
-    if (!faulted.length) {
-      pushToast({ title: '✅ Brak awarii', desc: 'Wszystkie elektrownie są obecnie sprawne.', kind: 'good', ttl: 5 });
-      return;
-    }
-    const cost = faulted.length * 35;
-    if (state.budget >= cost) {
-      state.budget = +(state.budget - cost).toFixed(1);
-      faulted.forEach(p => p.fault = false);
-      addLog(`Naprawiono wszystkie awarie (${faulted.length}) za ${cost} mln zł.`, 'good');
-      playTone(680, 0.1);
-      updateAdvisor();
-      drawMap();
-    } else {
-      pushToast({ title: '⚠️ Za mało środków', desc: `Potrzebujesz ${cost} mln zł, aby naprawić wszystkie awarie.`, kind: 'warn', ttl: 6 });
-    }
-  };
-  document.getElementById('actChargeAll').onclick = () => {
-    state.plants.filter(p => p.type === 'bess' && !p.fault).forEach(p => p.mode = 'charge');
-    addLog('Magazyny rozpoczęły ładowanie z sieci.', '');
-  };
-  document.getElementById('actDischargeAll').onclick = () => {
-    state.plants.filter(p => p.type === 'bess' && !p.fault).forEach(p => p.mode = 'discharge');
-    addLog('Magazyny zaczęły oddawać prąd do sieci.', 'good');
-  };
-
-  document.getElementById('afrrBandSlider').oninput = (e) => {
-    state.afrrBand = Number(e.target.value);
-    document.getElementById('afrrBandVal').textContent = `±${state.afrrBand} MW`;
-  };
-  document.getElementById('toggleAfrrBtn').onclick = () => {
-    state.afrrEnabled = !state.afrrEnabled;
-    document.getElementById('afrrStatusBadge').textContent = state.afrrEnabled ? 'WŁĄCZONA' : 'WYŁĄCZONA';
-    document.getElementById('afrrStatusBadge').style.color = state.afrrEnabled ? 'var(--green)' : 'var(--red)';
-  };
-  document.getElementById('mfrrUpBtn').onclick = () => {
-    state.mfrrTarget = Math.min(1500, state.mfrrTarget + 300);
-    document.getElementById('mfrrVal').textContent = `+${state.mfrrTarget} MW`;
-    addLog(`Dodano rezerwę ręczną: +${state.mfrrTarget} MW.`, 'good');
-  };
-  document.getElementById('mfrrDownBtn').onclick = () => {
-    state.mfrrTarget = Math.max(-1200, state.mfrrTarget - 300);
-    document.getElementById('mfrrVal').textContent = `${state.mfrrTarget} MW`;
-  };
-  document.getElementById('mfrrZeroBtn').onclick = () => {
-    state.mfrrTarget = 0;
-    document.getElementById('mfrrVal').textContent = `0 MW`;
-  };
-  document.getElementById('dsrBtn').onclick = () => {
-    state.dsrActive = !state.dsrActive;
-    addLog(state.dsrActive ? 'Fabryki zmniejszyły pobór o 500 MW.' : 'Fabryki wróciły do normalnego poboru.', 'warn');
-  };
-  document.getElementById('curtailBtn').onclick = () => {
+  $('actChargeAll').onclick = chargeAll;
+  $('actDischargeAll').onclick = dischargeAll;
+  $('afrrBandSlider').oninput = (e) => { state.afrrBand = Number(e.target.value); setText($('afrrBandVal'), `±${state.afrrBand} MW`); };
+  $('toggleAfrrBtn').onclick = () => { state.afrrEnabled = !state.afrrEnabled; updateControlButtons(); };
+  $('mfrrUpBtn').onclick = () => { state.mfrrTarget = Math.min(1500, state.mfrrTarget + 300); updateControlButtons(); addLog(`Rezerwa awaryjna: ${state.mfrrTarget} MW.`, 'good'); };
+  $('mfrrDownBtn').onclick = () => { state.mfrrTarget = Math.max(-1200, state.mfrrTarget - 300); updateControlButtons(); };
+  $('mfrrZeroBtn').onclick = () => { state.mfrrTarget = 0; updateControlButtons(); };
+  $('dsrBtn').onclick = () => { state.dsrActive = !state.dsrActive; addLog(state.dsrActive ? 'Fabryki zmniejszyły pobór o 500 MW.' : 'Fabryki wróciły do normalnego poboru.', 'warn'); updateControlButtons(); };
+  $('curtailBtn').onclick = () => {
     state.curtailActive = !state.curtailActive;
-    if (state.curtailActive) state.reputation = Math.max(10, state.reputation - 3);
-    addLog(state.curtailActive ? 'Wprowadzono ograniczenia poboru prądu.' : 'Zniesiono ograniczenia poboru.', 'crit');
+    if (state.curtailActive) state.reputation = Math.max(0, state.reputation - 3);
+    addLog(state.curtailActive ? 'Wprowadzono ograniczenia poboru.' : 'Zniesiono ograniczenia poboru.', 'crit'); updateControlButtons();
   };
-
-  function updateControlButtons() {
-    document.getElementById('pauseBtn').classList.toggle('warn', paused);
-    document.getElementById('pauseBtn').textContent = paused ? '▶' : '⏸';
-    document.getElementById('spd1Btn').classList.toggle('active', !paused && speed === 1);
-    document.getElementById('spd2Btn').classList.toggle('active', !paused && speed === 2);
-    document.getElementById('spd4Btn').classList.toggle('active', !paused && speed === 4);
-    const autoBtn = document.getElementById('autoBtn');
-    autoBtn.classList.toggle('active', state && state.autoBalance);
-    autoBtn.textContent = `🤖 AUTO: ${state && state.autoBalance ? 'WŁ' : 'WYŁ'}`;
-  }
-
-  document.getElementById('coachBtn').onclick = () => {
-    tutStep = tutStep ? 0 : 1;
-    updateTutorial();
-    switchTab('tabNode');
-    updateAdvisor();
-    playTone(620, 0.05);
-  };
-  document.getElementById('pauseBtn').onclick = () => { paused = !paused; updateControlButtons(); };
-  document.getElementById('spd1Btn').onclick = () => { paused = false; speed = 1; updateControlButtons(); };
-  document.getElementById('spd2Btn').onclick = () => { paused = false; speed = 2; updateControlButtons(); };
-  document.getElementById('spd4Btn').onclick = () => { paused = false; speed = 4; updateControlButtons(); };
-  document.getElementById('autoBtn').onclick = () => {
+  $('pauseBtn').onclick = () => { if (!state || state.over) return; paused = !paused; updateControlButtons(); };
+  $('spdBtn').onclick = () => { speed = speed === 1 ? 2 : (speed === 2 ? 4 : 1); paused = false; updateControlButtons(); };
+  $('autopilotBtn').onclick = () => {
     if (!state) return;
-    state.autoBalance = !state.autoBalance;
-    updateControlButtons();
-    addLog(`Automatyczne wsparcie magazynów: ${state.autoBalance ? 'WŁĄCZONE' : 'WYŁĄCZONE'}.`, '');
+    state.autoBalance = !state.autoBalance; updateControlButtons();
+    addLog(`Autopilot: ${state.autoBalance ? 'WŁĄCZONY' : 'WYŁĄCZONY'}.`);
+    pushToast({ title: `🤖 Autopilot ${state.autoBalance ? 'włączony' : 'wyłączony'}`, desc: state.autoBalance ? 'Sam dobiera moc gazu i węgla oraz ładuje magazyny. Awarie, budowa i sąsiedzi nadal zależą od Ciebie.' : 'Sterujesz sam.', kind: 'info', ttl: 7 });
   };
-  document.getElementById('soundBtn').onclick = () => {
-    soundEnabled = !soundEnabled;
-    document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
-  };
-  document.getElementById('saveBtn').onclick = () => saveGame(false);
-  document.getElementById('infoBtn').onclick = () => { document.getElementById('infoModal').style.display = 'flex'; };
+  $('menuBtn').onclick = () => window.openMenu();
+  $('setSound').onclick = () => { settings.sound = !settings.sound; saveSettings(); applySettings(); playTone(600, 0.06); };
+  $('setBig').onclick = () => { settings.big = !settings.big; saveSettings(); applySettings(); };
+  $('setCalm').onclick = () => { settings.calm = !settings.calm; saveSettings(); applySettings(); };
+  $('setPauseCrit').onclick = () => { settings.pauseCrit = !settings.pauseCrit; saveSettings(); applySettings(); };
+  window.addEventListener('keydown', (e) => {
+    if (!state || e.target.tagName === 'INPUT') return;
+    if (e.code === 'Space' && e.target.tagName !== 'BUTTON' && !state.over && $('menuModal').style.display === 'none' && $('startModal').style.display === 'none') { e.preventDefault(); paused = !paused; updateControlButtons(); }
+    if (e.key === 'Escape' && $('menuModal').style.display !== 'none') closeMenu();
+  });
 
-  const canvas = document.getElementById('mapCanvas');
+  // ---------- MAPA ----------
+  const canvas = $('mapCanvas');
   const ctx = canvas.getContext('2d');
   let hitTargets = [];
   let dashOffset = 0;
+  const ASPECT = 1.1;
 
-  function drawMap() {
+  function shapePath(type, x, y, r) {
+    ctx.beginPath();
+    if (type === 'coal') ctx.rect(x - r * .85, y - r * .85, r * 1.7, r * 1.7);
+    else if (type === 'gas') { ctx.moveTo(x, y - r * 1.1); ctx.lineTo(x + r * 1.05, y + r * .8); ctx.lineTo(x - r * 1.05, y + r * .8); ctx.closePath(); }
+    else if (type === 'wind') { ctx.moveTo(x, y - r * 1.2); ctx.lineTo(x + r * 1.2, y); ctx.lineTo(x, y + r * 1.2); ctx.lineTo(x - r * 1.2, y); ctx.closePath(); }
+    else if (type === 'solar') ctx.arc(x, y, r, 0, Math.PI * 2);
+    else if (type === 'bess') { if (ctx.roundRect) ctx.roundRect(x - r * 1.25, y - r * .7, r * 2.5, r * 1.4, r * .4); else ctx.rect(x - r * 1.25, y - r * .7, r * 2.5, r * 1.4); }
+    else { for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i - Math.PI / 2; const px = x + Math.cos(a) * r * 1.1, py = y + Math.sin(a) * r * 1.1; if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); } ctx.closePath(); }
+  }
+
+  function drawMap(ts) {
     if (!state) return;
     const rect = canvas.parentElement.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
+    const cw = Math.round(rect.width * dpr), ch = Math.round(rect.height * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = rect.width, H = rect.height;
+    const bw = Math.min(W, H * ASPECT), bh = bw / ASPECT;
+    const ox = (W - bw) / 2, oy = (H - bh) / 2;
+    const toPx = (nx, ny) => [ox + nx * bw, oy + ny * bh];
+    const fs = Math.max(10, Math.min(13, bw / 52));
+    const pulse = settings.calm ? 1 : (Math.sin((ts || 0) / 280) + 1) / 2;
 
-    const W = rect.width;
-    const H = rect.height;
-    const toPx = (nx, ny) => [nx * W, ny * H];
-
-    // 1. Baltic Sea / Water backdrop
-    ctx.fillStyle = '#071828';
-    ctx.fillRect(0, 0, W, H);
-
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
-    ctx.lineWidth = 1;
-    for (let x = 0; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-
-    // Sea Label
+    ctx.fillStyle = '#05090f'; ctx.fillRect(0, 0, W, H);
     ctx.save();
-    const [bx, by] = toPx(0.39, 0.14);
-    ctx.translate(bx, by);
-    ctx.rotate(-0.18);
-    ctx.font = 'italic bold 11px system-ui, sans-serif';
-    ctx.fillStyle = 'rgba(125, 211, 252, 0.45)';
-    ctx.textAlign = 'center';
-    ctx.fillText('MORZE BAŁTYCKIE', 0, 0);
-    ctx.restore();
+    ctx.beginPath(); ctx.rect(ox, oy, bw, bh); ctx.clip();
+    ctx.fillStyle = '#071828'; ctx.fillRect(ox, oy, bw, bh);
+    ctx.strokeStyle = 'rgba(56,189,248,.06)'; ctx.lineWidth = 1;
+    for (let x = ox; x < ox + bw; x += 36) { ctx.beginPath(); ctx.moveTo(x, oy); ctx.lineTo(x, oy + bh); ctx.stroke(); }
+    for (let y = oy; y < oy + bh; y += 36) { ctx.beginPath(); ctx.moveTo(ox, y); ctx.lineTo(ox + bw, y); ctx.stroke(); }
 
-    // 2. Neighboring Countries Polygons
+    ctx.save(); const [sx, sy] = toPx(0.39, 0.14); ctx.translate(sx, sy); ctx.rotate(-0.18);
+    ctx.font = `italic bold ${fs}px system-ui, sans-serif`; ctx.fillStyle = 'rgba(125,211,252,.45)'; ctx.textAlign = 'center'; ctx.fillText('MORZE BAŁTYCKIE', 0, 0); ctx.restore();
+
     NEIGHBOR_REGIONS.forEach(nb => {
       ctx.beginPath();
-      nb.pts.forEach(([nx, ny], idx) => {
-        const [px, py] = toPx(nx, ny);
-        if (idx === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      });
-      ctx.closePath();
-      ctx.fillStyle = nb.fill;
-      ctx.fill();
-      ctx.strokeStyle = nb.stroke;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
+      nb.pts.forEach(([nx, ny], i) => { const [px, py] = toPx(nx, ny); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+      ctx.closePath(); ctx.fillStyle = nb.fill; ctx.fill(); ctx.strokeStyle = nb.stroke; ctx.lineWidth = 1.5; ctx.stroke();
       const [lx, ly] = toPx(nb.lx, nb.ly);
-      ctx.font = 'bold 12px system-ui, sans-serif';
-      ctx.fillStyle = 'rgba(226, 232, 240, 0.65)';
-      ctx.textAlign = 'center';
-      ctx.fillText(nb.name, lx, ly);
+      ctx.font = `bold ${fs}px system-ui, sans-serif`; ctx.fillStyle = 'rgba(226,232,240,.7)'; ctx.textAlign = 'center'; ctx.fillText(nb.name, lx, ly);
     });
 
-    // 3. Poland Main Polygon
-    ctx.save();
-    ctx.beginPath();
-    PL_BORDER.forEach(([nx, ny], idx) => {
-      const [px, py] = toPx(nx, ny);
-      if (idx === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    });
-    ctx.closePath();
-    ctx.shadowColor = 'rgba(249, 115, 22, 0.25)';
-    ctx.shadowBlur = 20;
-    ctx.fillStyle = '#1b2838';
-    ctx.fill();
-    ctx.restore();
-
-    ctx.beginPath();
-    PL_BORDER.forEach(([nx, ny], idx) => {
-      const [px, py] = toPx(nx, ny);
-      if (idx === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    });
-    ctx.closePath();
-    ctx.strokeStyle = '#fb923c';
-    ctx.lineWidth = 2.6;
-    ctx.stroke();
-
-    // Poland Watermark
+    // Polska — kolor obrysu i poświata zależą od częstotliwości
+    const dev = state.freq - 50, ad = Math.abs(dev);
+    const edge = ad < 0.08 ? '#34d399' : (ad < 0.25 ? '#fbbf24' : '#f87171');
+    const tint = ad < 0.08 ? null : (dev < 0 ? 'rgba(248,113,113,.10)' : 'rgba(56,189,248,.10)');
+    const poly = () => { ctx.beginPath(); PL_BORDER.forEach(([nx, ny], i) => { const [px, py] = toPx(nx, ny); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }); ctx.closePath(); };
+    ctx.save(); poly(); ctx.shadowColor = edge; ctx.shadowBlur = 18; ctx.fillStyle = '#1b2838'; ctx.fill(); ctx.restore();
+    if (tint) { poly(); ctx.fillStyle = tint; ctx.fill(); }
+    poly(); ctx.strokeStyle = edge; ctx.lineWidth = 2.6; ctx.stroke();
     const [cx, cy] = toPx(0.49, 0.54);
-    ctx.fillStyle = 'rgba(251, 146, 60, 0.14)';
-    ctx.font = '900 28px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('POLSKA', cx, cy);
+    ctx.fillStyle = 'rgba(251,146,60,.13)'; ctx.font = `900 ${bw / 17}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.fillText('POLSKA', cx, cy);
 
-    // 4. Rivers
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
-    ctx.lineWidth = 1.6;
-    RIVERS.forEach(riv => {
-      ctx.beginPath();
-      riv.forEach(([nx, ny], i) => {
-        const [px, py] = toPx(nx, ny);
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      });
-      ctx.stroke();
-    });
+    ctx.strokeStyle = 'rgba(56,189,248,.22)'; ctx.lineWidth = 1.6;
+    RIVERS.forEach(riv => { ctx.beginPath(); riv.forEach(([nx, ny], i) => { const [px, py] = toPx(nx, ny); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }); ctx.stroke(); });
 
-    // 5. Domestic 400 kV Grid (including dynamic lines to newly built plants!)
-    const activeLines = state.lines || BASE_LINES;
-    activeLines.forEach(([aId, bId], idx) => {
-      const a = state.plants.find(p => p.id === aId);
-      const b = state.plants.find(p => p.id === bId);
-      if (a && b) {
-        const [x1, y1] = toPx(a.x, a.y);
-        const [x2, y2] = toPx(b.x, b.y);
-        const isNewLine = idx >= BASE_LINES.length;
-        ctx.strokeStyle = isNewLine ? 'rgba(251, 146, 60, 0.72)' : 'rgba(239, 68, 68, 0.48)';
-        ctx.lineWidth = isNewLine ? 2.4 : 2;
-        ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
-        ctx.stroke();
-      }
+    // linie 400 kV
+    (state.lines || BASE_LINES).forEach(([aId, bId], idx) => {
+      const a = state.plants.find(p => p.id === aId), b = state.plants.find(p => p.id === bId);
+      if (!a || !b) return;
+      const [x1, y1] = toPx(a.x, a.y), [x2, y2] = toPx(b.x, b.y);
+      const isNew = idx >= BASE_LINES.length;
+      ctx.strokeStyle = isNew ? 'rgba(251,146,60,.72)' : 'rgba(239,68,68,.45)'; ctx.lineWidth = isNew ? 2.4 : 2;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     });
 
     hitTargets = [];
-
-    // 6. Cross-Border Interconnectors
+    // łącza zagraniczne
     state.links.forEach(l => {
       const [px, py] = toPx(l.x, l.y);
       const anchor = state.plants.find(p => p.id === l.fromPlant);
       if (anchor) {
         const [ax, ay] = toPx(anchor.x, anchor.y);
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(ax, ay);
-        ctx.lineTo(px, py);
-        if (l.flowMw > 0) {
-          ctx.strokeStyle = '#f59e0b';
-          ctx.lineWidth = 2.6;
-          ctx.setLineDash([7, 5]);
-          ctx.lineDashOffset = -dashOffset;
-        } else if (l.flowMw < 0) {
-          ctx.strokeStyle = '#38bdf8';
-          ctx.lineWidth = 2.6;
-          ctx.setLineDash([7, 5]);
-          ctx.lineDashOffset = dashOffset;
-        } else {
-          ctx.strokeStyle = 'rgba(125, 211, 252, 0.65)';
-          ctx.lineWidth = 1.8;
-          ctx.setLineDash([5, 4]);
-        }
-        ctx.stroke();
-        ctx.restore();
+        ctx.save(); ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(px, py);
+        if (l.flowMw !== 0) { ctx.strokeStyle = l.flowMw > 0 ? '#fbbf24' : '#38bdf8'; ctx.lineWidth = 2.6; ctx.setLineDash([7, 5]); ctx.lineDashOffset = l.flowMw > 0 ? -dashOffset : dashOffset; }
+        else { ctx.strokeStyle = 'rgba(125,211,252,.65)'; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]); }
+        ctx.stroke(); ctx.restore();
       }
-
-      hitTargets.push({ kind: 'link', id: l.id, x: px, y: py, r: 28 });
-
-      const isSel = selectedEntity && selectedEntity.kind === 'link' && selectedEntity.id === l.id;
-      const boxW = 64;
-      const boxH = 26;
+      hitTargets.push({ kind: 'link', id: l.id, x: px, y: py, r: 34 });
+      const sel = selectedEntity && selectedEntity.kind === 'link' && selectedEntity.id === l.id;
+      const bwid = fs * 6.4, bhei = fs * 2.7;
       ctx.fillStyle = l.flowMw > 0 ? '#78350f' : (l.flowMw < 0 ? '#0c4a6e' : '#0f172a');
-      ctx.strokeStyle = isSel ? '#ffffff' : (l.flowMw > 0 ? '#f59e0b' : '#38bdf8');
-      ctx.lineWidth = isSel ? 2.5 : 1.5;
-      ctx.beginPath();
-      ctx.roundRect(px - boxW / 2, py - boxH / 2, boxW, boxH, 5);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 9px monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(l.code, px, py - 2);
-
-      ctx.fillStyle = l.flowMw > 0 ? '#fcd34d' : (l.flowMw < 0 ? '#7dd3fc' : '#94a3b8');
-      ctx.font = 'bold 8.5px monospace';
-      const flowTxt = l.flowMw === 0 ? '0 MW' : (l.flowMw > 0 ? `WYS +${l.flowMw}` : `KUP ${Math.abs(l.flowMw)}`);
-      ctx.fillText(flowTxt, px, py + 8);
+      ctx.strokeStyle = sel ? '#fff' : (l.flowMw > 0 ? '#fbbf24' : '#38bdf8'); ctx.lineWidth = sel ? 2.5 : 1.5;
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(px - bwid / 2, py - bhei / 2, bwid, bhei, 5); else ctx.rect(px - bwid / 2, py - bhei / 2, bwid, bhei); ctx.fill(); ctx.stroke();
+      ctx.textAlign = 'center'; ctx.fillStyle = '#f8fafc'; ctx.font = `bold ${fs * 0.85}px monospace`; ctx.fillText(l.code, px, py - fs * 0.15);
+      ctx.fillStyle = l.flowMw > 0 ? '#fcd34d' : (l.flowMw < 0 ? '#7dd3fc' : '#a9b8cb'); ctx.font = `bold ${fs * 0.8}px monospace`;
+      ctx.fillText(l.flowMw === 0 ? '0 MW' : (l.flowMw > 0 ? `WYŚL ${l.flowMw}` : `KUP ${-l.flowMw}`), px, py + fs * 0.95);
     });
 
-    // 7. Investment Slots [+]
+    // sloty [+]
     state.slots.filter(s => !s.built).forEach(s => {
       const [px, py] = toPx(s.x, s.y);
-      hitTargets.push({ kind: 'slot', id: s.id, x: px, y: py, r: 20 });
-
-      const isSel = selectedEntity && selectedEntity.kind === 'slot' && selectedEntity.id === s.id;
-      ctx.fillStyle = isSel ? '#0284c7' : '#0f172a';
-      ctx.strokeStyle = isSel ? '#fff' : '#38bdf8';
-      ctx.setLineDash([3, 2]);
-      ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = '#7dd3fc';
-      ctx.font = 'bold 13px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('+', px, py + 4.5);
+      hitTargets.push({ kind: 'slot', id: s.id, x: px, y: py, r: 24 });
+      const sel = selectedEntity && selectedEntity.kind === 'slot' && selectedEntity.id === s.id;
+      ctx.fillStyle = sel ? '#0284c7' : '#0f172a'; ctx.strokeStyle = sel ? '#fff' : '#38bdf8'; ctx.setLineDash([3, 2]); ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('+', px, py + 5);
     });
 
-    // 8. Power Plants
-    const colors = { coal: '#f97316', gas: '#eab308', wind: '#38bdf8', solar: '#38bdf8', bess: '#22c55e', nuclear: '#a855f7' };
+    // elektrownie
+    const showMw = bw > 520;
     state.plants.forEach(p => {
       const [px, py] = toPx(p.x, p.y);
-      hitTargets.push({ kind: 'plant', id: p.id, x: px, y: py, r: 22 });
-
-      const isSel = selectedEntity && selectedEntity.kind === 'plant' && selectedEntity.id === p.id;
-      const col = p.fault ? '#ef4444' : (!p.online ? '#475569' : colors[p.type]);
-
-      ctx.fillStyle = '#09111c';
-      ctx.strokeStyle = isSel ? '#ffffff' : col;
-      ctx.lineWidth = isSel ? 3 : 2;
-      ctx.beginPath();
-      ctx.arc(px, py, 10, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.arc(px, py, 5, 0, Math.PI * 2);
-      ctx.fill();
-
-      const label = `${p.short || p.name} (${Math.round(p.currentMw)})`;
-      ctx.font = 'bold 8.5px system-ui, sans-serif';
-      const tw = ctx.measureText(label).width + 6;
-      ctx.fillStyle = 'rgba(8, 13, 20, 0.82)';
-      ctx.fillRect(px - tw / 2, py + 12, tw, 11);
-
-      ctx.fillStyle = p.fault ? '#fca5a5' : '#e2e8f0';
-      ctx.textAlign = 'center';
-      ctx.fillText(label, px, py + 20.5);
+      hitTargets.push({ kind: 'plant', id: p.id, x: px, y: py, r: 26 });
+      const sel = selectedEntity && selectedEntity.kind === 'plant' && selectedEntity.id === p.id;
+      const col = p.fault ? '#ef4444' : (!p.online ? '#64748b' : COLORS[p.type]);
+      const r = 10;
+      shapePath(p.type, px, py, r + 2); ctx.fillStyle = '#09111c'; ctx.fill(); ctx.strokeStyle = sel ? '#fff' : col; ctx.lineWidth = sel ? 3 : 2; ctx.stroke();
+      const load = p.fault || !p.online ? 0 : Math.min(1, Math.abs(p.currentMw) / (p.maxCap || 1));
+      shapePath(p.type, px, py, r - 3); ctx.globalAlpha = 0.25 + 0.75 * load; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = 1;
+      if (p.fault) { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('!', px + 14, py - 8); }
+      const label = (showMw || sel) ? `${p.short} ${nf(Math.abs(p.currentMw))}` : p.short;
+      ctx.font = `bold ${fs}px system-ui, sans-serif`;
+      const tw = ctx.measureText(label).width + 8;
+      ctx.fillStyle = 'rgba(8,13,20,.82)'; ctx.fillRect(px - tw / 2, py + 13, tw, fs + 4);
+      ctx.fillStyle = p.fault ? '#fca5a5' : '#e8eef6'; ctx.textAlign = 'center'; ctx.fillText(label, px, py + 13 + fs);
     });
+
+    // podświetlenie podpowiedzi
+    if (advHl) {
+      let e = null;
+      if (advHl.kind === 'plant') e = state.plants.find(p => p.id === advHl.id);
+      else if (advHl.kind === 'slot') e = state.slots.find(s => s.id === advHl.id && !s.built);
+      if (e) {
+        const [hx, hy] = toPx(e.x, e.y);
+        ctx.strokeStyle = `rgba(251,191,36,${0.55 + 0.45 * pulse})`; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(hx, hy, 19 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+
+    // unoszące się napisy
+    const now = performance.now();
+    floaters = floaters.filter(f => now - f.t0 < 1800);
+    floaters.forEach(f => {
+      const age = (now - f.t0) / 1800; const [fx, fy] = toPx(f.x, f.y);
+      ctx.globalAlpha = 1 - age; ctx.fillStyle = f.color; ctx.font = `800 ${fs + 3}px system-ui, sans-serif`; ctx.textAlign = 'center';
+      ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.lineWidth = 3; ctx.strokeText(f.text, fx, fy - 18 - age * 34); ctx.fillText(f.text, fx, fy - 18 - age * 34); ctx.globalAlpha = 1;
+    });
+    ctx.restore();
+    ctx.strokeStyle = '#26394f'; ctx.lineWidth = 1; ctx.strokeRect(ox + .5, oy + .5, bw - 1, bh - 1);
   }
 
   canvas.addEventListener('pointerdown', (e) => {
+    if (!state) return;
     const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    let best = null;
-    let bestDist = 999;
-    hitTargets.forEach(t => {
-      const d = Math.hypot(t.x - x, t.y - y);
-      if (d <= t.r && d < bestDist) { best = t; bestDist = d; }
-    });
-    if (best) {
-      selectedEntity = { kind: best.kind, id: best.id };
-      playTone(620, 0.04);
-      if (best.kind === 'slot') {
-        renderInspector();
-        renderBuildTab();
-      } else {
-        switchTab('tabNode');
-        renderInspector();
-      }
-      drawMap();
-    }
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    let best = null, bd = 999;
+    hitTargets.forEach(t => { const d = Math.hypot(t.x - x, t.y - y); if (d <= t.r && d < bd) { best = t; bd = d; } });
+    if (best) { playTone(620, 0.04); window.selectEntity({ kind: best.kind, id: best.id }); }
   });
-
-  window.addEventListener('resize', drawMap);
+  window.addEventListener('resize', () => { drawSpark(); });
 
   function renderAll() {
-    updateControlButtons();
-    updateTelemetry(getDemandMw(), 18400, 0, 3500, 1.1);
-    updateAdvisor();
-    renderBuildTab();
-    renderEntsoTab();
-    renderLogTab();
-    drawMap();
+    applySettings(); updateControlButtons();
+    entsoBuilt = false; objSig = '';
+    const mc = M();
+    last = { demand: getDemandMw(), gen: state.plants.reduce((a, p) => a + p.currentMw, 0), net: 0, resGen: 0, fuel: 0, corr: 0, reserve: 0 };
+    updateHud(); updateAdvisor();
+    switchTab('tabNode'); renderBuildTab(); renderEntsoTab(); renderGoalsTab();
+    selectedEntity = null; inspSig = ''; renderInspector();
   }
 
-  let acc = 0;
-  let lastTs = performance.now();
+  // ---------- PĘTLA ----------
+  let acc = 0, lastTs = performance.now(), lastDraw = 0;
   function loop(ts) {
-    const dt = ts - lastTs;
-    lastTs = ts;
-    if (state && !paused) {
+    let dt = ts - lastTs; lastTs = ts;
+    if (dt > 250) dt = 250; if (dt < 0) dt = 0;
+    if (state && !paused && !state.over) {
       acc += dt * speed;
       dashOffset = (dashOffset + dt * 0.03 * speed) % 24;
-      const stepMs = 1500;
-      while (acc >= stepMs) {
-        acc -= stepMs;
-        simStep();
-      }
-      if (state.links.some(l => l.flowMw !== 0)) drawMap();
+      let guard = 0;
+      while (acc >= 1500 && guard++ < 8) { acc -= 1500; simStep(); if (paused || state.over) { acc = 0; break; } }
+      tickToasts(dt);
     }
+    if (state && ts - lastDraw > 30) { lastDraw = ts; drawMap(ts); }
     requestAnimationFrame(loop);
   }
 
+  applySettings();
   checkSavedGame();
   requestAnimationFrame(loop);
 })();
 </script>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_code)
-
-print("Updated index.html with auto-connected new plants and clear live notifications.")
-
