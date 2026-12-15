@@ -793,29 +793,34 @@
 
   // ---------- ZDARZENIA ----------
   const EVENTS = {
-    frost: { icon: '❄️', title: 'Mróz — potrzeba więcej mocy', kind: 'warn', dur: [600, 1200], demandMul: 1.12, weight: 25,
+    frost: { icon: '❄️', title: 'Mróz — potrzeba więcej mocy', kind: 'warn', side: 'deficit', dur: [480, 960], demandMul: 1.12, weight: 18,
       desc: 'Ludzie dogrzewają domy — zużycie prądu wzrosło o ok. 12%. Podnieś moc gazu.',
-      act: { label: '🔥 Gaz na 100%', fn: () => quickGas() }, ok: () => !hasEv('frost') && !hasEv('heat') },
-    heat: { icon: '🌡️', title: 'Upał — większy pobór i słabsze chłodzenie', kind: 'warn', dur: [360, 720], demandMul: 1.06, coalCap: 0.9, weight: 12,
+      act: { label: '🔥 Gaz na 100%', fn: () => quickGas() },
+      ok: () => { const h = (state.minute % 1440) / 60; return !hasEv('frost') && !hasEv('heat') && (state.mode === 'winter' || h >= 19 || h <= 9.5); } },
+    heat: { icon: '🌡️', title: 'Upał — większy pobór i słabsze chłodzenie', kind: 'warn', side: 'deficit', dur: [300, 540], demandMul: 1.06, coalCap: 0.9, weight: 14,
       desc: 'Klimatyzacje pracują na full, a bloki węglowe dają max 90% mocy. Dołóż gaz.',
-      act: { label: '🔥 Gaz na 100%', fn: () => quickGas() }, ok: () => !hasEv('heat') && !hasEv('frost') && state.mode !== 'winter' },
-    storm: { icon: '⛈️', title: 'Burza — brakuje mocy z wiatru!', kind: 'warn', dur: [90, 180], windMul: 0.15, weight: 20,
+      act: { label: '🔥 Gaz na 100%', fn: () => quickGas() },
+      ok: () => { const h = (state.minute % 1440) / 60; return !hasEv('heat') && !hasEv('frost') && state.mode !== 'winter' && h >= 10 && h <= 18.5; } },
+    storm: { icon: '⛈️', title: 'Burza — brakuje mocy z wiatru!', kind: 'warn', side: 'deficit', dur: [90, 160], windMul: 0.15, weight: 15,
       desc: 'Farmy wiatrowe wyłączyły się na czas burzy. Potrzeba mocy — dołóż gaz i magazyny.',
-      act: { label: '⚡ Dodaj mocy', fn: () => addPower() }, ok: () => !hasEv('storm') },
-    match: { icon: '⚽', title: 'Wielki mecz — skok zapotrzebowania', kind: 'warn', dur: [100, 140], demandAdd: 700, weight: 15,
+      act: { label: '⚡ Dodaj mocy', fn: () => addPower() }, ok: () => !hasEv('storm') && !hasEv('windSurge') },
+    match: { icon: '⚽', title: 'Wielki mecz — skok zapotrzebowania', kind: 'warn', side: 'deficit', dur: [100, 140], demandAdd: 700, weight: 16,
       desc: 'Miliony ludzi włączyły TV i czajniki (+700 MW). Włącz rezerwę lub podnieś gaz.',
       act: { label: '🆘 Rezerwa +300 MW', fn: () => mfrrAdd(300) },
       ok: () => { const h = (state.minute % 1440) / 60; return !hasEv('match') && h >= 16 && h <= 21; } },
-    factory: { icon: '🏭', title: 'Zakład stanął — nadmiar mocy w sieci', kind: 'good', dur: [60, 120], demandAdd: -600, weight: 15,
+    factory: { icon: '🏭', title: 'Zakład stanął — nadmiar mocy w sieci', kind: 'good', side: 'surplus', dur: [75, 140], demandAdd: -600, weight: 18,
       desc: 'Duża fabryka przerwała produkcję (−600 MW). Włącz ładowanie magazynów.',
       act: { label: '🔋 Ładuj magazyny', fn: () => chargeAll() }, ok: () => !hasEv('factory') },
-    dunkelflaute: { icon: '🌫️', title: 'Ciemna flauta — brak słońca i wiatru', kind: 'warn', dur: [360, 600], windMul: 0.2, solarMul: 0.25, weight: 16,
+    dunkelflaute: { icon: '🌫️', title: 'Ciemna flauta — brak słońca i wiatru', kind: 'warn', side: 'deficit', dur: [300, 540], windMul: 0.2, solarMul: 0.25, weight: 13,
       desc: 'Bezchmurna cisza wiatrowa — OZE prawie nie pracują. Odpal gaz i magazyny.',
-      act: { label: '⚡ Dodaj mocy', fn: () => addPower() }, ok: () => !hasEv('dunkelflaute') && !hasEv('storm') },
-    cheapImport: { icon: '💸', title: 'Nadwyżka OZE w Niemczech — tani prąd', kind: 'good', dur: [180, 300], weight: 16,
+      act: { label: '⚡ Dodaj mocy', fn: () => addPower() }, ok: () => !hasEv('dunkelflaute') && !hasEv('storm') && !hasEv('windSurge') },
+    cheapImport: { icon: '💸', title: 'Nadwyżka OZE w Niemczech — tani prąd', kind: 'good', side: 'surplus', dur: [180, 300], weight: 18,
       desc: 'Sąsiedzi oddają nadmiar wiatru. Sprowadź prąd z DE i naładuj magazyny.',
       act: { label: '⬅️ Sprowadź 500 MW z DE', fn: () => { window.setLinkFlow('de', -500, true); chargeAll(); } }, ok: () => !hasEv('cheapImport') },
-    maintenance: { icon: '🛠️', title: 'Pilna kontrola bloku węglowego', kind: 'warn', dur: [240, 360], coalCap: 0.78, weight: 14,
+    windSurge: { icon: '💨', title: 'Silny wiatr na Bałtyku — nadwyżka OZE', kind: 'good', side: 'surplus', dur: [150, 270], windMul: 1.35, weight: 18,
+      desc: 'Wiatraki pracują pełną mocą! Ładuj magazyny energii lub wyślij nadmiar za granicę.',
+      act: { label: '🔋 Ładuj magazyny', fn: () => chargeAll() }, ok: () => !hasEv('windSurge') && !hasEv('storm') && !hasEv('dunkelflaute') },
+    maintenance: { icon: '🛠️', title: 'Pilna kontrola bloku węglowego', kind: 'warn', side: 'deficit', dur: [210, 330], coalCap: 0.78, weight: 13,
       desc: 'Ograniczenie mocy na blokach węglowych (max 78%) na czas inspekcji. Uzupełnij brak gazem.',
       act: { label: '🔥 Gaz na 100%', fn: () => quickGas() }, ok: () => !hasEv('maintenance') && !hasEv('heat') }
   };
@@ -835,15 +840,30 @@
   function spawnEvent(forceKey) {
     let key = forceKey;
     if (!key) {
+      if (state.events.length >= 2) return;
       const valid = Object.keys(EVENTS).filter(k => EVENTS[k].ok());
       if (!valid.length) return;
-      const total = valid.reduce((a, k) => a + EVENTS[k].weight, 0);
+      const recent = (state.flags && state.flags.recentEvents) || [];
+      const deficitBias = (state.flags && state.flags.deficitTicks > 18) ? 1.55 : 1.0;
+      const weighted = valid.map(k => {
+        const ev = EVENTS[k];
+        let w = ev.weight;
+        if (recent.includes(k)) w *= 0.22; // rzadziej powtarzaj ostatnie 3 zdarzenia
+        if (ev.side === 'surplus') w *= deficitBias; // po dłuższym okresie deficytu częściej daj okazję do nadwyżki/ładowania BESS
+        return { k, w };
+      });
+      const total = weighted.reduce((a, x) => a + x.w, 0);
       let r = Math.random() * total;
-      key = valid.find(k => (r -= EVENTS[k].weight) <= 0) || valid[0];
+      key = (weighted.find(x => (r -= x.w) <= 0) || weighted[0]).k;
     }
     const d = EVENTS[key];
     const ttl = rnd(d.dur[0], d.dur[1]);
     state.events.push({ key, ttl });
+    if (state.flags) {
+      state.flags.eventCd = 90; // min. 90 minut gry przerwy do kolejnego zdarzenia
+      state.flags.recentEvents = [key, ...(state.flags.recentEvents || [])].slice(0, 3);
+      if (d.side === 'surplus') state.flags.deficitTicks = 0;
+    }
     addLog(`${d.icon} ${d.title} — ${d.desc}`, d.kind === 'good' ? 'good' : 'warn');
     pushToast({ title: `${d.icon} ${d.title}`, desc: d.desc + ` (w grze potrwa ok. ${fmtDur(ttl)})`, kind: d.kind, actionLabel: d.act.label, onAction: d.act.fn, ttl: 55 });
     playTone(700, 0.1, 'triangle', 0.05);
@@ -869,7 +889,7 @@
       dsrActive: false, curtailActive: false, blackouts: 0, blackoutCd: 0, over: false, won: false,
       weather: { windFactor: 0.58, solarFactor: 0.1, lowWind: false },
       events: [],
-      flags: { changedPlant: false, firstEvent: false, tourStep: 0, bessUsed: false, openedBuild: false },
+      flags: { changedPlant: false, firstEvent: false, tourStep: 0, bessUsed: false, openedBuild: false, eventCd: 45, faultCd: 60, recentEvents: [], deficitTicks: 0 },
       prog: { stableMin: 0, built: 0, greenBuilt: 0, bessBuilt: 0, nuclearBuilt: 0, helped: 0, daysNoBlackout: 0 },
       done: [], ach: {},
       stats: { devSum: 0, samples: 0, green: 0, helped: 0, revenue: 0, blackouts: 0 },
@@ -1237,20 +1257,30 @@
     const grace = (newDay + 1) <= mc.grace;
 
     tickEvents();
+    if (state.flags) {
+      if (state.flags.eventCd > 0) state.flags.eventCd = Math.max(0, state.flags.eventCd - 5);
+      if (state.flags.faultCd > 0) state.flags.faultCd = Math.max(0, state.flags.faultCd - 5);
+      if (state.freq < 49.94 || (state.afrrEnabled && last.corr > 180)) state.flags.deficitTicks = (state.flags.deficitTicks || 0) + 1;
+      else if (state.freq > 50.03) state.flags.deficitTicks = Math.max(0, (state.flags.deficitTicks || 0) - 2);
+    }
     state.weather.solarFactor = solarAt(h);
     if (Math.random() < 0.08) {
       const prevLow = state.weather.lowWind;
-      state.weather.windFactor = Math.max(0.08, Math.min(0.95, state.weather.windFactor + (Math.random() - 0.5) * 0.14));
+      const windCap = hasEv('dunkelflaute') ? 0.35 : 0.95;
+      const windFloor = hasEv('windSurge') ? 0.65 : 0.08;
+      state.weather.windFactor = Math.max(windFloor, Math.min(windCap, state.weather.windFactor + (Math.random() - 0.5) * 0.14));
       state.weather.lowWind = state.weather.windFactor < 0.22;
-      if (!prevLow && state.weather.lowWind) {
+      if (!prevLow && state.weather.lowWind && !hasEv('dunkelflaute') && !hasEv('storm')) {
         addLog('Wiatr osłabł — farmy wiatrowe dają mało prądu.', 'warn');
         pushToast({ title: '🌬️ Cisza wiatrowa — potrzeba mocy z innych źródeł', desc: 'Wiatraki dają teraz mało mocy. Jeśli częstotliwość spada, dołóż gaz.', kind: 'warn', actionLabel: '⚡ Dodaj mocy', onAction: () => addPower(), ttl: 55 });
       } else if (prevLow && !state.weather.lowWind) {
         addLog('Wiatr znów mocniejszy.', 'good');
       }
     }
-    if (!grace && Math.random() < 0.007 * mc.events) spawnEvent();
-    if (!grace && Math.random() < mc.fault) spawnFault();
+    const canEvent = !grace && (!state.flags || state.flags.eventCd <= 0);
+    const canFault = !grace && (!state.flags || state.flags.faultCd <= 0);
+    if (canEvent && Math.random() < 0.009 * mc.events) spawnEvent();
+    if (canFault && Math.random() < mc.fault * 1.25) spawnFault();
     if (state.entsoRequests.length < 2 && state.minute >= 480 && Math.random() < 0.012 * (state.mode === 'winter' ? 1.6 : 1)) spawnRequest();
 
     const em = evEffects();
@@ -1336,10 +1366,12 @@
   }
 
   function spawnFault() {
+    if (state.plants.filter(p => p.fault).length >= 2) return;
     const c = state.plants.filter(p => !p.fault && p.online && (p.type === 'coal' || p.type === 'gas'));
     if (!c.length) return;
     const v = c[Math.floor(Math.random() * c.length)];
     v.fault = true; v.currentMw = 0;
+    if (state.flags) state.flags.faultCd = 75; // min. 75 minut gry przerwy między awariami
     addLog(`AWARIA: ${v.name} wyłączyła się (−${v.maxCap} MW).`, 'crit');
     pushToast({ title: `🚨 Awaria: ${v.name} (−${nf(v.maxCap)} MW)`, desc: `Wypadło ${nf(v.maxCap)} MW z sieci — potrzeba mocy! Napraw blok lub podnieś inne elektrownie.`, kind: 'crit', actionLabel: `🔧 Napraw (${REPAIR_COST} mln)`, onAction: () => window.repairPlant(v.id), ttl: 65 });
     playTone(220, 0.22, 'sawtooth', 0.06);
