@@ -1,4 +1,3 @@
-html_code = """<!DOCTYPE html>
 <!--
   Projekt: KSE: Dyspozytornia Mocy (Symulator Systemu Elektroenergetycznego)
   Autor: lewwraff-ctrl (2026)
@@ -157,7 +156,6 @@ html_code = """<!DOCTYPE html>
     text-transform: uppercase; letter-spacing: 0.4px;
   }
   .advisor-msg { font-size: 12px; color: #f1f5f9; line-height: 1.45; margin-bottom: 8px; }
-  .advisor-tip { font-size: 11px; color: #cbd5e1; line-height: 1.4; }
   .plain-box {
     background: rgba(8, 13, 20, 0.65); border-left: 3px solid var(--accent);
     padding: 6px 8px; border-radius: 4px; font-size: 11px; color: #cbd5e1;
@@ -540,7 +538,7 @@ html_code = """<!DOCTYPE html>
 
 <script>
 (() => {
-  const SAVE_KEY = 'kse_sim_save_v4';
+  const SAVE_KEY = 'kse_sim_save_v5';
 
   // --- AUDIO (Web Audio API) ---
   let audioCtx = null;
@@ -562,31 +560,110 @@ html_code = """<!DOCTYPE html>
     } catch (e) {}
   }
 
-  // --- POLAND CONTOUR (normalized 0..1) ---
+  // --- GEOGRAPHIC MAP POLYGONS (POLAND + ALL NEIGHBORS, normalized 0..1) ---
   const PL_BORDER = [
-    [0.145, 0.225], [0.195, 0.195], [0.265, 0.155], [0.340, 0.140], [0.385, 0.172],
-    [0.352, 0.185], [0.395, 0.192], [0.460, 0.188], [0.570, 0.188], [0.685, 0.186],
-    [0.720, 0.165], [0.745, 0.215], [0.765, 0.275], [0.778, 0.345], [0.755, 0.405],
-    [0.768, 0.465], [0.785, 0.525], [0.818, 0.595], [0.805, 0.665], [0.765, 0.725],
-    [0.755, 0.795], [0.695, 0.778], [0.625, 0.785], [0.565, 0.812], [0.515, 0.790],
-    [0.465, 0.760], [0.415, 0.735], [0.365, 0.725], [0.310, 0.680], [0.245, 0.655],
-    [0.222, 0.625], [0.205, 0.545], [0.192, 0.465], [0.175, 0.390], [0.155, 0.315],
-    [0.145, 0.225]
+    [0.252, 0.292], [0.300, 0.258], [0.370, 0.215], [0.432, 0.195], [0.468, 0.225],
+    [0.440, 0.238], [0.480, 0.245], [0.535, 0.242], [0.578, 0.242], [0.645, 0.242],
+    [0.675, 0.220], [0.695, 0.268], [0.708, 0.335], [0.718, 0.405], [0.695, 0.470],
+    [0.710, 0.530], [0.725, 0.595], [0.750, 0.655], [0.735, 0.720], [0.695, 0.775],
+    [0.685, 0.835], [0.630, 0.815], [0.570, 0.818], [0.520, 0.840], [0.475, 0.815],
+    [0.435, 0.785], [0.395, 0.765], [0.365, 0.755], [0.320, 0.710], [0.275, 0.688],
+    [0.262, 0.650], [0.262, 0.570], [0.258, 0.490], [0.252, 0.415], [0.245, 0.350],
+    [0.252, 0.292]
+  ];
+
+  const NEIGHBOR_REGIONS = [
+    {
+      name: 'NIEMCY',
+      lx: 0.12, ly: 0.52,
+      fill: 'rgba(30, 64, 115, 0.55)',
+      stroke: 'rgba(96, 165, 250, 0.45)',
+      pts: [
+        [0.0, 0.18], [0.10, 0.17], [0.15, 0.21], [0.21, 0.23], [0.252, 0.292],
+        [0.245, 0.350], [0.252, 0.415], [0.258, 0.490], [0.262, 0.570], [0.262, 0.650],
+        [0.225, 0.675], [0.185, 0.730], [0.155, 0.790], [0.185, 0.870], [0.130, 0.940],
+        [0.0, 0.940]
+      ]
+    },
+    {
+      name: 'CZECHY',
+      lx: 0.29, ly: 0.78,
+      fill: 'rgba(20, 83, 55, 0.55)',
+      stroke: 'rgba(52, 211, 153, 0.42)',
+      pts: [
+        [0.262, 0.650], [0.275, 0.688], [0.320, 0.710], [0.365, 0.755], [0.395, 0.765],
+        [0.435, 0.785], [0.415, 0.835], [0.370, 0.880], [0.285, 0.895], [0.215, 0.865],
+        [0.155, 0.790], [0.185, 0.730], [0.225, 0.675]
+      ]
+    },
+    {
+      name: 'SŁOWACJA',
+      lx: 0.50, ly: 0.88,
+      fill: 'rgba(67, 56, 130, 0.55)',
+      stroke: 'rgba(167, 139, 250, 0.42)',
+      pts: [
+        [0.435, 0.785], [0.475, 0.815], [0.520, 0.840], [0.570, 0.818], [0.630, 0.815],
+        [0.645, 0.865], [0.590, 0.925], [0.480, 0.945], [0.395, 0.935], [0.370, 0.880],
+        [0.415, 0.835]
+      ]
+    },
+    {
+      name: 'UKRAINA',
+      lx: 0.85, ly: 0.72,
+      fill: 'rgba(120, 83, 18, 0.52)',
+      stroke: 'rgba(251, 191, 36, 0.42)',
+      pts: [
+        [0.685, 0.835], [0.695, 0.775], [0.735, 0.720], [0.750, 0.655], [0.725, 0.595],
+        [0.710, 0.530], [0.795, 0.525], [0.890, 0.500], [1.0, 0.480], [1.0, 0.950],
+        [0.770, 0.950], [0.645, 0.865], [0.630, 0.815]
+      ]
+    },
+    {
+      name: 'BIAŁORUŚ',
+      lx: 0.86, ly: 0.40,
+      fill: 'rgba(34, 84, 45, 0.52)',
+      stroke: 'rgba(134, 239, 172, 0.40)',
+      pts: [
+        [0.710, 0.530], [0.695, 0.470], [0.718, 0.405], [0.708, 0.335], [0.695, 0.268],
+        [0.755, 0.260], [0.815, 0.220], [0.910, 0.195], [1.0, 0.220], [1.0, 0.480],
+        [0.890, 0.500], [0.795, 0.525]
+      ]
+    },
+    {
+      name: 'LITWA',
+      lx: 0.72, ly: 0.11,
+      fill: 'rgba(101, 96, 28, 0.55)',
+      stroke: 'rgba(217, 249, 157, 0.42)',
+      pts: [
+        [0.675, 0.220], [0.645, 0.242], [0.645, 0.185], [0.610, 0.145], [0.575, 0.140],
+        [0.575, 0.045], [0.690, 0.030], [0.810, 0.055], [0.840, 0.145], [0.815, 0.220],
+        [0.755, 0.260], [0.695, 0.268]
+      ]
+    },
+    {
+      name: 'ROSJA',
+      lx: 0.565, ly: 0.205,
+      fill: 'rgba(92, 62, 34, 0.65)',
+      stroke: 'rgba(217, 119, 6, 0.50)',
+      pts: [
+        [0.480, 0.245], [0.515, 0.190], [0.575, 0.140], [0.610, 0.145], [0.645, 0.185],
+        [0.645, 0.242], [0.578, 0.242], [0.535, 0.242]
+      ]
+    },
+    {
+      name: 'SZWECJA',
+      lx: 0.24, ly: 0.05,
+      fill: 'rgba(113, 98, 22, 0.55)',
+      stroke: 'rgba(250, 204, 21, 0.45)',
+      pts: [
+        [0.16, 0.0], [0.39, 0.0], [0.35, 0.08], [0.27, 0.11], [0.19, 0.09]
+      ]
+    }
   ];
 
   const RIVERS = [
-    [[0.495,0.775],[0.545,0.735],[0.615,0.685],[0.640,0.605],[0.610,0.525],[0.575,0.455],[0.495,0.395],[0.435,0.340],[0.415,0.265],[0.375,0.185]],
-    [[0.445,0.745],[0.390,0.680],[0.340,0.615],[0.275,0.545],[0.215,0.485],[0.192,0.425],[0.165,0.320],[0.155,0.235]]
-  ];
-
-  const NEIGHBORS = [
-    { name: 'NIEMCY', x: 0.08, y: 0.45 },
-    { name: 'CZECHY', x: 0.34, y: 0.82 },
-    { name: 'SŁOWACJA', x: 0.60, y: 0.86 },
-    { name: 'UKRAINA', x: 0.88, y: 0.68 },
-    { name: 'BIAŁORUŚ', x: 0.87, y: 0.38 },
-    { name: 'LITWA', x: 0.82, y: 0.14 },
-    { name: 'BAŁTYK • SZWECJA', x: 0.26, y: 0.07 }
+    [[0.460,0.800],[0.505,0.760],[0.565,0.710],[0.585,0.630],[0.560,0.550],[0.530,0.485],[0.465,0.425],[0.415,0.375],[0.398,0.305],[0.365,0.238]],
+    [[0.415,0.770],[0.368,0.710],[0.325,0.645],[0.278,0.575],[0.258,0.515],[0.255,0.450],[0.248,0.365],[0.252,0.295]]
   ];
 
   const TRANSMISSION_LINES = [
@@ -667,36 +744,36 @@ html_code = """<!DOCTYPE html>
         dayRevenue: 0
       },
       plants: [
-        { id: 'belchatow', name: 'ELW Bełchatów', short: 'Bełchatów', type: 'coal', x: 0.48, y: 0.56, maxCap: 3600, targetPct: 82, currentMw: 2950, online: true, fault: false, arcm: true },
-        { id: 'kozienice', name: 'ELW Kozienice', short: 'Kozienice', type: 'coal', x: 0.62, y: 0.52, maxCap: 2600, targetPct: 78, currentMw: 2020, online: true, fault: false, arcm: true },
-        { id: 'jaworzno', name: 'ELW Jaworzno', short: 'Jaworzno', type: 'coal', x: 0.49, y: 0.71, maxCap: 2100, targetPct: 75, currentMw: 1575, online: true, fault: false, arcm: false },
-        { id: 'opole', name: 'ELW Opole', short: 'Opole', type: 'coal', x: 0.39, y: 0.65, maxCap: 1800, targetPct: 80, currentMw: 1440, online: true, fault: false, arcm: true },
-        { id: 'turow', name: 'ELW Turów', short: 'Turów', type: 'coal', x: 0.24, y: 0.63, maxCap: 1200, targetPct: 75, currentMw: 900, online: true, fault: false, arcm: false },
-        { id: 'polaniec', name: 'ELW Połaniec', short: 'Połaniec', type: 'coal', x: 0.62, y: 0.68, maxCap: 1400, targetPct: 72, currentMw: 1000, online: true, fault: false, arcm: false },
-        { id: 'patnow', name: 'Gaz Pątnów-Konin', short: 'Konin', type: 'gas', x: 0.43, y: 0.44, maxCap: 1100, targetPct: 55, currentMw: 605, online: true, fault: false, arcm: true },
-        { id: 'dolna_odra', name: 'Gaz Dolna Odra', short: 'Dolna Odra', type: 'gas', x: 0.18, y: 0.30, maxCap: 1350, targetPct: 50, currentMw: 675, online: true, fault: false, arcm: true },
-        { id: 'warszawa', name: 'EC Warszawa', short: 'Warszawa', type: 'gas', x: 0.59, y: 0.43, maxCap: 950, targetPct: 60, currentMw: 570, online: true, fault: false, arcm: true },
-        { id: 'zielona_gora', name: 'EC Zielona Góra', short: 'Zielona Góra', type: 'gas', x: 0.23, y: 0.48, maxCap: 450, targetPct: 70, currentMw: 315, online: true, fault: false, arcm: true },
-        { id: 'gdansk', name: 'Wiatr Pomorze', short: 'Słupsk/Gdańsk', type: 'wind', x: 0.37, y: 0.22, maxCap: 2200, targetPct: 100, currentMw: 1270, online: true, fault: false, arcm: false },
-        { id: 'bydgoszcz', name: 'Wiatr Kujawy', short: 'Bydgoszcz', type: 'wind', x: 0.41, y: 0.33, maxCap: 1600, targetPct: 100, currentMw: 920, online: true, fault: false, arcm: false },
-        { id: 'poznan', name: 'Słońce Wielkopolska', short: 'Poznań', type: 'solar', x: 0.32, y: 0.42, maxCap: 1900, targetPct: 100, currentMw: 380, online: true, fault: false, arcm: false },
-        { id: 'bialystok', name: 'Słońce Podlasie', short: 'Białystok', type: 'solar', x: 0.72, y: 0.33, maxCap: 1200, targetPct: 100, currentMw: 240, online: true, fault: false, arcm: false },
-        { id: 'zarnowiec_esp', name: 'Magazyn Żarnowiec', short: 'Magazyn Płn.', type: 'bess', x: 0.33, y: 0.16, maxCap: 1200, storedMwh: 4800, maxMwh: 7200, mode: 'idle', currentMw: 0, online: true, fault: false, arcm: true }
+        { id: 'belchatow', name: 'ELW Bełchatów', short: 'Bełchatów', type: 'coal', x: 0.47, y: 0.59, maxCap: 3600, targetPct: 82, currentMw: 2950, online: true, fault: false, arcm: true },
+        { id: 'kozienice', name: 'ELW Kozienice', short: 'Kozienice', type: 'coal', x: 0.58, y: 0.55, maxCap: 2600, targetPct: 78, currentMw: 2020, online: true, fault: false, arcm: true },
+        { id: 'jaworzno', name: 'ELW Jaworzno', short: 'Jaworzno', type: 'coal', x: 0.47, y: 0.73, maxCap: 2100, targetPct: 75, currentMw: 1575, online: true, fault: false, arcm: false },
+        { id: 'opole', name: 'ELW Opole', short: 'Opole', type: 'coal', x: 0.39, y: 0.68, maxCap: 1800, targetPct: 80, currentMw: 1440, online: true, fault: false, arcm: true },
+        { id: 'turow', name: 'ELW Turów', short: 'Turów', type: 'coal', x: 0.28, y: 0.66, maxCap: 1200, targetPct: 75, currentMw: 900, online: true, fault: false, arcm: false },
+        { id: 'polaniec', name: 'ELW Połaniec', short: 'Połaniec', type: 'coal', x: 0.58, y: 0.71, maxCap: 1400, targetPct: 72, currentMw: 1000, online: true, fault: false, arcm: false },
+        { id: 'patnow', name: 'Gaz Pątnów-Konin', short: 'Konin', type: 'gas', x: 0.43, y: 0.48, maxCap: 1100, targetPct: 55, currentMw: 605, online: true, fault: false, arcm: true },
+        { id: 'dolna_odra', name: 'Gaz Dolna Odra', short: 'Dolna Odra', type: 'gas', x: 0.27, y: 0.34, maxCap: 1350, targetPct: 50, currentMw: 675, online: true, fault: false, arcm: true },
+        { id: 'warszawa', name: 'EC Warszawa', short: 'Warszawa', type: 'gas', x: 0.56, y: 0.46, maxCap: 950, targetPct: 60, currentMw: 570, online: true, fault: false, arcm: true },
+        { id: 'zielona_gora', name: 'EC Zielona Góra', short: 'Zielona Góra', type: 'gas', x: 0.29, y: 0.51, maxCap: 450, targetPct: 70, currentMw: 315, online: true, fault: false, arcm: true },
+        { id: 'gdansk', name: 'Wiatr Pomorze', short: 'Gdańsk/Słupsk', type: 'wind', x: 0.42, y: 0.26, maxCap: 2200, targetPct: 100, currentMw: 1270, online: true, fault: false, arcm: false },
+        { id: 'bydgoszcz', name: 'Wiatr Kujawy', short: 'Bydgoszcz', type: 'wind', x: 0.43, y: 0.37, maxCap: 1600, targetPct: 100, currentMw: 920, online: true, fault: false, arcm: false },
+        { id: 'poznan', name: 'Słońce Wielkopolska', short: 'Poznań', type: 'solar', x: 0.36, y: 0.46, maxCap: 1900, targetPct: 100, currentMw: 380, online: true, fault: false, arcm: false },
+        { id: 'bialystok', name: 'Słońce Podlasie', short: 'Białystok', type: 'solar', x: 0.67, y: 0.38, maxCap: 1200, targetPct: 100, currentMw: 240, online: true, fault: false, arcm: false },
+        { id: 'zarnowiec_esp', name: 'Magazyn Żarnowiec', short: 'Magazyn Płn.', type: 'bess', x: 0.44, y: 0.21, maxCap: 1200, storedMwh: 4800, maxMwh: 7200, mode: 'idle', currentMw: 0, online: true, fault: false, arcm: true }
       ],
       slots: [
-        { id: 'slot_baltic', name: 'Choczewo (Bałtyk)', x: 0.29, y: 0.17, built: false },
-        { id: 'slot_mazury', name: 'Olsztyn / Mazury', x: 0.56, y: 0.24, built: false },
-        { id: 'slot_lublin', name: 'Lublin / Chełm', x: 0.74, y: 0.56, built: false },
-        { id: 'slot_podkarpacie', name: 'Rzeszów / Krosno', x: 0.69, y: 0.74, built: false },
-        { id: 'slot_koszalin', name: 'Koszalin', x: 0.23, y: 0.21, built: false }
+        { id: 'slot_baltic', name: 'Choczewo (Bałtyk)', x: 0.38, y: 0.22, built: false },
+        { id: 'slot_mazury', name: 'Olsztyn / Mazury', x: 0.54, y: 0.29, built: false },
+        { id: 'slot_lublin', name: 'Lublin / Chełm', x: 0.67, y: 0.59, built: false },
+        { id: 'slot_podkarpacie', name: 'Rzeszów / Krosno', x: 0.64, y: 0.77, built: false },
+        { id: 'slot_koszalin', name: 'Koszalin', x: 0.31, y: 0.27, built: false }
       ],
       links: [
-        { id: 'se', code: 'PL ↔ SE', name: 'Kabel ze Szwecją (SwePol Link)', x: 0.28, y: 0.09, fromPlant: 'gdansk', cap: 600, flowMw: 0 },
-        { id: 'lt', code: 'PL ↔ LT', name: 'Łącze z Litwą (LitPol Link)', x: 0.79, y: 0.17, fromPlant: 'bialystok', cap: 500, flowMw: 0 },
-        { id: 'de', code: 'PL ↔ DE', name: 'Łącza z Niemcami', x: 0.10, y: 0.38, fromPlant: 'dolna_odra', cap: 1500, flowMw: 0 },
-        { id: 'cz', code: 'PL ↔ CZ', name: 'Łącza z Czechami', x: 0.35, y: 0.78, fromPlant: 'opole', cap: 1000, flowMw: 0 },
-        { id: 'sk', code: 'PL ↔ SK', name: 'Łącze ze Słowacją', x: 0.63, y: 0.83, fromPlant: 'polaniec', cap: 900, flowMw: 0 },
-        { id: 'ua', code: 'PL ↔ UA', name: 'Łącze z Ukrainą', x: 0.85, y: 0.64, fromPlant: 'polaniec', cap: 600, flowMw: 0 }
+        { id: 'se', code: 'PL ↔ SE', name: 'Kabel ze Szwecją (SwePol Link)', x: 0.33, y: 0.13, fromPlant: 'gdansk', cap: 600, flowMw: 0 },
+        { id: 'lt', code: 'PL ↔ LT', name: 'Łącze z Litwą (LitPol Link)', x: 0.72, y: 0.18, fromPlant: 'bialystok', cap: 500, flowMw: 0 },
+        { id: 'de', code: 'PL ↔ DE', name: 'Łącza z Niemcami', x: 0.17, y: 0.42, fromPlant: 'dolna_odra', cap: 1500, flowMw: 0 },
+        { id: 'cz', code: 'PL ↔ CZ', name: 'Łącza z Czechami', x: 0.34, y: 0.75, fromPlant: 'opole', cap: 1000, flowMw: 0 },
+        { id: 'sk', code: 'PL ↔ SK', name: 'Łącze ze Słowacją', x: 0.52, y: 0.85, fromPlant: 'polaniec', cap: 900, flowMw: 0 },
+        { id: 'ua', code: 'PL ↔ UA', name: 'Łącze z Ukrainą', x: 0.80, y: 0.63, fromPlant: 'polaniec', cap: 600, flowMw: 0 }
       ],
       entsoRequests: [],
       logs: [
@@ -762,8 +839,8 @@ html_code = """<!DOCTYPE html>
   }
 
   const TUT_STEPS = [
-    'Krok 1/3: Patrz na Częstotliwość (cel: ok. 50.00 Hz). Kliknij dowolną elektrownię na mapie, żeby zmienić jej moc.',
-    'Krok 2/3: Przerywane linie na granicach to połączenia z sąsiadami (SE, LT, DE, CZ, SK, UA). Kliknij je, by kupić lub sprzedać prąd.',
+    'Krok 1/3: Patrz na Częstotliwość (cel: ok. 50.00 Hz). Kliknij dowolną elektrownię na mapie Polski, żeby zmienić jej moc.',
+    'Krok 2/3: Przerywane linie prowadzą do sąsiadów (Niemcy, Czechy, Słowacja, Ukraina, Litwa, Szwecja). Kliknij pudełko, by kupić lub sprzedać prąd.',
     'Krok 3/3: Masz gotówkę? Kliknij punkt [+] na mapie i wejdź w „Budowa”, żeby postawić nową elektrownię lub magazyn.'
   ];
   function updateTutorial() {
@@ -1452,30 +1529,52 @@ html_code = """<!DOCTYPE html>
 
     const W = rect.width;
     const H = rect.height;
-    const padX = 24;
-    const padY = 28;
-    const size = Math.min((W - padX * 2) / 1.08, H - padY * 2);
-    const mapW = size * 1.08;
-    const mapH = size;
-    const ox = (W - mapW) / 2;
-    const oy = (H - mapH) / 2 - 8;
-    const toPx = (nx, ny) => [ox + nx * mapW, oy + ny * mapH];
+    const toPx = (nx, ny) => [nx * W, ny * H];
 
-    ctx.clearRect(0, 0, W, H);
+    // 1. Baltic Sea / Water backdrop
+    ctx.fillStyle = '#071828';
+    ctx.fillRect(0, 0, W, H);
 
-    ctx.strokeStyle = '#0d1929';
+    // Subtle nautical grid
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
     ctx.lineWidth = 1;
-    for (let x = 0; x < W; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (let y = 0; y < H; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    for (let x = 0; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-    ctx.font = 'bold 10px system-ui, sans-serif';
-    ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+    // Sea Label
+    ctx.save();
+    const [bx, by] = toPx(0.39, 0.14);
+    ctx.translate(bx, by);
+    ctx.rotate(-0.18);
+    ctx.font = 'italic bold 11px system-ui, sans-serif';
+    ctx.fillStyle = 'rgba(125, 211, 252, 0.45)';
     ctx.textAlign = 'center';
-    NEIGHBORS.forEach(nb => {
-      const [px, py] = toPx(nb.x, nb.y);
-      ctx.fillText(nb.name, px, py);
+    ctx.fillText('MORZE BAŁTYCKIE', 0, 0);
+    ctx.restore();
+
+    // 2. Neighboring Countries Polygons
+    NEIGHBOR_REGIONS.forEach(nb => {
+      ctx.beginPath();
+      nb.pts.forEach(([nx, ny], idx) => {
+        const [px, py] = toPx(nx, ny);
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.closePath();
+      ctx.fillStyle = nb.fill;
+      ctx.fill();
+      ctx.strokeStyle = nb.stroke;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      const [lx, ly] = toPx(nb.lx, nb.ly);
+      ctx.font = 'bold 12px system-ui, sans-serif';
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.65)';
+      ctx.textAlign = 'center';
+      ctx.fillText(nb.name, lx, ly);
     });
 
+    // 3. Poland Main Polygon (highlighted central territory)
     ctx.save();
     ctx.beginPath();
     PL_BORDER.forEach(([nx, ny], idx) => {
@@ -1484,9 +1583,9 @@ html_code = """<!DOCTYPE html>
       else ctx.lineTo(px, py);
     });
     ctx.closePath();
-    ctx.shadowColor = 'rgba(56, 189, 248, 0.22)';
-    ctx.shadowBlur = 18;
-    ctx.fillStyle = '#0d1b2e';
+    ctx.shadowColor = 'rgba(249, 115, 22, 0.25)';
+    ctx.shadowBlur = 20;
+    ctx.fillStyle = '#1b2838';
     ctx.fill();
     ctx.restore();
 
@@ -1497,17 +1596,19 @@ html_code = """<!DOCTYPE html>
       else ctx.lineTo(px, py);
     });
     ctx.closePath();
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = '#fb923c';
+    ctx.lineWidth = 2.6;
     ctx.stroke();
 
-    const [cx, cy] = toPx(0.51, 0.49);
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.07)';
-    ctx.font = '900 32px system-ui, sans-serif';
+    // Poland Watermark
+    const [cx, cy] = toPx(0.49, 0.54);
+    ctx.fillStyle = 'rgba(251, 146, 60, 0.14)';
+    ctx.font = '900 28px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('POLSKA • KSE', cx, cy);
+    ctx.fillText('POLSKA', cx, cy);
 
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+    // 4. Rivers (Wisła & Odra)
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
     ctx.lineWidth = 1.6;
     RIVERS.forEach(riv => {
       ctx.beginPath();
@@ -1519,7 +1620,8 @@ html_code = """<!DOCTYPE html>
       ctx.stroke();
     });
 
-    ctx.strokeStyle = 'rgba(239, 68, 68, 0.42)';
+    // 5. Domestic 400 kV Grid
+    ctx.strokeStyle = 'rgba(239, 68, 68, 0.45)';
     ctx.lineWidth = 2;
     TRANSMISSION_LINES.forEach(([aId, bId]) => {
       const a = state.plants.find(p => p.id === aId);
@@ -1533,6 +1635,7 @@ html_code = """<!DOCTYPE html>
 
     hitTargets = [];
 
+    // 6. Cross-Border Interconnectors
     state.links.forEach(l => {
       const [px, py] = toPx(l.x, l.y);
       const anchor = state.plants.find(p => p.id === l.fromPlant);
@@ -1553,7 +1656,7 @@ html_code = """<!DOCTYPE html>
           ctx.setLineDash([7, 5]);
           ctx.lineDashOffset = dashOffset;
         } else {
-          ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.65)';
           ctx.lineWidth = 1.8;
           ctx.setLineDash([5, 4]);
         }
@@ -1564,7 +1667,7 @@ html_code = """<!DOCTYPE html>
       hitTargets.push({ kind: 'link', id: l.id, x: px, y: py, r: 28 });
 
       const isSel = selectedEntity && selectedEntity.kind === 'link' && selectedEntity.id === l.id;
-      const boxW = 66;
+      const boxW = 64;
       const boxH = 26;
       ctx.fillStyle = l.flowMw > 0 ? '#78350f' : (l.flowMw < 0 ? '#0c4a6e' : '#0f172a');
       ctx.strokeStyle = isSel ? '#ffffff' : (l.flowMw > 0 ? '#f59e0b' : '#38bdf8');
@@ -1585,6 +1688,7 @@ html_code = """<!DOCTYPE html>
       ctx.fillText(flowTxt, px, py + 8);
     });
 
+    // 7. Investment Slots [+]
     state.slots.filter(s => !s.built).forEach(s => {
       const [px, py] = toPx(s.x, s.y);
       hitTargets.push({ kind: 'slot', id: s.id, x: px, y: py, r: 20 });
@@ -1594,15 +1698,16 @@ html_code = """<!DOCTYPE html>
       ctx.strokeStyle = isSel ? '#fff' : '#38bdf8';
       ctx.setLineDash([3, 2]);
       ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.setLineDash([]);
 
       ctx.fillStyle = '#7dd3fc';
-      ctx.font = 'bold 14px sans-serif';
+      ctx.font = 'bold 13px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('+', px, py + 5);
+      ctx.fillText('+', px, py + 4.5);
     });
 
+    // 8. Power Plants
     const colors = { coal: '#f97316', gas: '#eab308', wind: '#38bdf8', solar: '#38bdf8', bess: '#22c55e', nuclear: '#a855f7' };
     state.plants.forEach(p => {
       const [px, py] = toPx(p.x, p.y);
@@ -1615,24 +1720,24 @@ html_code = """<!DOCTYPE html>
       ctx.strokeStyle = isSel ? '#ffffff' : col;
       ctx.lineWidth = isSel ? 3 : 2;
       ctx.beginPath();
-      ctx.arc(px, py, 11, 0, Math.PI * 2);
+      ctx.arc(px, py, 10, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = col;
       ctx.beginPath();
-      ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+      ctx.arc(px, py, 5, 0, Math.PI * 2);
       ctx.fill();
 
       const label = `${p.short || p.name} (${Math.round(p.currentMw)})`;
-      ctx.font = 'bold 9px system-ui, sans-serif';
+      ctx.font = 'bold 8.5px system-ui, sans-serif';
       const tw = ctx.measureText(label).width + 6;
-      ctx.fillStyle = 'rgba(8, 13, 20, 0.78)';
-      ctx.fillRect(px - tw / 2, py + 13, tw, 12);
+      ctx.fillStyle = 'rgba(8, 13, 20, 0.82)';
+      ctx.fillRect(px - tw / 2, py + 12, tw, 11);
 
       ctx.fillStyle = p.fault ? '#fca5a5' : '#e2e8f0';
       ctx.textAlign = 'center';
-      ctx.fillText(label, px, py + 22);
+      ctx.fillText(label, px, py + 20.5);
     });
   }
 
@@ -1701,5 +1806,5 @@ html_code = """<!DOCTYPE html>
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(html_code)
 
-print("Updated index.html with human-friendly UX, quick presets, and advisor.")
+print("Updated index.html with full geographic neighbors map.")
 
