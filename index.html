@@ -73,6 +73,28 @@
   .btn-sm:hover { border-color: var(--accent); }
   .btn-sm.on { background: #0c4a6e; border-color: var(--accent); color: #fff; }
   .btn-sm.warn { background: #5b2a04; border-color: var(--amber); color: #fde68a; }
+
+  /* PASEK MIKSU MOCY I REZERWY W HUD */
+  .power-strip {
+    display: flex; align-items: center; gap: .45rem; flex-wrap: wrap;
+    padding: .3rem .65rem; background: #09131f; border-bottom: 1px solid var(--border);
+    font-size: .75rem; font-family: var(--font-mono);
+  }
+  .pw-pill {
+    display: inline-flex; align-items: center; gap: .28rem;
+    padding: .16rem .45rem; border-radius: 5px;
+    background: var(--panel2); border: 1px solid var(--border); color: #e2e8f0;
+    white-space: nowrap;
+  }
+  .pw-pill b { font-weight: 800; }
+  .pw-pill.res-up { border-color: rgba(52,211,153,.45); color: #86efac; background: rgba(6,78,59,.35); }
+  .pw-pill.res-low { border-color: rgba(248,113,113,.55); color: #fca5a5; background: rgba(127,29,29,.4); }
+  .pw-toggle {
+    margin-left: auto; background: var(--panel2); border: 1px solid var(--border);
+    color: var(--accent); font-size: .72rem; font-weight: 700; padding: .18rem .5rem;
+    border-radius: 5px; cursor: pointer;
+  }
+  .pw-toggle.on { background: #0c4a6e; color: #fff; border-color: var(--accent); }
   @media (pointer: coarse) { .btn-sm, .btn, .tab-btn, .banner-btn, .banner-close { min-height: 42px; } }
 
   /* MISSION + CHIPS */
@@ -309,6 +331,12 @@
       <button class="btn-sm" id="menuBtn" aria-label="Menu i ustawienia">☰</button>
     </div>
   </header>
+
+  <div class="power-strip" id="powerStrip" aria-label="Aktualny miks mocy i dostępne rezerwy">
+    <span class="pw-pill" id="pwMix">Ładowanie mocy…</span>
+    <span class="pw-pill res-up" id="pwReserve" title="Dostępny zapas regulacyjny w pracujących blokach i magazynach">Zapas: —</span>
+    <button class="pw-toggle on" id="toggleMapCapBtn" title="Pokaż lub ukryj maksymalną moc elektrowni na mapie">🗺️ Moc na mapie: AKTUALNA / MAX</button>
+  </div>
 
   <div class="mission" id="missionStrip" role="button" tabindex="0" aria-label="Aktualny cel — kliknij, aby zobaczyć wszystkie">
     <span class="m-ico">🎯</span>
@@ -620,6 +648,15 @@
   let curChips = [];
   let menuPrevPaused = false;
   const hist = [];
+  let showMaxOnMap = true;
+  if ($('toggleMapCapBtn')) {
+    $('toggleMapCapBtn').onclick = () => {
+      showMaxOnMap = !showMaxOnMap;
+      $('toggleMapCapBtn').classList.toggle('on', showMaxOnMap);
+      setText($('toggleMapCapBtn'), showMaxOnMap ? '🗺️ Moc na mapie: AKTUALNA / MAX' : '🗺️ Moc na mapie: TYLKO AKTUALNA');
+      drawMap(performance.now());
+    };
+  }
 
   const M = () => (state && MODES[state.mode]) || MODES.standard;
   const fmt1 = (n) => n.toFixed(1).replace('.', ',');
@@ -1567,6 +1604,45 @@
     setText($('freqWord'), word); $('freqWord').style.color = color;
     $('needle').style.left = Math.max(2, Math.min(98, 50 + dev / 0.6 * 50)) + '%';
     setText($('balLine'), `Zużycie ${nf(last.demand)} MW · Produkcja ${nf(last.gen)} MW · Wolna moc ${nf(last.reserve)} MW${last.net ? ` · Wymiana ${last.net > 0 ? '+' : ''}${nf(last.net)}` : ''}`);
+
+    // Podział generacji według źródeł i pełna dostępna moc
+    const byType = { coal: 0, gas: 0, wind: 0, solar: 0, nuclear: 0, bess: 0 };
+    const capByType = { coal: 0, gas: 0, wind: 0, solar: 0, nuclear: 0, bess: 0 };
+    let faultedMw = 0;
+
+    state.plants.forEach(p => {
+      if (p.fault) { faultedMw += p.maxCap; return; }
+      if (!p.online) return;
+      byType[p.type] = (byType[p.type] || 0) + p.currentMw;
+      capByType[p.type] = (capByType[p.type] || 0) + p.maxCap;
+    });
+
+    const thermalUp = state.plants.reduce((acc, p) => {
+      if (p.fault || !p.online || !['coal', 'gas', 'nuclear'].includes(p.type)) return acc;
+      return acc + Math.max(0, p.maxCap - p.currentMw);
+    }, 0);
+    const bessUp = state.plants.reduce((acc, p) => {
+      if (p.fault || !p.online || p.type !== 'bess' || p.storedMwh <= 10) return acc;
+      return acc + Math.max(0, p.maxCap - p.currentMw);
+    }, 0);
+    const mfrrUp = Math.max(0, 1500 - (state.mfrrActual || 0));
+
+    const parts = [
+      `<b style="color:#fb923c">■ Węgiel:</b> ${nf(byType.coal)}/${nf(capByType.coal)}`,
+      `<b style="color:#facc15">▲ Gaz:</b> ${nf(byType.gas)}/${nf(capByType.gas)}`,
+      `<b style="color:#38bdf8">◆ Wiatr:</b> ${nf(byType.wind)}`,
+      `<b style="color:#f472b6">● PV:</b> ${nf(byType.solar)}`
+    ];
+    if (capByType.nuclear > 0) parts.push(`<b style="color:#c084fc">⬢ Atom:</b> ${nf(byType.nuclear)}/${nf(capByType.nuclear)}`);
+    if (capByType.bess > 0) parts.push(`<b style="color:#34d399">▬ BESS:</b> ${byType.bess > 0 ? '+' : ''}${nf(byType.bess)}`);
+    if (state.mfrrActual !== 0) parts.push(`<b>🆘 mFRR:</b> ${state.mfrrActual > 0 ? '+' : ''}${nf(state.mfrrActual)}`);
+
+    setHTML($('pwMix'), parts.join(' &nbsp;│&nbsp; ') + ' MW');
+
+    const resEl = $('pwReserve');
+    const totalUp = Math.round(thermalUp + bessUp);
+    setText(resEl, `⚡ Zapas: +${nf(totalUp)} MW (Bloki: +${nf(thermalUp)} · BESS: +${nf(bessUp)} · mFRR: +${nf(mfrrUp)})${faultedMw > 0 ? ` · ⚠ Awarie: −${nf(faultedMw)} MW` : ''}`);
+    resEl.className = totalUp < 800 ? 'pw-pill res-low' : 'pw-pill res-up';
     setText($('budgetVal'), `${nf(state.budget)} mln zł`);
     const t = $('trendVal'); setText(t, `${state.lastRevH >= 0 ? '+' : ''}${fmt1(state.lastRevH)} mln/h`); t.style.color = state.lastRevH >= 0 ? 'var(--green)' : 'var(--red)';
     document.title = `${(ad >= 0.25 ? '🚨 ' : '')}${fmtHz(state.freq)} Hz • KSE Dyspozytornia`;
@@ -2049,7 +2125,9 @@
 
     plantDraws.forEach(({ p, px, py }) => {
       const sel = selectedEntity && selectedEntity.kind === 'plant' && selectedEntity.id === p.id;
-      const label = (showMw || sel) ? `${p.short} ${nf(Math.abs(p.currentMw))}` : p.short;
+      const curVal = p.fault ? 'AWARIA' : (p.type === 'bess' && p.currentMw < 0 ? `−${nf(-p.currentMw)}` : nf(p.currentMw));
+      const mwTxt = p.fault ? 'AWARIA' : (showMaxOnMap ? `${curVal}/${nf(p.maxCap)}` : `${curVal} MW`);
+      const label = (showMw || sel) ? `${p.short} ${mwTxt}` : p.short;
       ctx.font = `bold ${fs}px system-ui, sans-serif`;
       const tw = Math.ceil(ctx.measureText(label).width) + 10;
       const th = Math.ceil(fs + 5);
