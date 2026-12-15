@@ -30,6 +30,23 @@
   #app { display: flex; flex-direction: column; width: 100%; height: 100%; height: 100dvh;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 
+  
+  .day-phase { display: inline-flex; align-items: center; gap: .3rem; font-size: .74rem; font-weight: 700; padding: .2rem .48rem; border-radius: 6px; background: #0c1a2b; border: 1px solid var(--border); color: #cbd5e1; white-space: nowrap; }
+  .day-phase.peak { background: #3b1d06; border-color: var(--amber); color: #fde68a; }
+  .day-phase.solar { background: #082f49; border-color: var(--accent); color: #bae6fd; }
+  .day-phase.night { background: #17153b; border-color: #818cf8; color: #c7d2fe; }
+  .tour-card { background: linear-gradient(135deg, rgba(22, 101, 52, .38), rgba(15, 23, 42, .98)); border: 1.5px solid var(--green); border-radius: 10px; padding: .65rem; margin-bottom: .6rem; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .tour-head { display: flex; justify-content: space-between; align-items: center; font-size: .74rem; font-weight: 800; color: #86efac; text-transform: uppercase; letter-spacing: .4px; margin-bottom: .28rem; }
+  .tour-step-pill { background: rgba(52,211,153,.22); padding: .12rem .45rem; border-radius: 999px; }
+  .tour-skip { background: none; border: none; color: var(--muted); font-size: .75rem; cursor: pointer; text-decoration: underline; min-height: auto !important; padding: 0; }
+  .tour-msg { font-size: .88rem; line-height: 1.45; color: #f8fafc; margin-bottom: .45rem; }
+  .mode-hero { background: linear-gradient(135deg, rgba(2,132,199,.28), rgba(21,128,61,.26)); border: 2px solid var(--green); border-radius: 10px; padding: .78rem .85rem; margin-bottom: .65rem; cursor: pointer; }
+  .mode-hero:hover, .mode-hero:focus-visible { border-color: #86efac; filter: brightness(1.06); }
+  .mode-hero h3 { font-size: 1.04rem; color: #86efac; margin-bottom: .2rem; display: flex; align-items: center; justify-content: space-between; }
+  .mode-hero span { font-size: .84rem; color: #e2e8f0; display: block; line-height: 1.4; }
+  .more-modes summary { cursor: pointer; font-size: .84rem; font-weight: 700; color: var(--accent); padding: .42rem .55rem; background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: .5rem; list-style: none; }
+  .more-modes summary::-webkit-details-marker { display: none; }
+
   /* HUD */
   .hud { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; background: var(--panel); border-bottom: 1px solid var(--border); padding: .38rem .6rem; }
   .hud-left { display: flex; align-items: center; gap: .45rem; }
@@ -56,19 +73,19 @@
   .btn-sm:hover { border-color: var(--accent); }
   .btn-sm.on { background: #0c4a6e; border-color: var(--accent); color: #fff; }
   .btn-sm.warn { background: #5b2a04; border-color: var(--amber); color: #fde68a; }
-  @media (pointer: coarse) { .btn-sm, .btn, .tab-btn, .toast-btn, .toast-close { min-height: 42px; } }
+  @media (pointer: coarse) { .btn-sm, .btn, .tab-btn, .banner-btn, .banner-close { min-height: 42px; } }
 
   /* MISSION + CHIPS */
-  .mission { display: flex; align-items: center; gap: .55rem; padding: .34rem .65rem; background: #0a1420; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .mission { display: flex; align-items: center; gap: .55rem; padding: .32rem .65rem; background: #0a1420; border-bottom: 1px solid var(--border); cursor: pointer; }
   .m-ico { font-size: 1.05rem; }
   .m-body { flex: 1; min-width: 0; }
   .m-title { font-size: .84rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .m-bar { height: 6px; background: #1b2b40; border-radius: 3px; margin-top: .22rem; overflow: hidden; }
+  .m-bar { height: 6px; background: #1b2b40; border-radius: 3px; margin-top: .2rem; overflow: hidden; }
   .m-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #38bdf8, #34d399); transition: width .4s; }
   .m-day { font-family: var(--font-mono); font-size: .74rem; color: var(--muted); white-space: nowrap; }
-  .chips { display: flex; gap: .38rem; padding: .32rem .65rem; background: #070b11; border-bottom: 1px solid var(--border); overflow-x: auto; white-space: nowrap; min-height: 2.25rem; align-items: center; -webkit-overflow-scrolling: touch; }
+  .chips { display: flex; gap: .38rem; padding: .28rem .65rem; background: #070b11; border-bottom: 1px solid var(--border); overflow-x: auto; white-space: nowrap; min-height: 2.15rem; align-items: center; -webkit-overflow-scrolling: touch; }
   .chips-empty { font-size: .78rem; color: var(--muted); }
-  .chip { font-size: .78rem; font-weight: 700; padding: .24rem .58rem; border-radius: 999px; border: 1px solid; cursor: pointer; background: transparent; flex-shrink: 0; }
+  .chip { font-size: .78rem; font-weight: 700; padding: .22rem .56rem; border-radius: 999px; border: 1px solid; cursor: pointer; background: transparent; flex-shrink: 0; }
   .chip.amber { background: #3a2503; border-color: var(--amber); color: #fde68a; }
   .chip.red { background: #3f0d0d; border-color: var(--red); color: #fecaca; }
   .chip.blue { background: #082f49; border-color: var(--accent); color: #bae6fd; }
@@ -76,43 +93,102 @@
 
   /* WORKSPACE */
   .workspace { display: flex; flex: 1; min-height: 0; position: relative; }
-  .map-pane { flex: 1.55; position: relative; background: #050a12; overflow: hidden; min-width: 0; }
+  .map-column { flex: 1.65; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: #050a12; }
+
+  /* SPECJALNY PASEK POWIADOMIEŃ NAD MAPĄ */
+  .alert-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .55rem .8rem .62rem;
+    background: linear-gradient(90deg, rgba(12, 26, 44, .98), rgba(15, 35, 58, .98));
+    border-bottom: 2px solid var(--border);
+    border-left: 6px solid var(--accent);
+    min-height: 58px;
+    z-index: 15;
+    flex-shrink: 0;
+  }
+  .alert-banner.ok {
+    background: linear-gradient(90deg, rgba(8, 34, 24, .95), rgba(11, 24, 38, .98));
+    border-bottom-color: rgba(52, 211, 153, .45);
+    border-left-color: var(--green);
+  }
+  .alert-banner.info {
+    background: linear-gradient(90deg, rgba(10, 42, 68, .98), rgba(12, 25, 42, .98));
+    border-bottom-color: rgba(56, 189, 248, .65);
+    border-left-color: var(--accent);
+  }
+  .alert-banner.warn {
+    background: linear-gradient(90deg, rgba(66, 33, 5, .98), rgba(44, 22, 4, .98));
+    border-bottom-color: var(--amber);
+    border-left-color: var(--amber);
+  }
+  .alert-banner.crit {
+    background: linear-gradient(90deg, rgba(78, 12, 12, .98), rgba(50, 10, 10, .98));
+    border-bottom-color: var(--red);
+    border-left-color: var(--red);
+  }
+  .alert-banner.good {
+    background: linear-gradient(90deg, rgba(7, 50, 26, .98), rgba(9, 34, 20, .98));
+    border-bottom-color: var(--green);
+    border-left-color: var(--green);
+  }
+  .banner-main { flex: 1; min-width: 0; }
+  .banner-head { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .banner-tag {
+    font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
+    padding: .14rem .42rem; border-radius: 4px; background: rgba(255,255,255,.12); color: #fff;
+  }
+  .alert-banner.warn .banner-tag { background: rgba(251,191,36,.24); color: #fde68a; }
+  .alert-banner.crit .banner-tag { background: rgba(248,113,113,.28); color: #fecaca; }
+  .alert-banner.good .banner-tag, .alert-banner.ok .banner-tag { background: rgba(52,211,153,.24); color: #bbf7d0; }
+  .banner-title { font-size: .95rem; font-weight: 800; color: #fff; line-height: 1.25; }
+  .banner-desc { font-size: .83rem; color: #e2e8f0; line-height: 1.35; margin-top: .16rem; }
+  .banner-right { display: flex; align-items: center; gap: .55rem; flex-shrink: 0; }
+  .banner-timer {
+    display: flex; flex-direction: column; align-items: flex-end;
+    font-family: var(--font-mono); line-height: 1.15;
+    background: rgba(0,0,0,.32); border: 1px solid rgba(255,255,255,.14);
+    padding: .28rem .5rem; border-radius: 7px;
+  }
+  .banner-timer .t-lbl { font-size: .64rem; color: #cbd5e1; text-transform: uppercase; }
+  .banner-timer b { font-size: .95rem; color: #fff; }
+  .alert-banner.crit .banner-timer b { color: #fecaca; }
+  .alert-banner.warn .banner-timer b { color: #fde68a; }
+  .banner-btn {
+    background: #0284c7; border: 1.5px solid #7dd3fc; color: #fff;
+    font-size: .84rem; font-weight: 800; padding: .46rem .82rem;
+    border-radius: 8px; cursor: pointer; min-height: 38px; white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0,0,0,.4);
+  }
+  .banner-btn:hover { filter: brightness(1.1); }
+  .alert-banner.warn .banner-btn { background: #c2410c; border-color: #fde68a; }
+  .alert-banner.crit .banner-btn { background: #b91c1c; border-color: #fecaca; }
+  .alert-banner.good .banner-btn, .alert-banner.ok .banner-btn { background: #15803d; border-color: #bbf7d0; }
+  .banner-close {
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+    border-radius: 7px; color: #f1f5f9; font-size: .95rem; font-weight: 700;
+    cursor: pointer; padding: .34rem .58rem; min-height: 38px;
+  }
+  .banner-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.12); }
+  .banner-progress > i { display: block; height: 100%; background: var(--accent); transition: width .12s linear; }
+  .alert-banner.warn .banner-progress > i { background: var(--amber); }
+  .alert-banner.crit .banner-progress > i { background: var(--red); }
+  .alert-banner.good .banner-progress > i { background: var(--green); }
+
+  .map-pane { flex: 1; position: relative; background: #050a12; overflow: hidden; min-width: 0; min-height: 0; }
   #mapCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; cursor: pointer; }
 
-  /* KOMUNIKATY (TOASTY) - BARDZIEJ WIDOCZNE I Z PASKIEM CZASU */
-  .event-feed { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; flex-direction: column; gap: 7px; pointer-events: none; z-index: 20; max-width: 520px; }
-  .event-toast { pointer-events: auto; position: relative; overflow: hidden; background: rgba(10, 18, 30, .97); border: 1.5px solid var(--accent); border-left: 6px solid var(--accent); border-radius: 10px; padding: .62rem .75rem .72rem; box-shadow: 0 12px 30px rgba(0,0,0,.78); display: flex; flex-direction: column; gap: .45rem; animation: slideIn .22s ease-out; }
-  .event-toast.warn { border-color: var(--amber); background: rgba(46, 25, 4, .98); }
-  .event-toast.crit { border-color: var(--red); background: rgba(54, 10, 10, .98); }
-  .event-toast.good { border-color: var(--green); background: rgba(7, 42, 22, .98); }
-  .toast-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
-  .toast-title { font-size: .92rem; font-weight: 800; line-height: 1.25; }
-  .toast-desc { font-size: .82rem; color: #e2e8f0; line-height: 1.4; margin-top: .18rem; }
-  .toast-footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
-  .toast-ttl-txt { font-family: var(--font-mono); font-size: .72rem; color: #cbd5e1; opacity: .9; }
-  .toast-actions { display: flex; align-items: center; gap: .35rem; margin-left: auto; }
-  .toast-btn { background: #0284c7; border: 1px solid #7dd3fc; color: #fff; font-size: .8rem; font-weight: 800; padding: .42rem .72rem; border-radius: 7px; cursor: pointer; min-height: 36px; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
-  .toast-btn:hover { filter: brightness(1.1); }
-  .toast-btn.warn { background: #c2410c; border-color: #fde68a; }
-  .toast-btn.crit { background: #b91c1c; border-color: #fecaca; }
-  .toast-btn.good { background: #15803d; border-color: #bbf7d0; }
-  .toast-close { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 7px; color: #e2e8f0; font-size: .92rem; font-weight: 700; cursor: pointer; padding: .32rem .55rem; min-height: 36px; }
-  .toast-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.12); }
-  .toast-progress > i { display: block; height: 100%; background: currentColor; opacity: .85; transition: width .12s linear; }
-  .event-toast.warn .toast-progress > i { background: var(--amber); }
-  .event-toast.crit .toast-progress > i { background: var(--red); }
-  .event-toast.good .toast-progress > i { background: var(--green); }
-  .event-toast.info .toast-progress > i { background: var(--accent); }
-  @keyframes slideIn { from { opacity: 0; transform: translateY(-10px) scale(.98); } to { opacity: 1; transform: none; } }
-
-  .map-legend { position: absolute; bottom: 6px; left: 6px; right: 6px; background: rgba(10, 16, 26, .92); border: 1px solid var(--border); border-radius: 7px; padding: .32rem .65rem; font-size: .73rem; display: flex; flex-wrap: wrap; gap: .45rem .8rem; pointer-events: none; z-index: 5; }
+  .map-legend { position: absolute; bottom: 6px; left: 6px; right: 6px; background: rgba(10, 16, 26, .92); border: 1px solid var(--border); border-radius: 7px; padding: .3rem .65rem; font-size: .73rem; display: flex; flex-wrap: wrap; gap: .4rem .8rem; pointer-events: none; z-index: 5; }
   .leg-item b { font-size: .9rem; margin-right: .15rem; }
 
   /* SIDE PANE */
-  .side-pane { flex: 1; max-width: 450px; min-width: 320px; background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+  .side-pane { flex: 1; max-width: 430px; min-width: 310px; background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
   .sheet-handle { display: none; width: 100%; background: #0c1826; border: none; border-bottom: 1px solid var(--border); font-size: .8rem; font-weight: 700; color: var(--accent); padding: .42rem; cursor: pointer; }
   .tabs { display: flex; background: #09111c; border-bottom: 1px solid var(--border); }
-  .tab-btn { flex: 1; padding: .58rem .2rem; background: none; border: none; color: var(--muted); font-size: .78rem; font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent; min-height: 42px; }
+  .tab-btn { flex: 1; padding: .56rem .2rem; background: none; border: none; color: var(--muted); font-size: .78rem; font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent; min-height: 42px; }
   .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(56,189,248,.08); }
   .tab-content { flex: 1; overflow-y: auto; padding: .6rem; display: none; min-height: 0; -webkit-overflow-scrolling: touch; }
   .tab-content.active { display: block; }
@@ -168,7 +244,7 @@
   /* DOPASOWANIE DO TELEFONU */
   @media (max-width: 860px) {
     html { font-size: 14px; }
-    .hud { padding: .32rem .48rem; gap: .4rem; }
+    .hud { padding: .3rem .45rem; gap: .38rem; }
     .brand-badge { font-size: .7rem; padding: .2rem .38rem; }
     .clock b { font-size: .78rem; }
     .clock span { font-size: .74rem; }
@@ -178,25 +254,26 @@
     .hud-money { margin-left: auto; }
     .hud-money b { font-size: .92rem; }
     .btn-sm { padding: .28rem .45rem; font-size: .74rem; min-height: 36px; min-width: 34px; }
-    .mission { padding: .28rem .5rem; gap: .45rem; }
+    .mission { padding: .26rem .5rem; gap: .45rem; }
     .m-title { font-size: .78rem; }
-    .chips { padding: .26rem .5rem; min-height: 2.05rem; }
+    .chips { padding: .24rem .5rem; min-height: 2rem; }
     .chip { font-size: .74rem; padding: .2rem .5rem; }
 
     .workspace { flex-direction: column; }
-    .map-pane { flex: 1.15 1 48%; min-height: 230px; }
-    .side-pane { flex: 1 1 52%; max-width: none; min-width: 0; border-left: none; border-top: 2px solid var(--border); }
+    .map-column { flex: 1.25 1 52%; min-height: 250px; }
+    .alert-banner { padding: .42rem .55rem .5rem; gap: .45rem; flex-wrap: wrap; min-height: 50px; }
+    .banner-title { font-size: .85rem; }
+    .banner-desc { font-size: .77rem; line-height: 1.28; }
+    .banner-right { width: 100%; justify-content: flex-end; gap: .4rem; }
+    .banner-timer { flex-direction: row; align-items: center; gap: .35rem; padding: .22rem .45rem; margin-right: auto; }
+    .banner-btn { font-size: .78rem; padding: .36rem .62rem; }
+
+    .side-pane { flex: 1 1 48%; max-width: none; min-width: 0; border-left: none; border-top: 2px solid var(--border); }
     .side-pane.collapsed { flex: 0 0 auto; }
     .side-pane.collapsed .tab-content { display: none !important; }
     .sheet-handle { display: block; }
     .gauge-block { order: 3; flex-basis: 100%; gap: .08rem .5rem; }
     .bal-line { font-size: .69rem; }
-
-    .event-feed { top: 6px; left: 6px; right: 6px; max-width: none; max-height: calc(100% - 12px); overflow-y: auto; pointer-events: none; }
-    .event-toast { padding: .5rem .6rem .58rem; gap: .35rem; }
-    .toast-title { font-size: .86rem; }
-    .toast-desc { font-size: .78rem; line-height: 1.32; }
-    .toast-btn { font-size: .76rem; padding: .38rem .58rem; }
     .map-legend { display: none; }
   }
 </style>
@@ -207,6 +284,7 @@
     <div class="hud-left">
       <span class="brand-badge">KSE</span>
       <div class="clock"><b id="clockDay">Doba 1</b><span id="clockTime">06:00</span></div>
+      <span class="day-phase" id="dayPhase" title="Pora doby i trend zapotrzebowania">🌅 Poranek · pobór rośnie</span>
     </div>
     <div class="gauge-block" id="gaugeBlock">
       <div class="g-main">
@@ -240,20 +318,22 @@
   <div class="chips" id="chips"></div>
 
   <main class="workspace">
-    <section class="map-pane">
-      <canvas id="mapCanvas" aria-label="Mapa sieci energetycznej Polski. Obiekty są też dostępne na liście w zakładce Sterowanie."></canvas>
-      <div class="event-feed" id="eventFeed" aria-live="polite"></div>
-      <div class="map-legend">
-        <span class="leg-item"><b style="color:#fb923c">■</b>Węgiel</span>
-        <span class="leg-item"><b style="color:#facc15">▲</b>Gaz</span>
-        <span class="leg-item"><b style="color:#38bdf8">◆</b>Wiatr</span>
-        <span class="leg-item"><b style="color:#f472b6">●</b>Słońce</span>
-        <span class="leg-item"><b style="color:#34d399">▬</b>Magazyn</span>
-        <span class="leg-item"><b style="color:#c084fc">⬢</b>Atom</span>
-        <span class="leg-item"><b style="color:#ef4444">!</b>Awaria</span>
-        <span class="leg-item">Wypełnienie znaku = obciążenie</span>
-      </div>
-    </section>
+    <div class="map-column">
+      <div class="alert-banner ok" id="alertBanner" aria-live="polite"></div>
+      <section class="map-pane">
+        <canvas id="mapCanvas" aria-label="Mapa sieci energetycznej Polski. Obiekty są też dostępne na liście w zakładce Sterowanie."></canvas>
+        <div class="map-legend">
+          <span class="leg-item"><b style="color:#fb923c">■</b>Węgiel</span>
+          <span class="leg-item"><b style="color:#facc15">▲</b>Gaz</span>
+          <span class="leg-item"><b style="color:#38bdf8">◆</b>Wiatr</span>
+          <span class="leg-item"><b style="color:#f472b6">●</b>Słońce</span>
+          <span class="leg-item"><b style="color:#34d399">▬</b>Magazyn</span>
+          <span class="leg-item"><b style="color:#c084fc">⬢</b>Atom</span>
+          <span class="leg-item"><b style="color:#ef4444">!</b>Awaria</span>
+          <span class="leg-item">Wypełnienie znaku = obciążenie</span>
+        </div>
+      </section>
+    </div>
 
     <aside class="side-pane" id="sidePane">
       <button class="sheet-handle" id="sheetHandle">▾ Zwiń panel sterowania</button>
@@ -265,6 +345,7 @@
       </nav>
 
       <div class="tab-content active" id="tabNode">
+        <div id="tourContainer"></div>
         <div class="advisor-card">
           <div class="advisor-head"><span>🧭 Podpowiedź</span><span id="advisorBadge">WSZYSTKO GRA</span></div>
           <div class="advisor-msg" id="advisorMsg">—</div>
@@ -351,24 +432,31 @@
 <div class="modal-backdrop" id="startModal">
   <div class="modal">
     <h2>⚡ KSE: Dyspozytornia Mocy</h2>
-    <p>Jesteś dyspozytorem polskiej sieci. Pilnuj, żeby wskaźnik na górze był w zielonym, wykonuj cele i rozbudowuj system. Grę możesz robić „jednym okiem" — nic nie ucieknie, a autopilot zajmie się drobiazgami.</p>
-    <div class="mode-card rec" tabindex="0" role="button" onclick="startGame('chill')" onkeydown="if(event.key==='Enter')startGame('chill')">
-      <h3>😌 Na wykładzie (polecany)</h3>
-      <span>Autopilot włączony, mało awarii, dwie spokojne doby na start. Cel: przetrwać 7 dób.</span>
+    <p>Twoje zadanie jest proste: <b>trzymaj częstotliwość 50,00 Hz w zielonym polu</b>. Gdy w Polsce brakuje MW — dokładasz mocy; gdy jest nadmiar — ładujesz magazyny lub przykręcasz bloki.</p>
+    <div class="mode-hero" tabindex="0" role="button" onclick="startGame('guided')" onkeydown="if(event.key==='Enter')startGame('guided')">
+      <h3><span>▶ Zagraj z przewodnikiem (Polecane na start)</span><span style="font-size:.75rem;background:#15803d;color:#fff;padding:.15rem .45rem;border-radius:5px">START</span></h3>
+      <span>3 krótkie kroki pokażą Ci obsługę KSE na żywym systemie, a potem przejdziesz do spokojnej 7-dobowej zmiany z pomocą Autopilota.</span>
     </div>
-    <div class="mode-card" tabindex="0" role="button" onclick="startGame('standard')" onkeydown="if(event.key==='Enter')startGame('standard')">
-      <h3>🎛️ Dyspozytor</h3>
-      <span>Sam sterujesz mocą. Więcej zdarzeń i awarii. Cel: 10 dób bez trzech blackoutów.</span>
-    </div>
-    <div class="mode-card" tabindex="0" role="button" onclick="startGame('winter')" onkeydown="if(event.key==='Enter')startGame('winter')">
-      <h3>❄️ Zima</h3>
-      <span>Mróz od pierwszej godziny, większe zużycie i częstsze prośby sąsiadów.</span>
-    </div>
-    <div class="mode-card" tabindex="0" role="button" onclick="startGame('sandbox')" onkeydown="if(event.key==='Enter')startGame('sandbox')">
-      <h3>🏗️ Budowniczy</h3>
-      <span>1800 mln zł na start, bardzo mało awarii, bez końca. Do stawiania i obserwowania sieci.</span>
-    </div>
-    <div id="resumeSaveWrap" style="display:none"><button class="btn btn-primary" onclick="loadSavedGame()">📂 Wczytaj zapisaną grę</button></div>
+    <div id="resumeSaveWrap" style="display:none;margin-bottom:.55rem"><button class="btn btn-primary" onclick="loadSavedGame()">📂 Wczytaj zapisaną grę</button></div>
+    <details class="more-modes">
+      <summary>⚙️ Inne tryby gry (Tydzień w KSE, Dyspozytor, Zima, Budowniczy) ▾</summary>
+      <div class="mode-card rec" tabindex="0" role="button" onclick="startGame('chill')" onkeydown="if(event.key==='Enter')startGame('chill')">
+        <h3>📅 Tydzień w KSE (7 dób)</h3>
+        <span>Autopilot pilnuje drobnych wahań (aFRR / bloki), ale pogoda, handel z sąsiadami i awarie wymagają Twoich decyzji.</span>
+      </div>
+      <div class="mode-card" tabindex="0" role="button" onclick="startGame('standard')" onkeydown="if(event.key==='Enter')startGame('standard')">
+        <h3>🎛️ Dyspozytor (10 dób)</h3>
+        <span>Sam sterujesz mocą bloków. Więcej zdarzeń i awarii. Cel: 10 dób bez trzech blackoutów.</span>
+      </div>
+      <div class="mode-card" tabindex="0" role="button" onclick="startGame('winter')" onkeydown="if(event.key==='Enter')startGame('winter')">
+        <h3>❄️ Zima (10 dób)</h3>
+        <span>Mróz od pierwszej godziny, większe zużycie MW i częstsze prośby sąsiadów.</span>
+      </div>
+      <div class="mode-card" tabindex="0" role="button" onclick="startGame('sandbox')" onkeydown="if(event.key==='Enter')startGame('sandbox')">
+        <h3>🏗️ Budowniczy (bez limitu)</h3>
+        <span>1800 mln zł na start, bardzo mało awarii. Do rozbudowy KSE i testowania OZE, magazynów oraz atomu.</span>
+      </div>
+    </details>
     <div class="disclaimer-box"><b>Informacja prawna i autorstwo:</b> © 2026 lewwraff-ctrl — wszelkie prawa zastrzeżone. Fikcyjna gra symulacyjno-edukacyjna; nazwy obiektów, dane i zdarzenia są uproszczone i fikcyjne. Projekt nie jest powiązany z żadnym rzeczywistym operatorem systemu przesyłowego ani spółką energetyczną.</div>
   </div>
 </div>
@@ -379,7 +467,7 @@
     <h2>☰ Menu</h2>
     <p><b>Jak grać w 30 sekund:</b><br>
     1. <b>Wskaźnik na górze</b> ma być w zielonym (~50,00 Hz). Brakuje prądu → dodaj mocy; za dużo → zmniejsz moc lub ładuj magazyny.<br>
-    2. <b>Karta na mapie</b> pojawia się, gdy coś się dzieje — ma przycisk szybkiej reakcji i pasek czasu.<br>
+    2. <b>Pasek nad mapą</b> na bieżąco podpowiada, czy potrzeba mocy, i odlicza czas na reakcję przy zdarzeniach.<br>
     3. <b>Pasek „🎯"</b> pokazuje aktualny cel. Za cele dostajesz pieniądze na budowę.</p>
     <div class="btn-grid">
       <button class="btn" id="setSound"></button>
@@ -471,18 +559,18 @@
     [0.252, 0.292]
   ];
   const NEIGHBOR_REGIONS = [
-    { name: 'NIEMCY', lx: 0.12, ly: 0.52, fill: 'rgba(30, 64, 115, 0.55)', stroke: 'rgba(96, 165, 250, 0.45)',
-      pts: [[0.0, 0.18], [0.10, 0.17], [0.15, 0.21], [0.21, 0.23], [0.252, 0.292], [0.245, 0.350], [0.252, 0.415], [0.258, 0.490], [0.262, 0.570], [0.262, 0.650], [0.225, 0.675], [0.185, 0.730], [0.155, 0.790], [0.185, 0.870], [0.130, 0.940], [0.0, 0.940]] },
-    { name: 'CZECHY', lx: 0.29, ly: 0.80, fill: 'rgba(20, 83, 55, 0.55)', stroke: 'rgba(52, 211, 153, 0.42)',
-      pts: [[0.262, 0.650], [0.275, 0.688], [0.320, 0.710], [0.365, 0.755], [0.395, 0.765], [0.435, 0.785], [0.415, 0.835], [0.370, 0.880], [0.285, 0.895], [0.215, 0.865], [0.155, 0.790], [0.185, 0.730], [0.225, 0.675]] },
-    { name: 'SŁOWACJA', lx: 0.50, ly: 0.90, fill: 'rgba(67, 56, 130, 0.55)', stroke: 'rgba(167, 139, 250, 0.42)',
-      pts: [[0.435, 0.785], [0.475, 0.815], [0.520, 0.840], [0.570, 0.818], [0.630, 0.815], [0.645, 0.865], [0.590, 0.925], [0.480, 0.945], [0.395, 0.935], [0.370, 0.880], [0.415, 0.835]] },
-    { name: 'UKRAINA', lx: 0.85, ly: 0.72, fill: 'rgba(120, 83, 18, 0.52)', stroke: 'rgba(251, 191, 36, 0.42)',
-      pts: [[0.685, 0.835], [0.695, 0.775], [0.735, 0.720], [0.750, 0.655], [0.725, 0.595], [0.710, 0.530], [0.795, 0.525], [0.890, 0.500], [1.0, 0.480], [1.0, 0.950], [0.770, 0.950], [0.645, 0.865], [0.630, 0.815]] },
-    { name: 'BIAŁORUŚ', lx: 0.86, ly: 0.40, fill: 'rgba(34, 84, 45, 0.52)', stroke: 'rgba(134, 239, 172, 0.40)',
+    { name: 'NIEMCY', lx: 0.11, ly: 0.52, fill: 'rgba(30, 64, 115, 0.55)', stroke: 'rgba(96, 165, 250, 0.45)',
+      pts: [[0.0, 0.0], [0.16, 0.0], [0.19, 0.09], [0.21, 0.23], [0.252, 0.292], [0.245, 0.350], [0.252, 0.415], [0.258, 0.490], [0.262, 0.570], [0.262, 0.650], [0.225, 0.675], [0.185, 0.730], [0.155, 0.790], [0.185, 0.870], [0.130, 1.0], [0.0, 1.0]] },
+    { name: 'CZECHY', lx: 0.29, ly: 0.82, fill: 'rgba(20, 83, 55, 0.55)', stroke: 'rgba(52, 211, 153, 0.42)',
+      pts: [[0.262, 0.650], [0.275, 0.688], [0.320, 0.710], [0.365, 0.755], [0.395, 0.765], [0.435, 0.785], [0.415, 0.835], [0.370, 0.880], [0.340, 1.0], [0.130, 1.0], [0.185, 0.870], [0.155, 0.790], [0.185, 0.730], [0.225, 0.675]] },
+    { name: 'SŁOWACJA', lx: 0.50, ly: 0.91, fill: 'rgba(67, 56, 130, 0.55)', stroke: 'rgba(167, 139, 250, 0.42)',
+      pts: [[0.435, 0.785], [0.475, 0.815], [0.520, 0.840], [0.570, 0.818], [0.630, 0.815], [0.645, 0.865], [0.660, 1.0], [0.340, 1.0], [0.370, 0.880], [0.415, 0.835]] },
+    { name: 'UKRAINA', lx: 0.86, ly: 0.73, fill: 'rgba(120, 83, 18, 0.52)', stroke: 'rgba(251, 191, 36, 0.42)',
+      pts: [[0.685, 0.835], [0.695, 0.775], [0.735, 0.720], [0.750, 0.655], [0.725, 0.595], [0.710, 0.530], [0.795, 0.525], [0.890, 0.500], [1.0, 0.480], [1.0, 1.0], [0.660, 1.0], [0.645, 0.865], [0.630, 0.815]] },
+    { name: 'BIAŁORUŚ', lx: 0.86, ly: 0.38, fill: 'rgba(34, 84, 45, 0.52)', stroke: 'rgba(134, 239, 172, 0.40)',
       pts: [[0.710, 0.530], [0.695, 0.470], [0.718, 0.405], [0.708, 0.335], [0.695, 0.268], [0.755, 0.260], [0.815, 0.220], [0.910, 0.195], [1.0, 0.220], [1.0, 0.480], [0.890, 0.500], [0.795, 0.525]] },
-    { name: 'LITWA', lx: 0.72, ly: 0.11, fill: 'rgba(101, 96, 28, 0.55)', stroke: 'rgba(217, 249, 157, 0.42)',
-      pts: [[0.675, 0.220], [0.645, 0.242], [0.645, 0.185], [0.610, 0.145], [0.575, 0.140], [0.575, 0.045], [0.690, 0.030], [0.810, 0.055], [0.840, 0.145], [0.815, 0.220], [0.755, 0.260], [0.695, 0.268]] },
+    { name: 'LITWA', lx: 0.74, ly: 0.11, fill: 'rgba(101, 96, 28, 0.55)', stroke: 'rgba(217, 249, 157, 0.42)',
+      pts: [[0.675, 0.220], [0.645, 0.242], [0.645, 0.185], [0.610, 0.145], [0.575, 0.140], [0.575, 0.0], [1.0, 0.0], [1.0, 0.220], [0.910, 0.195], [0.815, 0.220], [0.755, 0.260], [0.695, 0.268]] },
     { name: 'ROSJA', lx: 0.565, ly: 0.205, fill: 'rgba(92, 62, 34, 0.65)', stroke: 'rgba(217, 119, 6, 0.50)',
       pts: [[0.480, 0.245], [0.515, 0.190], [0.575, 0.140], [0.610, 0.145], [0.645, 0.185], [0.645, 0.242], [0.578, 0.242], [0.535, 0.242]] },
     { name: 'SZWECJA', lx: 0.24, ly: 0.05, fill: 'rgba(113, 98, 22, 0.55)', stroke: 'rgba(250, 204, 21, 0.45)',
@@ -512,7 +600,8 @@
   ];
 
   const MODES = {
-    chill:    { label: 'Na wykładzie', startBudget: 520, fault: 0.004, blackouts: 5, autopilot: true,  grace: 2, demandMul: 0.88, goalDays: 7,  events: 0.6, reqTtl: 660, frostStart: false },
+    guided:   { label: 'Pierwsza zmiana', startBudget: 560, fault: 0.005, blackouts: 5, autopilot: true,  grace: 1, demandMul: 0.90, goalDays: 7,  events: 0.95, reqTtl: 660, frostStart: false, tour: true },
+    chill:    { label: 'Tydzień w KSE', startBudget: 520, fault: 0.006, blackouts: 4, autopilot: true,  grace: 0, demandMul: 0.92, goalDays: 7,  events: 1.05, reqTtl: 600, frostStart: false },
     standard: { label: 'Dyspozytor',   startBudget: 480, fault: 0.009, blackouts: 3, autopilot: false, grace: 1, demandMul: 1.0,  goalDays: 10, events: 1.0, reqTtl: 480, frostStart: false },
     winter:   { label: 'Zima',         startBudget: 520, fault: 0.012, blackouts: 3, autopilot: false, grace: 0, demandMul: 1.0,  goalDays: 10, events: 1.3, reqTtl: 480, frostStart: true },
     sandbox:  { label: 'Budowniczy',   startBudget: 1800, fault: 0.003, blackouts: 99, autopilot: true, grace: 1, demandMul: 0.9, goalDays: 0,  events: 0.6, reqTtl: 660, frostStart: false }
@@ -542,64 +631,158 @@
   function setHTML(el, html) { if (el._h !== html) { el.innerHTML = html; el._h = html; } }
   function setText(el, t) { if (el.textContent !== t) el.textContent = t; }
 
-  // ---------- TOASTY (DŁUŻSZY CZAS NA REAKCJĘ + PASEK POSTĘPU) ----------
-  function pushToast({ title, desc, kind = 'info', actionLabel = null, onAction = null, ttl = 45 }) {
+  // ---------- PASEK POWIADOMIEŃ NAD MAPĄ + CZAS NA REAKCJĘ ----------
+  function pushToast({ title, desc, kind = 'info', actionLabel = null, onAction = null, ttl = 48 }) {
     const id = 't_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
-    const actualTtl = kind === 'crit' ? Math.max(ttl, 60) : (kind === 'warn' ? Math.max(ttl, 50) : Math.max(ttl, 28));
+    const actualTtl = kind === 'crit' ? Math.max(ttl, 65) : (kind === 'warn' ? Math.max(ttl, 52) : Math.max(ttl, 30));
     let d = desc;
     if (state && (kind === 'warn' || kind === 'crit') && actionLabel) {
       if (!state.flags.firstEvent) {
         state.flags.firstEvent = true;
         paused = true; updateControlButtons();
-        d += ' ⏸ Gra wstrzymana na czas czytania — kliknij ▶, gdy będziesz gotów.';
+        d += ' ⏸ Gra wstrzymana — kliknij ▶, gdy będziesz gotów.';
       } else if (kind === 'crit' && settings.pauseCrit) {
         paused = true; updateControlButtons();
         d += ' ⏸ Pauza przy alarmie.';
       }
     }
     toasts.unshift({ id, title, desc: d, kind, actionLabel, onAction, ttl: actualTtl, maxTtl: actualTtl });
-    if (toasts.length > 2) toasts.pop();
-    renderToasts();
+    if (toasts.length > 3) toasts.pop();
+    renderBanner();
   }
-  window.dismissToast = (id) => { toasts = toasts.filter(t => t.id !== id); renderToasts(); };
+  window.dismissToast = (id) => { toasts = toasts.filter(t => t.id !== id); renderBanner(); };
   window.triggerToastAction = (id) => {
     const t = toasts.find(x => x.id === id);
     if (t && t.onAction) t.onAction();
     dismissToast(id);
   };
-  function renderToasts() {
-    setHTML($('eventFeed'), toasts.map(t => {
+  window.bannerQuickAction = (act) => {
+    if (act === 'add') addPower();
+    else if (act === 'reduce') reducePower();
+    else if (act === 'repair') {
+      const f = state.plants.find(p => p.fault);
+      if (f) window.repairPlant(f.id);
+    }
+    renderBanner();
+  };
+
+  function getLivePowerStatus() {
+    if (!state) return { kind: 'ok', tag: 'STAN SIECI', title: 'Gotowy do startu', desc: 'Wybierz tryb gry.', btn: null };
+    const dev = state.freq - 50;
+    const ad = Math.abs(dev);
+    const faulted = state.plants.find(p => p.fault);
+    if (faulted) {
+      return {
+        kind: 'crit',
+        tag: 'AWARIA BLOKU',
+        title: `Brakuje mocy: ${faulted.name} wyłączona (−${nf(faulted.maxCap)} MW)`,
+        desc: 'Potrzeba szybkiej naprawy lub dołożenia mocy z innych elektrowni.',
+        btn: `<button class="banner-btn" onclick="bannerQuickAction('repair')">🔧 Napraw (${REPAIR_COST} mln zł)</button>`
+      };
+    }
+    const dlt = calcActionDeltas();
+    const addPot = Math.min(dlt.gasHeadroom, Math.round(gasPlants().reduce((a, p) => a + p.maxCap * 0.2, 0))) + dlt.bessDischargeMw;
+    if (dev <= -0.18) {
+      return {
+        kind: 'crit',
+        tag: 'PILNIE POTRZEBA MOCY',
+        title: `Za mało mocy w sieci! (${fmtHz(state.freq)} Hz · brakuje ok. ${nf(Math.abs(state.ace))} MW)`,
+        desc: 'Zużycie przewyższa produkcję. Natychmiast dodaj mocy z gazu i magazynów!',
+        btn: `<button class="banner-btn" onclick="bannerQuickAction('add')">⚡ Dodaj mocy (+${nf(addPot)} MW)</button>`
+      };
+    }
+    if (dev <= -0.07 || (state.afrrEnabled && last.corr > 220)) {
+      return {
+        kind: 'warn',
+        tag: 'POTRZEBA WIĘCEJ MOCY',
+        title: `Lekki niedobór mocy (${fmtHz(state.freq)} Hz · auto-korekta aFRR dokłada ${nf(Math.max(0, last.corr))} MW)`,
+        desc: 'Warto podnieść moc elektrowni gazowych lub oddać prąd z magazynów, żeby wyrównać bilans.',
+        btn: `<button class="banner-btn" onclick="bannerQuickAction('add')">🔥 Dołóż mocy (+${nf(addPot)} MW)</button>`
+      };
+    }
+    if (dev >= 0.18) {
+      return {
+        kind: 'crit',
+        tag: 'ZA DUŻO MOCY',
+        title: `Duży nadmiar prądu w sieci! (${fmtHz(state.freq)} Hz · +${nf(Math.abs(state.ace))} MW)`,
+        desc: 'Produkcja jest za wysoka. Włącz ładowanie magazynów albo zmniejsz moc bloków!',
+        btn: `<button class="banner-btn" onclick="bannerQuickAction('reduce')">🔋 Zbij nadmiar (−${nf(dlt.bessChargeMw)} MW BESS)</button>`
+      };
+    }
+    if (dev >= 0.07 || (state.afrrEnabled && last.corr < -220)) {
+      return {
+        kind: 'warn',
+        tag: 'NADMIAR MOCY',
+        title: `Lekki nadmiar prądu (${fmtHz(state.freq)} Hz · auto-korekta aFRR zdejmuje ${nf(Math.abs(Math.min(0, last.corr)))} MW)`,
+        desc: 'Możesz naładować magazyny energii albo lekko przykręcić elektrownie.',
+        btn: `<button class="banner-btn" onclick="bannerQuickAction('reduce')">🔋 Ładuj magazyny (−${nf(dlt.bessChargeMw)} MW)</button>`
+      };
+    }
+    return {
+      kind: 'ok',
+      tag: 'BILANS W NORMIE',
+      title: `Moc zrównoważona (${fmtHz(state.freq)} Hz) — nie potrzeba dodatkowej mocy`,
+      desc: `Wolna rezerwa w elektrowniach: ${nf(last.reserve)} MW. Możesz rozbudowywać sieć lub realizować cele.`,
+      btn: null
+    };
+  }
+
+  function renderBanner() {
+    const el = $('alertBanner');
+    if (!el) return;
+    const t = toasts[0];
+    if (t) {
       const pct = Math.max(0, Math.min(100, (t.ttl / (t.maxTtl || 1)) * 100));
       const secLeft = Math.max(1, Math.ceil(t.ttl));
-      return `
-      <div class="event-toast ${t.kind}">
-        <div class="toast-top">
-          <div class="toast-body">
-            <div class="toast-title">${t.title}</div>
-            <div class="toast-desc">${t.desc}</div>
+      const tagMap = { crit: 'ALARM / PILNE', warn: 'WYMAGANA UWAGA', good: 'INFORMACJA', info: 'KOMUNIKAT' };
+      const queueInfo = toasts.length > 1 ? ` (+${toasts.length - 1})` : '';
+      el.className = `alert-banner ${t.kind}`;
+      setHTML(el, `
+        <div class="banner-main">
+          <div class="banner-head">
+            <span class="banner-tag">${tagMap[t.kind] || 'KOMUNIKAT'}${queueInfo}</span>
+            <span class="banner-title">${t.title}</span>
           </div>
-          <button class="toast-close" aria-label="Zamknij" onclick="dismissToast('${t.id}')">✕</button>
+          <div class="banner-desc">${t.desc}</div>
         </div>
-        <div class="toast-footer">
-          <span class="toast-ttl-txt">Czas na reakcję: ${secLeft} s</span>
-          <div class="toast-actions">
-            ${t.actionLabel ? `<button class="toast-btn ${t.kind}" onclick="triggerToastAction('${t.id}')">${t.actionLabel}</button>` : ''}
+        <div class="banner-right">
+          <div class="banner-timer" title="Pozostały czas na reakcję">
+            <span class="t-lbl">Czas na reakcję</span>
+            <b>⏱ ${secLeft} s</b>
           </div>
+          ${t.actionLabel ? `<button class="banner-btn" onclick="triggerToastAction('${t.id}')">${t.actionLabel}</button>` : ''}
+          <button class="banner-close" aria-label="Zamknij komunikat" onclick="dismissToast('${t.id}')">✕</button>
         </div>
-        <div class="toast-progress"><i style="width:${pct.toFixed(1)}%"></i></div>
-      </div>`;
-    }).join(''));
+        <div class="banner-progress"><i style="width:${pct.toFixed(1)}%"></i></div>
+      `);
+      return;
+    }
+
+    const st = getLivePowerStatus();
+    el.className = `alert-banner ${st.kind}`;
+    setHTML(el, `
+      <div class="banner-main">
+        <div class="banner-head">
+          <span class="banner-tag">${st.tag}</span>
+          <span class="banner-title">${st.title}</span>
+        </div>
+        <div class="banner-desc">${st.desc}</div>
+      </div>
+      <div class="banner-right">
+        ${st.btn || ''}
+      </div>
+    `);
   }
+
   function tickToasts(dt) {
     if (!toasts.length) return;
-    // upływ czasu komunikatu skalujemy łagodnie względem prędkości gry, żeby nie znikał za szybko przy 2x / 4x
     const rate = 1 + (speed - 1) * 0.35;
     let changed = false;
     for (let i = toasts.length - 1; i >= 0; i--) {
       toasts[i].ttl -= (dt / 1000) * rate;
       if (toasts[i].ttl <= 0) { toasts.splice(i, 1); changed = true; }
     }
-    if (changed || toasts.length) renderToasts();
+    if (changed || toasts.length) renderBanner();
   }
 
   function floatAt(ent, text, color = '#fff') {
@@ -610,31 +793,41 @@
 
   // ---------- ZDARZENIA ----------
   const EVENTS = {
-    frost: { icon: '❄️', title: 'Mróz', kind: 'warn', dur: [600, 1200], demandMul: 1.12, weight: 25,
-      desc: 'Ludzie dogrzewają domy — zużycie prądu wzrosło o ok. 12%.',
-      act: { label: 'Gaz na 100%', fn: () => quickGas() }, ok: () => !hasEv('frost') && !hasEv('heat') },
-    heat: { icon: '🌡️', title: 'Upał', kind: 'warn', dur: [360, 720], demandMul: 1.06, coalCap: 0.9, weight: 12,
-      desc: 'Klimatyzacje pracują na full, a bloki węglowe gorzej się chłodzą (max 90% mocy).',
-      act: { label: 'Gaz na 100%', fn: () => quickGas() }, ok: () => !hasEv('heat') && !hasEv('frost') && state.mode !== 'winter' },
-    storm: { icon: '⛈️', title: 'Burza', kind: 'warn', dur: [90, 180], windMul: 0.15, weight: 20,
-      desc: 'Farmy wiatrowe wyłączyły się na czas burzy. Zaraz zabraknie mocy — dołóż gaz.',
-      act: { label: 'Dodaj mocy', fn: () => addPower() }, ok: () => !hasEv('storm') },
-    match: { icon: '⚽', title: 'Wielki mecz', kind: 'warn', dur: [100, 140], demandAdd: 700, weight: 15,
-      desc: 'Miliony ludzi włączyły telewizory i czajniki w przerwie. Krótki skok zużycia.',
-      act: { label: 'Rezerwa +300 MW', fn: () => mfrrAdd(300) },
+    frost: { icon: '❄️', title: 'Mróz — potrzeba więcej mocy', kind: 'warn', dur: [600, 1200], demandMul: 1.12, weight: 25,
+      desc: 'Ludzie dogrzewają domy — zużycie prądu wzrosło o ok. 12%. Podnieś moc gazu.',
+      act: { label: '🔥 Gaz na 100%', fn: () => quickGas() }, ok: () => !hasEv('frost') && !hasEv('heat') },
+    heat: { icon: '🌡️', title: 'Upał — większy pobór i słabsze chłodzenie', kind: 'warn', dur: [360, 720], demandMul: 1.06, coalCap: 0.9, weight: 12,
+      desc: 'Klimatyzacje pracują na full, a bloki węglowe dają max 90% mocy. Dołóż gaz.',
+      act: { label: '🔥 Gaz na 100%', fn: () => quickGas() }, ok: () => !hasEv('heat') && !hasEv('frost') && state.mode !== 'winter' },
+    storm: { icon: '⛈️', title: 'Burza — brakuje mocy z wiatru!', kind: 'warn', dur: [90, 180], windMul: 0.15, weight: 20,
+      desc: 'Farmy wiatrowe wyłączyły się na czas burzy. Potrzeba mocy — dołóż gaz i magazyny.',
+      act: { label: '⚡ Dodaj mocy', fn: () => addPower() }, ok: () => !hasEv('storm') },
+    match: { icon: '⚽', title: 'Wielki mecz — skok zapotrzebowania', kind: 'warn', dur: [100, 140], demandAdd: 700, weight: 15,
+      desc: 'Miliony ludzi włączyły TV i czajniki (+700 MW). Włącz rezerwę lub podnieś gaz.',
+      act: { label: '🆘 Rezerwa +300 MW', fn: () => mfrrAdd(300) },
       ok: () => { const h = (state.minute % 1440) / 60; return !hasEv('match') && h >= 16 && h <= 21; } },
-    factory: { icon: '🏭', title: 'Zakład stanął', kind: 'good', dur: [60, 120], demandAdd: -600, weight: 15,
-      desc: 'Duża fabryka przerwała produkcję — w sieci robi się nadmiar prądu.',
-      act: { label: 'Ładuj magazyny', fn: () => chargeAll() }, ok: () => !hasEv('factory') }
+    factory: { icon: '🏭', title: 'Zakład stanął — nadmiar mocy w sieci', kind: 'good', dur: [60, 120], demandAdd: -600, weight: 15,
+      desc: 'Duża fabryka przerwała produkcję (−600 MW). Włącz ładowanie magazynów.',
+      act: { label: '🔋 Ładuj magazyny', fn: () => chargeAll() }, ok: () => !hasEv('factory') },
+    dunkelflaute: { icon: '🌫️', title: 'Ciemna flauta — brak słońca i wiatru', kind: 'warn', dur: [360, 600], windMul: 0.2, solarMul: 0.25, weight: 16,
+      desc: 'Bezchmurna cisza wiatrowa — OZE prawie nie pracują. Odpal gaz i magazyny.',
+      act: { label: '⚡ Dodaj mocy', fn: () => addPower() }, ok: () => !hasEv('dunkelflaute') && !hasEv('storm') },
+    cheapImport: { icon: '💸', title: 'Nadwyżka OZE w Niemczech — tani prąd', kind: 'good', dur: [180, 300], weight: 16,
+      desc: 'Sąsiedzi oddają nadmiar wiatru. Sprowadź prąd z DE i naładuj magazyny.',
+      act: { label: '⬅️ Sprowadź 500 MW z DE', fn: () => { window.setLinkFlow('de', -500, true); chargeAll(); } }, ok: () => !hasEv('cheapImport') },
+    maintenance: { icon: '🛠️', title: 'Pilna kontrola bloku węglowego', kind: 'warn', dur: [240, 360], coalCap: 0.78, weight: 14,
+      desc: 'Ograniczenie mocy na blokach węglowych (max 78%) na czas inspekcji. Uzupełnij brak gazem.',
+      act: { label: '🔥 Gaz na 100%', fn: () => quickGas() }, ok: () => !hasEv('maintenance') && !hasEv('heat') }
   };
   const hasEv = (k) => state.events.some(e => e.key === k);
   function evEffects() {
-    const r = { demandMul: 1, demandAdd: 0, windMul: 1, coalCap: 1 };
+    const r = { demandMul: 1, demandAdd: 0, windMul: 1, solarMul: 1, coalCap: 1 };
     state.events.forEach(e => {
       const d = EVENTS[e.key]; if (!d) return;
       if (d.demandMul) r.demandMul *= d.demandMul;
       if (d.demandAdd) r.demandAdd += d.demandAdd;
       if (d.windMul) r.windMul *= d.windMul;
+      if (d.solarMul) r.solarMul *= d.solarMul;
       if (d.coalCap) r.coalCap = Math.min(r.coalCap, d.coalCap);
     });
     return r;
@@ -652,7 +845,7 @@
     const ttl = rnd(d.dur[0], d.dur[1]);
     state.events.push({ key, ttl });
     addLog(`${d.icon} ${d.title} — ${d.desc}`, d.kind === 'good' ? 'good' : 'warn');
-    pushToast({ title: `${d.icon} ${d.title}`, desc: d.desc + ` (w grze potrwa ok. ${fmtDur(ttl)})`, kind: d.kind, actionLabel: d.act.label, onAction: d.act.fn, ttl: 50 });
+    pushToast({ title: `${d.icon} ${d.title}`, desc: d.desc + ` (w grze potrwa ok. ${fmtDur(ttl)})`, kind: d.kind, actionLabel: d.act.label, onAction: d.act.fn, ttl: 55 });
     playTone(700, 0.1, 'triangle', 0.05);
   }
   function tickEvents() {
@@ -676,7 +869,7 @@
       dsrActive: false, curtailActive: false, blackouts: 0, blackoutCd: 0, over: false, won: false,
       weather: { windFactor: 0.58, solarFactor: 0.1, lowWind: false },
       events: [],
-      flags: { changedPlant: false, firstEvent: false },
+      flags: { changedPlant: false, firstEvent: false, tourStep: 0, bessUsed: false, openedBuild: false },
       prog: { stableMin: 0, built: 0, greenBuilt: 0, bessBuilt: 0, nuclearBuilt: 0, helped: 0, daysNoBlackout: 0 },
       done: [], ach: {},
       stats: { devSum: 0, samples: 0, green: 0, helped: 0, revenue: 0, blackouts: 0 },
@@ -744,7 +937,7 @@
     state.plants.forEach(p => {
       if (p.fault || !p.online) return;
       if (p.type === 'wind') s += p.maxCap * state.weather.windFactor * em.windMul * p.targetPct / 100;
-      if (p.type === 'solar') s += p.maxCap * state.weather.solarFactor * p.targetPct / 100;
+      if (p.type === 'solar') s += p.maxCap * state.weather.solarFactor * em.solarMul * p.targetPct / 100;
     });
     return s;
   }
@@ -777,8 +970,13 @@
     toasts = []; floaters = []; hist.length = 0; selectedEntity = null; inspSig = '';
     $('startModal').style.display = 'none';
     paused = false; speed = 1;
-    renderToasts();
-    pushToast({ title: '👋 Witaj w dyspozytorni!', desc: 'Twoje zadanie: trzymać wskaźnik częstotliwości w zielonym. Pierwszy cel jest na pasku pod górną belką — kliknij podświetloną elektrownię.', kind: 'good', ttl: 45 });
+    if (MODES[mode].tour) {
+      state.flags.tourStep = 1;
+      paused = true;
+      pushToast({ title: '🎓 Krok 1 z 3: Sterowanie mocą', desc: 'Zobacz podświetlony na złoto Bełchatów na mapie. Kliknij go, aby zmienić jego moc.', kind: 'info', actionLabel: '👆 Wybierz Bełchatów', onAction: () => selectEntity({ kind: 'plant', id: 'belchatow' }), ttl: 90 });
+    } else {
+      pushToast({ title: '👋 Witaj w dyspozytorni!', desc: 'Twoje zadanie: trzymać wskaźnik częstotliwości w zielonym. Pierwszy cel jest na pasku powyżej — kliknij podświetloną elektrownię.', kind: 'good', ttl: 45 });
+    }
     playTone(520, 0.1);
     renderAll();
   };
@@ -815,6 +1013,67 @@
   window.closeMenu = () => { $('menuModal').style.display = 'none'; paused = menuPrevPaused; updateControlButtons(); };
   window.closeReport = () => { $('reportModal').style.display = 'none'; paused = false; updateControlButtons(); };
 
+  
+  function advanceTour() {
+    if (!state || !state.flags || !state.flags.tourStep) return;
+    const step = state.flags.tourStep;
+    if (step === 1 && state.flags.changedPlant) {
+      state.flags.tourStep = 2;
+      paused = false;
+      pushToast({ title: '🎓 Krok 2 z 3: Magazyny energii', desc: 'Świetnie! Gdy w sieci jest nadmiar lub brak MW, pomagają magazyny energii (MWh). Kliknij „Ładuj magazyny” lub „Oddaj z magazynów”.', kind: 'good', actionLabel: '🔋 Ładuj magazyny', onAction: () => { chargeAll(); renderTour(); }, ttl: 70 });
+    } else if (step === 2 && state.flags.bessUsed) {
+      state.flags.tourStep = 3;
+      pushToast({ title: '🎓 Krok 3 z 3: Rozbudowa KSE', desc: 'Otwórz zakładkę „🏗️ Budowa”, żeby zobaczyć wolne miejsca [+] na mapie i postawić nową elektrownię lub magazyn.', kind: 'good', actionLabel: '🏗️ Otwórz Budowę', onAction: () => { switchTab('tabBuild'); }, ttl: 70 });
+    } else if (step === 3 && state.flags.openedBuild) {
+      state.flags.tourStep = 0;
+      paused = false;
+      pushToast({ title: '🎉 Przewodnik ukończony!', desc: 'Znasz już podstawy KSE. Od teraz punkty budowy [+] pojawiają się po wejściu w zakładkę Budowa. Powodzenia!', kind: 'good', ttl: 40 });
+    }
+    renderTour();
+  }
+  window.skipTour = () => {
+    if (!state || !state.flags) return;
+    state.flags.tourStep = 0;
+    paused = false;
+    updateControlButtons();
+    renderTour();
+    pushToast({ title: 'Przewodnik pominięty', desc: 'Sterujesz teraz samodzielnie.', kind: 'info', ttl: 25 });
+  };
+  function renderTour() {
+    const box = $('tourContainer');
+    if (!box || !state || !state.flags || !state.flags.tourStep) { if (box) setHTML(box, ''); return; }
+    const step = state.flags.tourStep;
+    const steps = {
+      1: {
+        title: 'Kliknij Bełchatów i zmień jego moc',
+        desc: 'Na mapie pulsuje ELW Bełchatów. Kliknij ją (lub przycisk poniżej) i przestaw moc suwakiem albo przyciskiem 80% / 100%.',
+        btn: '👆 Pokaż Bełchatów',
+        fn: () => selectEntity({ kind: 'plant', id: 'belchatow' })
+      },
+      2: {
+        title: 'Przetestuj magazyn energii (MWh)',
+        desc: 'Magazyn Żarnowiec gromadzi nadwyżki z OZE i oddaje MW w szczycie. Kliknij jeden z przycisków magazynów poniżej.',
+        btn: '🔋 Ładuj magazyny teraz',
+        fn: () => { chargeAll(); }
+      },
+      3: {
+        title: 'Zobacz wolne miejsca [+] w zakładce Budowa',
+        desc: 'Punkty [+] pokazują się na mapie, gdy wejdziesz w zakładkę „🏗️ Budowa”. Kliknij przycisk, aby je odkryć.',
+        btn: '🏗️ Przejdź do Budowy',
+        fn: () => switchTab('tabBuild')
+      }
+    };
+    const s = steps[step];
+    if (!s) { setHTML(box, ''); return; }
+    setHTML(box, `<div class="tour-card">
+      <div class="tour-head"><span class="tour-step-pill">🎓 Przewodnik · Krok ${step} / 3</span><button class="tour-skip" onclick="skipTour()">Pomiń</button></div>
+      <div style="font-weight:800;font-size:.9rem;margin-bottom:.2rem">${s.title}</div>
+      <div class="tour-msg">${s.desc}</div>
+      <button class="btn btn-green" style="margin-top:0" onclick="tourAction()">${s.btn}</button>
+    </div>`);
+    window.tourAction = s.fn;
+  }
+
   // ---------- AKCJE GRACZA ----------
   const gasPlants = () => state.plants.filter(p => p.type === 'gas' && !p.fault);
   function setTarget(p, pct, silentFloat) {
@@ -840,8 +1099,8 @@
     state.flags.changedPlant = true;
     addLog('Zmniejszono moc bloków i naładowano magazyny.', 'good'); playTone(540, 0.08);
   }
-  function chargeAll() { state.plants.filter(p => p.type === 'bess' && !p.fault).forEach(p => { p.mode = 'charge'; floatAt(p, 'ładuje', '#38bdf8'); }); addLog('Magazyny ładują się z sieci.'); }
-  function dischargeAll() { state.plants.filter(p => p.type === 'bess' && !p.fault).forEach(p => { p.mode = 'discharge'; floatAt(p, 'oddaje', '#34d399'); }); addLog('Magazyny oddają prąd do sieci.', 'good'); }
+  function chargeAll() { state.plants.filter(p => p.type === 'bess' && !p.fault).forEach(p => { p.mode = 'charge'; floatAt(p, 'ładuje', '#38bdf8'); }); if (state.flags) { state.flags.bessUsed = true; advanceTour(); } addLog('Magazyny ładują się z sieci.'); }
+  function dischargeAll() { state.plants.filter(p => p.type === 'bess' && !p.fault).forEach(p => { p.mode = 'discharge'; floatAt(p, 'oddaje', '#34d399'); }); if (state.flags) { state.flags.bessUsed = true; advanceTour(); } addLog('Magazyny oddają prąd do sieci.', 'good'); }
   function mfrrAdd(n) { state.mfrrTarget = Math.min(1500, Math.max(n, state.mfrrTarget)); addLog(`Rezerwa awaryjna: +${state.mfrrTarget} MW.`, 'good'); }
   window.repairPlant = (id) => {
     const p = state.plants.find(x => x.id === id);
@@ -852,7 +1111,7 @@
     addLog(`Naprawiono: ${p.name}.`, 'good');
     pushToast({ title: `🔧 Naprawiono: ${p.name}`, desc: 'Elektrownia znów podaje moc do sieci.', kind: 'good', ttl: 30 });
     playTone(640, 0.08);
-    inspSig = ''; renderInspector(); updateAdvisor();
+    inspSig = ''; renderInspector(); updateAdvisor(); renderBanner();
   };
   window.setPlantTarget = (id, val, commit) => {
     const p = state.plants.find(x => x.id === id);
@@ -860,6 +1119,7 @@
     const old = p.targetPct;
     p.targetPct = Number(val);
     state.flags.changedPlant = true;
+    if (commit) advanceTour();
     if (commit && Math.abs(p.targetPct - old) > 0.5) {
       const d = Math.round((p.targetPct - old) / 100 * p.maxCap);
       floatAt(p, `${d > 0 ? '+' : ''}${d} MW`, d > 0 ? '#34d399' : '#fbbf24');
@@ -869,12 +1129,12 @@
   window.presetTarget = (id, pct) => {
     const p = state.plants.find(x => x.id === id);
     if (!p) return;
-    setTarget(p, pct); state.flags.changedPlant = true; playTone(560, 0.04);
+    setTarget(p, pct); state.flags.changedPlant = true; advanceTour(); playTone(560, 0.04);
     updateInspectorLive();
   };
   window.togglePlantOnline = (id) => {
     const p = state.plants.find(x => x.id === id);
-    if (p) { p.online = !p.online; state.flags.changedPlant = true; playTone(480, 0.06); inspSig = ''; renderInspector(); }
+    if (p) { p.online = !p.online; state.flags.changedPlant = true; advanceTour(); playTone(480, 0.06); inspSig = ''; renderInspector(); }
   };
   window.modernizePlant = (id) => {
     const p = state.plants.find(x => x.id === id);
@@ -890,7 +1150,7 @@
   };
   window.setBessMode = (id, mode) => {
     const p = state.plants.find(x => x.id === id);
-    if (p) { p.mode = mode; state.flags.changedPlant = true; playTone(540, 0.05); inspSig = ''; renderInspector(); }
+    if (p) { p.mode = mode; state.flags.changedPlant = true; state.flags.bessUsed = true; advanceTour(); playTone(540, 0.05); inspSig = ''; renderInspector(); }
   };
   window.setLinkFlow = (id, val, commit) => {
     const l = state.links.find(x => x.id === id);
@@ -984,7 +1244,7 @@
       state.weather.lowWind = state.weather.windFactor < 0.22;
       if (!prevLow && state.weather.lowWind) {
         addLog('Wiatr osłabł — farmy wiatrowe dają mało prądu.', 'warn');
-        pushToast({ title: '🌬️ Cisza wiatrowa', desc: 'Wiatraki dają teraz mało mocy. Jeśli częstotliwość spada, dołóż gaz.', kind: 'warn', actionLabel: 'Dodaj mocy', onAction: () => addPower(), ttl: 50 });
+        pushToast({ title: '🌬️ Cisza wiatrowa — potrzeba mocy z innych źródeł', desc: 'Wiatraki dają teraz mało mocy. Jeśli częstotliwość spada, dołóż gaz.', kind: 'warn', actionLabel: '⚡ Dodaj mocy', onAction: () => addPower(), ttl: 55 });
       } else if (prevLow && !state.weather.lowWind) {
         addLog('Wiatr znów mocniejszy.', 'good');
       }
@@ -1009,7 +1269,7 @@
         p.currentMw = Math.round(p.maxCap * state.weather.windFactor * em.windMul * (p.targetPct / 100));
         totalGen += p.currentMw; resGen += p.currentMw;
       } else if (p.type === 'solar') {
-        p.currentMw = Math.round(p.maxCap * state.weather.solarFactor * (p.targetPct / 100));
+        p.currentMw = Math.round(p.maxCap * state.weather.solarFactor * em.solarMul * (p.targetPct / 100));
         totalGen += p.currentMw; resGen += p.currentMw;
       } else if (p.type === 'bess') {
         if (p.mode === 'discharge' && p.storedMwh > 10) {
@@ -1068,7 +1328,7 @@
     if (state.budget < -150 && !state.over) gameOver('bankrupt');
     if (state.reputation <= 0 && !state.over) gameOver('reputation');
 
-    updateHud(); updateAdvisor();
+    updateHud(); updateAdvisor(); renderBanner(); renderTour();
     if (activeTab === 'tabNode') { renderInspector(); renderObjectList(); }
     if (activeTab === 'tabBuild') renderBuildTab();
     if (activeTab === 'tabEntso') renderEntsoTab();
@@ -1081,16 +1341,16 @@
     const v = c[Math.floor(Math.random() * c.length)];
     v.fault = true; v.currentMw = 0;
     addLog(`AWARIA: ${v.name} wyłączyła się (−${v.maxCap} MW).`, 'crit');
-    pushToast({ title: `🚨 Awaria: ${v.name}`, desc: `Wypadło ${nf(v.maxCap)} MW z sieci. Napraw blok albo uzupełnij moc innymi elektrowniami.`, kind: 'crit', actionLabel: `Napraw (${REPAIR_COST} mln)`, onAction: () => window.repairPlant(v.id), ttl: 65 });
+    pushToast({ title: `🚨 Awaria: ${v.name} (−${nf(v.maxCap)} MW)`, desc: `Wypadło ${nf(v.maxCap)} MW z sieci — potrzeba mocy! Napraw blok lub podnieś inne elektrownie.`, kind: 'crit', actionLabel: `🔧 Napraw (${REPAIR_COST} mln)`, onAction: () => window.repairPlant(v.id), ttl: 65 });
     playTone(220, 0.22, 'sawtooth', 0.06);
   }
 
   function spawnRequest() {
     const link = state.links[Math.floor(Math.random() * state.links.length)];
     const defs = [
-      { kind: 'export', title: `🌐 Sąsiedzi proszą o prąd (${link.code})`, mw: 350, reward: 55, desc: `${link.name}: wyślij min. 350 MW, aby zarobić +55 mln zł.`, btn: 'Wyślij 400 MW', fn: () => window.setLinkFlow(link.id, Math.min(400, link.cap)) },
-      { kind: 'mfrr', title: `🌐 Sąsiedzi proszą o rezerwę (${link.code})`, mw: 300, reward: 70, desc: 'Włącz rezerwę awaryjną (+300 MW), aby wesprzeć stabilność regionu (+70 mln zł).', btn: 'Włącz +300 MW', fn: () => mfrrAdd(300) },
-      { kind: 'import', title: `🌐 Tani prąd z zagranicy (${link.code})`, mw: 400, reward: 35, desc: `${link.name} oferuje nadwyżkę. Sprowadź min. 400 MW, a dostaniesz +35 mln zł.`, btn: 'Sprowadź 400 MW', fn: () => window.setLinkFlow(link.id, -Math.min(400, link.cap)) }
+      { kind: 'export', title: `🌐 Sąsiedzi proszą o prąd (${link.code})`, mw: 350, reward: 55, desc: `${link.name}: wyślij min. 350 MW, aby zarobić +55 mln zł.`, btn: '➡️ Wyślij 400 MW', fn: () => window.setLinkFlow(link.id, Math.min(400, link.cap)) },
+      { kind: 'mfrr', title: `🌐 Sąsiedzi proszą o rezerwę (${link.code})`, mw: 300, reward: 70, desc: 'Włącz rezerwę awaryjną (+300 MW), aby wesprzeć stabilność regionu (+70 mln zł).', btn: '🆘 Włącz +300 MW', fn: () => mfrrAdd(300) },
+      { kind: 'import', title: `🌐 Tani prąd z zagranicy (${link.code})`, mw: 400, reward: 35, desc: `${link.name} oferuje nadwyżkę. Sprowadź min. 400 MW, a dostaniesz +35 mln zł.`, btn: '⬅️ Sprowadź 400 MW', fn: () => window.setLinkFlow(link.id, -Math.min(400, link.cap)) }
     ];
     const pick = defs[Math.floor(Math.random() * defs.length)];
     const ttl = M().reqTtl;
@@ -1136,7 +1396,7 @@
     { id: 'm_build1', icon: '🏗️', title: 'Zbuduj pierwszą własną elektrownię lub magazyn', hint: 'Wybierz punkt [+] na mapie i coś wybuduj. Wiatr i PV są najtańsze.', reward: 40,
       progress: () => state.prog.built >= 1 ? 1 : 0, hl: () => { const s = firstFreeSlot(); return s ? { kind: 'slot', id: s.id } : null; },
       act: { label: '🏗️ Przejdź do budowy', fn: () => { const s = firstFreeSlot(); if (s) selectEntity({ kind: 'slot', id: s.id }); else switchTab('tabBuild'); } } },
-    { id: 'm_help', icon: '🤝', title: 'Pomóż sąsiadom 2 razy', hint: 'Gdy sąsiedzi poproszą o prąd, kliknij przycisk na karcie. Dostajesz premię.', reward: 50,
+    { id: 'm_help', icon: '🤝', title: 'Pomóż sąsiadom 2 razy', hint: 'Gdy sąsiedzi poproszą o prąd, kliknij przycisk na pasku nad mapą. Dostajesz premię.', reward: 50,
       progress: () => state.prog.helped / 2, act: { label: '🌐 Zakładka Sąsiedzi', fn: () => switchTab('tabEntso') } },
     { id: 'm_green', icon: '🌱', title: 'Zbuduj 2 farmy wiatrowe lub słoneczne', hint: 'Darmowy prąd z pogody obniża koszty paliwa.', reward: 60,
       progress: () => state.prog.greenBuilt / 2, act: { label: '🏗️ Zakładka Budowa', fn: () => switchTab('tabBuild') } },
@@ -1221,6 +1481,21 @@
     saveGame(true);
   }
 
+  
+  function calcActionDeltas() {
+    if (!state) return { gasHeadroom: 0, bessChargeMw: 0, bessDischargeMw: 0 };
+    const gasHeadroom = Math.round(gasPlants().reduce((a, p) => a + Math.max(0, p.maxCap - (p.online ? p.currentMw : 0)), 0));
+    const bessChargeMw = Math.round(state.plants.filter(p => p.type === 'bess' && !p.fault && p.storedMwh < p.maxMwh - 10).reduce((a, p) => a + p.maxCap * 0.85, 0));
+    const bessDischargeMw = Math.round(state.plants.filter(p => p.type === 'bess' && !p.fault && p.storedMwh > 10).reduce((a, p) => a + p.maxCap, 0));
+    return { gasHeadroom, bessChargeMw, bessDischargeMw };
+  }
+  function getDayPhase(h) {
+    if (h >= 5 && h < 9.5)   return { text: '🌅 Poranek · pobór rośnie', cls: 'day-phase' };
+    if (h >= 9.5 && h < 15.5) return { text: '☀️ Południe · dużo PV', cls: 'day-phase solar' };
+    if (h >= 15.5 && h < 21.5) return { text: '🌆 Wieczór · szczyt poboru!', cls: 'day-phase peak' };
+    return { text: '🌙 Noc · niski pobór', cls: 'day-phase night' };
+  }
+
   // ---------- HUD ----------
   function computeChips() {
     const out = [];
@@ -1246,6 +1521,9 @@
     const goal = M().goalDays;
     setText($('clockDay'), `Doba ${day}${goal ? ' / ' + goal : ''}`);
     setText($('clockTime'), `${hh}:${mm}`);
+    const ph = getDayPhase((state.minute % 1440) / 60);
+    const phEl = $('dayPhase');
+    if (phEl) { setText(phEl, ph.text); phEl.className = ph.cls; }
     const dev = state.freq - 50, ad = Math.abs(dev);
     setText($('freqNum'), fmtHz(state.freq));
     const color = ad < 0.08 ? 'var(--green)' : (ad < 0.25 ? 'var(--amber)' : 'var(--red)');
@@ -1316,6 +1594,10 @@
       setText($('mfrrVal'), `${state.mfrrTarget > 0 ? '+' : ''}${state.mfrrTarget} MW`);
       setText($('dsrBtn'), `📢 Fabryki oszczędzają: ${state.dsrActive ? 'WŁ' : 'WYŁ'}`);
       setText($('curtailBtn'), `⚠️ Ograniczenia poboru: ${state.curtailActive ? 'WŁ' : 'WYŁ'}`);
+      const dlt = calcActionDeltas();
+      setText($('actGasOn'), dlt.gasHeadroom > 0 ? `🔥 Gaz na 100% (+${nf(dlt.gasHeadroom)} MW)` : '🔥 Gaz już na 100%');
+      setText($('actChargeAll'), dlt.bessChargeMw > 0 ? `🔋 Ładuj BESS (−${nf(dlt.bessChargeMw)} MW)` : '🔋 Magazyny pełne');
+      setText($('actDischargeAll'), dlt.bessDischargeMw > 0 ? `⚡ Oddaj BESS (+${nf(dlt.bessDischargeMw)} MW)` : '⚡ Magazyny puste');
     }
   }
 
@@ -1356,6 +1638,10 @@
     document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === tabId));
     expandSheet();
     if (!state) return;
+    if (tabId === 'tabBuild' && state.flags && !state.flags.openedBuild) {
+      state.flags.openedBuild = true;
+      advanceTour();
+    }
     if (tabId === 'tabNode') { renderInspector(); renderObjectList(); }
     if (tabId === 'tabBuild') renderBuildTab();
     if (tabId === 'tabEntso') renderEntsoTab();
@@ -1559,7 +1845,7 @@
     if (state.budget < cost) { pushToast({ title: '⚠️ Za mało środków', desc: `Potrzebujesz ${cost} mln zł.`, kind: 'warn', ttl: 35 }); return; }
     state.budget = +(state.budget - cost).toFixed(1); f.forEach(p => p.fault = false);
     addLog(`Naprawiono wszystkie awarie (${f.length}) za ${cost} mln zł.`, 'good'); playTone(680, 0.1);
-    inspSig = ''; renderInspector(); updateAdvisor();
+    inspSig = ''; renderInspector(); updateAdvisor(); renderBanner();
   };
   $('actChargeAll').onclick = chargeAll;
   $('actDischargeAll').onclick = dischargeAll;
@@ -1593,12 +1879,11 @@
     if (e.key === 'Escape' && $('menuModal').style.display !== 'none') closeMenu();
   });
 
-  // ---------- MAPA (DOPASOWANA + CZYTELNE ETYKIETY Z ODPYCHANIEM) ----------
+  // ---------- MAPA (ROZCIĄGNIĘTA PO BOKACH + CZYTELNE ETYKIETY) ----------
   const canvas = $('mapCanvas');
   const ctx = canvas.getContext('2d');
   let hitTargets = [];
   let dashOffset = 0;
-  const BASE_ASPECT = 1.1;
 
   function shapePath(type, x, y, r) {
     ctx.beginPath();
@@ -1623,17 +1908,9 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const W = rect.width, H = rect.height;
 
-    // Dopasowanie mapy tak, aby wypełniała kadr bez marnowania dużej przestrzeni na telefonie ani szerokim ekranie
-    const ratio = W / Math.max(1, H);
-    let bw, bh;
-    if (ratio >= BASE_ASPECT) {
-      bh = H;
-      bw = Math.min(W, bh * Math.min(ratio, 1.38));
-    } else {
-      bw = W;
-      bh = Math.min(H, bw / Math.max(ratio, 0.78));
-    }
-    const ox = (W - bw) / 2, oy = (H - bh) / 2;
+    // Pełne rozciągnięcie na całą szerokość i wysokość pola mapy — zero czarnych marginesów po bokach
+    const bw = W, bh = H;
+    const ox = 0, oy = 0;
     const toPx = (nx, ny) => [ox + nx * bw, oy + ny * bh];
     const minDim = Math.min(bw, bh);
     const fs = Math.max(10.5, Math.min(13.5, minDim / 34));
@@ -1641,23 +1918,20 @@
     const hitPad = isTouch() ? 10 : 0;
     const pulse = settings.calm ? 1 : (Math.sin((ts || 0) / 280) + 1) / 2;
 
-    ctx.fillStyle = '#05090f'; ctx.fillRect(0, 0, W, H);
-    ctx.save();
-    ctx.beginPath(); ctx.rect(ox, oy, bw, bh); ctx.clip();
-    ctx.fillStyle = '#071828'; ctx.fillRect(ox, oy, bw, bh);
+    ctx.fillStyle = '#071828'; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = 'rgba(56,189,248,.06)'; ctx.lineWidth = 1;
-    for (let x = ox; x < ox + bw; x += 36) { ctx.beginPath(); ctx.moveTo(x, oy); ctx.lineTo(x, oy + bh); ctx.stroke(); }
-    for (let y = oy; y < oy + bh; y += 36) { ctx.beginPath(); ctx.moveTo(ox, y); ctx.lineTo(ox + bw, y); ctx.stroke(); }
+    for (let x = 0; x < bw; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, bh); ctx.stroke(); }
+    for (let y = 0; y < bh; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(bw, y); ctx.stroke(); }
 
-    ctx.save(); const [sx, sy] = toPx(0.39, 0.14); ctx.translate(sx, sy); ctx.rotate(-0.18);
-    ctx.font = `italic bold ${Math.max(9.5, fs * 0.95)}px system-ui, sans-serif`; ctx.fillStyle = 'rgba(125,211,252,.45)'; ctx.textAlign = 'center'; ctx.fillText('MORZE BAŁTYCKIE', 0, 0); ctx.restore();
+    ctx.save(); const [sx, sy] = toPx(0.39, 0.14); ctx.translate(sx, sy); ctx.rotate(-0.14);
+    ctx.font = `italic bold ${Math.max(10, fs * 0.98)}px system-ui, sans-serif`; ctx.fillStyle = 'rgba(125,211,252,.45)'; ctx.textAlign = 'center'; ctx.fillText('MORZE BAŁTYCKIE', 0, 0); ctx.restore();
 
     NEIGHBOR_REGIONS.forEach(nb => {
       ctx.beginPath();
       nb.pts.forEach(([nx, ny], i) => { const [px, py] = toPx(nx, ny); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
       ctx.closePath(); ctx.fillStyle = nb.fill; ctx.fill(); ctx.strokeStyle = nb.stroke; ctx.lineWidth = 1.5; ctx.stroke();
       const [lx, ly] = toPx(nb.lx, nb.ly);
-      ctx.font = `bold ${Math.max(9.5, fs * 0.92)}px system-ui, sans-serif`; ctx.fillStyle = 'rgba(226,232,240,.72)'; ctx.textAlign = 'center'; ctx.fillText(nb.name, lx, ly);
+      ctx.font = `bold ${Math.max(10, fs * 0.95)}px system-ui, sans-serif`; ctx.fillStyle = 'rgba(226,232,240,.75)'; ctx.textAlign = 'center'; ctx.fillText(nb.name, lx, ly);
     });
 
     // Polska — kolor obrysu i poświata zależą od częstotliwości
@@ -1669,7 +1943,7 @@
     if (tint) { poly(); ctx.fillStyle = tint; ctx.fill(); }
     poly(); ctx.strokeStyle = edge; ctx.lineWidth = 2.6; ctx.stroke();
     const [cx, cy] = toPx(0.49, 0.54);
-    ctx.fillStyle = 'rgba(251,146,60,.14)'; ctx.font = `900 ${Math.max(20, Math.min(bw, bh) / 11)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.fillText('POLSKA', cx, cy);
+    ctx.fillStyle = 'rgba(251,146,60,.14)'; ctx.font = `900 ${Math.max(22, Math.min(bw, bh) / 10)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.fillText('POLSKA', cx, cy);
 
     ctx.strokeStyle = 'rgba(56,189,248,.24)'; ctx.lineWidth = 1.6;
     RIVERS.forEach(riv => { ctx.beginPath(); riv.forEach(([nx, ny], i) => { const [px, py] = toPx(nx, ny); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }); ctx.stroke(); });
@@ -1710,8 +1984,9 @@
       ctx.fillText(l.flowMw === 0 ? '0 MW' : (l.flowMw > 0 ? `WYŚL ${l.flowMw}` : `KUP ${-l.flowMw}`), px, py + fs * 0.92);
     });
 
-    // sloty [+]
-    state.slots.filter(s => !s.built).forEach(s => {
+    // sloty [+] (widoczne w zakładce Budowa, żeby nie zaśmiecać mapy na starcie)
+    const showSlots = activeTab === 'tabBuild' || (state.flags && state.flags.tourStep === 3);
+    if (showSlots) state.slots.filter(s => !s.built).forEach(s => {
       const [px, py] = toPx(s.x, s.y);
       hitTargets.push({ kind: 'slot', id: s.id, x: px, y: py, r: 22 + hitPad });
       const sel = selectedEntity && selectedEntity.kind === 'slot' && selectedEntity.id === s.id;
@@ -1755,10 +2030,10 @@
         [px - tw / 2, py + iconR + th + 6],
         [px - tw / 2, py - iconR - th * 2 - 6]
       ];
-      let bestBox = { x: Math.max(ox + 2, Math.min(ox + bw - tw - 2, px - tw / 2)), y: Math.max(oy + 2, Math.min(oy + bh - th - 2, py + iconR + 4)), w: tw, h: th };
+      let bestBox = { x: Math.max(2, Math.min(bw - tw - 2, px - tw / 2)), y: Math.max(2, Math.min(bh - th - 2, py + iconR + 4)), w: tw, h: th };
       for (const [cx0, cy0] of candidates) {
-        const bx = Math.max(ox + 2, Math.min(ox + bw - tw - 2, cx0));
-        const by = Math.max(oy + 2, Math.min(oy + bh - th - 2, cy0));
+        const bx = Math.max(2, Math.min(bw - tw - 2, cx0));
+        const by = Math.max(2, Math.min(bh - th - 2, cy0));
         const cand = { x: bx, y: by, w: tw, h: th };
         if (!placedLabels.some(r => rectsOverlap(cand, r))) {
           bestBox = cand;
@@ -1782,11 +2057,12 @@
       ctx.textBaseline = 'alphabetic';
     });
 
-    // podświetlenie podpowiedzi
-    if (advHl) {
+    // podświetlenie podpowiedzi lub kroku przewodnika
+    const activeHl = (state.flags && state.flags.tourStep === 1) ? { kind: 'plant', id: 'belchatow' } : advHl;
+    if (activeHl) {
       let e = null;
-      if (advHl.kind === 'plant') e = state.plants.find(p => p.id === advHl.id);
-      else if (advHl.kind === 'slot') e = state.slots.find(s => s.id === advHl.id && !s.built);
+      if (activeHl.kind === 'plant') e = state.plants.find(p => p.id === activeHl.id);
+      else if (activeHl.kind === 'slot') e = state.slots.find(s => s.id === activeHl.id && !s.built);
       if (e) {
         const [hx, hy] = toPx(e.x, e.y);
         ctx.strokeStyle = `rgba(251,191,36,${0.6 + 0.4 * pulse})`; ctx.lineWidth = 3;
@@ -1802,8 +2078,6 @@
       ctx.globalAlpha = 1 - age; ctx.fillStyle = f.color; ctx.font = `800 ${fs + 3}px system-ui, sans-serif`; ctx.textAlign = 'center';
       ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.lineWidth = 3.2; ctx.strokeText(f.text, fx, fy - 18 - age * 34); ctx.fillText(f.text, fx, fy - 18 - age * 34); ctx.globalAlpha = 1;
     });
-    ctx.restore();
-    ctx.strokeStyle = '#26394f'; ctx.lineWidth = 1; ctx.strokeRect(ox + .5, oy + .5, bw - 1, bh - 1);
   }
 
   canvas.addEventListener('pointerdown', (e) => {
@@ -1820,7 +2094,7 @@
     applySettings(); updateControlButtons();
     entsoBuilt = false; objSig = '';
     last = { demand: getDemandMw(), gen: state.plants.reduce((a, p) => a + p.currentMw, 0), net: 0, resGen: 0, fuel: 0, corr: 0, reserve: 0 };
-    updateHud(); updateAdvisor();
+    updateHud(); updateAdvisor(); renderBanner(); renderTour();
     switchTab('tabNode'); renderBuildTab(); renderEntsoTab(); renderGoalsTab();
     selectedEntity = null; inspSig = ''; renderInspector();
   }
@@ -1848,4 +2122,3 @@
 </script>
 </body>
 </html>
-```[cite: 14]
