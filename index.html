@@ -1,4 +1,12 @@
-<!DOCTYPE html>
+html_code = """<!DOCTYPE html>
+<!--
+  Projekt: KSE: Dyspozytornia Mocy (Symulator Systemu Elektroenergetycznego)
+  Autor: lewwraff-ctrl (2026)
+  Prawa autorskie: Wszelkie prawa zastrzeżone. Kopiowanie, modyfikacja i redystrybucja
+  kodu lub zasobów projektu bez wyraźnej zgody autora są zabronione.
+  Uwaga: Fikcyjny symulator edukacyjno-rozrywkowy; nie jest powiązany z żadnym
+  rzeczywistym operatorem systemu przesyłowego ani spółką energetyczną.
+-->
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
@@ -11,7 +19,7 @@
     --panel2: #15202e;
     --border: #223349;
     --text: #e2e8f0;
-    --muted: #8a9bb2;
+    --muted: #94a3b8;
     --accent: #38bdf8;
     --green: #22c55e;
     --amber: #f59e0b;
@@ -57,10 +65,11 @@
   }
   .tel-card {
     background: #09111c; border: 1px solid var(--border); border-radius: 5px;
-    padding: 3px 8px; display: flex; flex-direction: column; min-width: 72px;
+    padding: 3px 8px; display: flex; flex-direction: column; min-width: 74px;
   }
-  .tel-label { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .tel-label { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
   .tel-val { font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
+  .tel-sub { font-size: 9px; color: var(--muted); }
   .nixie-box {
     background: #140b05; border: 1px solid #572b09; border-radius: 5px;
     padding: 3px 8px; display: flex; flex-direction: column;
@@ -71,7 +80,7 @@
     letter-spacing: 1px;
   }
 
-  .controls-strip { display: flex; align-items: center; gap: 4px; }
+  .controls-strip { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
   .btn-sm {
     background: var(--panel2); border: 1px solid var(--border); color: var(--text);
     font-size: 11px; font-weight: 600; padding: 5px 8px; border-radius: 4px;
@@ -80,6 +89,7 @@
   .btn-sm:hover { border-color: var(--accent); }
   .btn-sm.active { background: #0c4a6e; border-color: var(--accent); color: #fff; }
   .btn-sm.warn { background: #451a03; border-color: var(--amber); color: #fcd34d; }
+  .btn-sm.help-pulse { background: #064e3b; border-color: #34d399; color: #a7f3d0; }
 
   /* ANNUNCIATORS */
   .annunciators {
@@ -89,7 +99,7 @@
   .ann {
     font-family: var(--font-mono); font-size: 10px; font-weight: 700;
     padding: 3px 8px; border-radius: 3px; border: 1px solid #1e293b;
-    background: #0d131d; color: #475569; letter-spacing: 0.5px;
+    background: #0d131d; color: #475569; letter-spacing: 0.4px;
   }
   .ann.on-amber { background: #451a03; border-color: #f59e0b; color: #fbbf24; box-shadow: 0 0 8px rgba(245,158,11,0.3); }
   .ann.on-red { background: #450a0a; border-color: #ef4444; color: #fca5a5; box-shadow: 0 0 10px rgba(239,68,68,0.45); animation: pulse 1s infinite; }
@@ -102,22 +112,25 @@
     display: flex; flex: 1; overflow: hidden; position: relative;
   }
   .map-pane {
-    flex: 1.35; position: relative; background: #060a10; overflow: hidden;
+    flex: 1.45; position: relative; background: #060b12; overflow: hidden;
     display: flex; flex-direction: column;
   }
   #mapCanvas { width: 100%; height: 100%; display: block; touch-action: manipulation; }
 
   .map-legend {
-    position: absolute; bottom: 8px; left: 8px;
-    background: rgba(10, 16, 26, 0.88); border: 1px solid var(--border);
-    border-radius: 6px; padding: 6px 8px; font-size: 10px;
-    display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none;
+    position: absolute; bottom: 8px; left: 8px; right: 8px;
+    background: rgba(10, 16, 26, 0.92); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 10px; font-size: 10px;
+    display: flex; flex-wrap: wrap; gap: 10px; pointer-events: none;
+    justify-content: space-between; align-items: center;
   }
-  .leg-item { display: flex; align-items: center; gap: 4px; color: var(--muted); }
+  .leg-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .leg-item { display: flex; align-items: center; gap: 4px; color: var(--text); }
   .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .line-sample { width: 14px; height: 2px; display: inline-block; }
 
   .side-pane {
-    flex: 1; max-width: 440px; min-width: 320px; background: var(--panel);
+    flex: 1; max-width: 450px; min-width: 325px; background: var(--panel);
     border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden;
   }
   .tabs {
@@ -132,6 +145,25 @@
   .tab-content { flex: 1; overflow-y: auto; padding: 10px; display: none; }
   .tab-content.active { display: block; }
 
+  /* HUMAN COACH / ADVISOR BOX */
+  .advisor-card {
+    background: linear-gradient(135deg, rgba(14, 116, 144, 0.22), rgba(15, 23, 42, 0.95));
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 7px; padding: 10px; margin-bottom: 10px;
+  }
+  .advisor-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; font-weight: 800; color: #7dd3fc; margin-bottom: 4px;
+    text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .advisor-msg { font-size: 12px; color: #f1f5f9; line-height: 1.45; margin-bottom: 8px; }
+  .advisor-tip { font-size: 11px; color: #cbd5e1; line-height: 1.4; }
+  .plain-box {
+    background: rgba(8, 13, 20, 0.65); border-left: 3px solid var(--accent);
+    padding: 6px 8px; border-radius: 4px; font-size: 11px; color: #cbd5e1;
+    margin-top: 6px; line-height: 1.4;
+  }
+
   /* CARDS & CONTROLS */
   .card {
     background: var(--panel2); border: 1px solid var(--border); border-radius: 6px;
@@ -139,9 +171,9 @@
   }
   .card-title {
     font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 6px;
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
   }
-  .row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 5px; }
+  .row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 5px; gap: 8px; }
   .mono { font-family: var(--font-mono); }
   .btn {
     width: 100%; padding: 9px 10px; border-radius: 5px; border: 1px solid var(--border);
@@ -156,6 +188,12 @@
   .btn-amber { background: #b45309; border-color: #f59e0b; color: #fff; }
   .btn-red { background: #b91c1c; border-color: #ef4444; color: #fff; }
   .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 6px; }
+  .btn-preset {
+    padding: 6px 4px; font-size: 11px; font-weight: 700; border-radius: 4px;
+    border: 1px solid var(--border); background: #0f172a; color: var(--text); cursor: pointer;
+  }
+  .btn-preset:hover { border-color: var(--accent); background: #1e293b; }
 
   input[type=range] { width: 100%; accent-color: var(--accent); height: 24px; cursor: pointer; }
 
@@ -173,7 +211,7 @@
   }
   .modal {
     background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-    max-width: 520px; width: 100%; padding: 18px; max-height: 90vh; overflow-y: auto;
+    max-width: 540px; width: 100%; padding: 18px; max-height: 90vh; overflow-y: auto;
     box-shadow: 0 20px 50px rgba(0,0,0,0.7);
   }
   .modal h2 { font-size: 18px; margin-bottom: 6px; color: #fff; }
@@ -193,7 +231,7 @@
   /* TUTORIAL BANNER */
   .tut-banner {
     position: absolute; top: 8px; left: 8px; right: 8px;
-    background: rgba(12, 74, 110, 0.95); border: 1px solid #38bdf8;
+    background: rgba(12, 74, 110, 0.96); border: 1px solid #38bdf8;
     border-radius: 6px; padding: 8px 10px; z-index: 20;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     font-size: 12px; color: #fff; box-shadow: 0 4px 16px rgba(0,0,0,0.5);
@@ -202,10 +240,10 @@
   /* MOBILE RESPONSIVE */
   @media (max-width: 860px) {
     .workspace { flex-direction: column; }
-    .map-pane { flex: 1.05; min-height: 44%; }
+    .map-pane { flex: 1.15; min-height: 45%; }
     .side-pane { max-width: 100%; min-width: 100%; flex: 1; border-left: none; border-top: 1px solid var(--border); }
     .brand-title { display: none; }
-    .tel-card { min-width: 60px; padding: 2px 6px; }
+    .tel-card { min-width: 62px; padding: 2px 6px; }
     .tel-val { font-size: 12px; }
   }
 </style>
@@ -224,54 +262,59 @@
       <div class="tel-card">
         <span class="tel-label">Częstotliwość</span>
         <span class="tel-val" id="freqDisplay" style="color:var(--green)">50.00 Hz</span>
+        <span class="tel-sub" id="freqHint">Idealnie w normie</span>
       </div>
       <div class="tel-card">
-        <span class="tel-label">Bilans / ACE</span>
+        <span class="tel-label">Bilans mocy</span>
         <span class="tel-val" id="aceDisplay">0 MW</span>
+        <span class="tel-sub" id="aceHint">Równowaga</span>
       </div>
       <div class="tel-card">
-        <span class="tel-label">Rezerwa</span>
+        <span class="tel-label">Zapas mocy</span>
         <span class="tel-val" id="resDisplay">1450 MW</span>
+        <span class="tel-sub" id="resHint">Bezpieczny</span>
       </div>
       <div class="nixie-box">
         <span class="tel-label" style="color:#fdba74">Magazyny</span>
-        <span class="nixie-val" id="nixieDisplay">001200 MW</span>
+        <span class="nixie-val" id="nixieDisplay">004800 MWh</span>
       </div>
       <div class="tel-card">
         <span class="tel-label">Budżet</span>
-        <span class="tel-val" id="budgetDisplay" style="color:#fde047">450 mln zł</span>
+        <span class="tel-val" id="budgetDisplay" style="color:#fde047">480 mln zł</span>
+        <span class="tel-sub">Na budowę i naprawy</span>
       </div>
     </div>
 
     <div class="controls-strip">
-      <button class="btn-sm" id="pauseBtn" title="Aktywna pauza">⏸</button>
+      <button class="btn-sm help-pulse" id="coachBtn" title="Podpowiedź co teraz zrobić">💡 Co robić?</button>
+      <button class="btn-sm" id="pauseBtn" title="Pauza / Wznów">⏸</button>
       <button class="btn-sm active" id="spd1Btn">1×</button>
       <button class="btn-sm" id="spd2Btn">2×</button>
       <button class="btn-sm" id="spd4Btn">4×</button>
-      <button class="btn-sm" id="autoBtn" title="Dyspozytor pomocniczy BESS/CCGT">🤖 AUTO: WYŁ</button>
+      <button class="btn-sm" id="autoBtn" title="Automatyczne wsparcie magazynów">🤖 AUTO: WYŁ</button>
       <button class="btn-sm" id="soundBtn" title="Dźwięk">🔊</button>
       <button class="btn-sm" id="saveBtn" title="Zapisz grę">💾</button>
-      <button class="btn-sm" id="infoBtn" title="Informacje i nota prawna">ℹ️</button>
+      <button class="btn-sm" id="infoBtn" title="Pomoc i nota prawna">ℹ️</button>
     </div>
   </div>
 
   <!-- ANNUNCIATOR BAR -->
   <div class="annunciators">
-    <div class="ann" id="annFrost">MRÓZ</div>
+    <div class="ann" id="annFrost">MRÓZ (WIĘCEJ PRĄDU)</div>
     <div class="ann" id="annLowWind">MAŁO WIATRU</div>
-    <div class="ann" id="annLowRes">REZERWA ZA MAŁA</div>
-    <div class="ann" id="annDsr">PRZYWOŁANIE DSR</div>
-    <div class="ann" id="annCurtail">OGRANICZENIA</div>
-    <div class="ann on-blue" id="annAfrr">aFRR / PICASSO: GOTOWY</div>
-    <div class="ann" id="annMfrr">mFRR / MARI: CZUWANIE</div>
-    <div class="ann" id="annEntso">ENTSO-E: BRAK WEZWAŃ</div>
+    <div class="ann" id="annLowRes">MAŁO ZAPASU MOCY</div>
+    <div class="ann" id="annDsr">FABRYKI PRZYKRĘCONE (DSR)</div>
+    <div class="ann" id="annCurtail">OGRANICZENIA POBORU</div>
+    <div class="ann on-blue" id="annAfrr">AUTO-KOREKTA: GOTOWA</div>
+    <div class="ann" id="annMfrr">REZERWA RĘCZNA: CZUWANIE</div>
+    <div class="ann" id="annEntso">SĄSIEDZI: BRAK PROŚBY</div>
   </div>
 
   <!-- MAIN WORKSPACE -->
   <div class="workspace">
     <div class="map-pane">
       <div class="tut-banner" id="tutBanner" style="display:none;">
-        <span id="tutText">Krok 1/3: Pilnuj częstotliwości 50.00 Hz. Klikaj elektrownie na mapie, aby zmieniać ich moc.</span>
+        <span id="tutText">Krok 1/3: Pilnuj 50.00 Hz. Klikaj elektrownie na mapie, aby zwiększać lub zmniejszać ich moc.</span>
         <div style="display:flex;gap:4px;flex-shrink:0;">
           <button class="btn-sm active" id="tutNextBtn">Dalej</button>
           <button class="btn-sm" id="tutSkipBtn">✕</button>
@@ -279,42 +322,60 @@
       </div>
       <canvas id="mapCanvas"></canvas>
       <div class="map-legend">
-        <div class="leg-item"><span class="dot" style="background:#f97316"></span>Węgiel</div>
-        <div class="leg-item"><span class="dot" style="background:#eab308"></span>Gaz CCGT</div>
-        <div class="leg-item"><span class="dot" style="background:#38bdf8"></span>Wiatr / PV</div>
-        <div class="leg-item"><span class="dot" style="background:#22c55e"></span>Magazyn ESP/BESS</div>
-        <div class="leg-item"><span class="dot" style="background:#a855f7"></span>Atom</div>
-        <div class="leg-item"><span class="dot" style="background:#ef4444"></span>Awaria</div>
+        <div class="leg-group">
+          <div class="leg-item"><span class="dot" style="background:#f97316"></span>Węgiel</div>
+          <div class="leg-item"><span class="dot" style="background:#eab308"></span>Gaz (szybki)</div>
+          <div class="leg-item"><span class="dot" style="background:#38bdf8"></span>Wiatr / Słońce</div>
+          <div class="leg-item"><span class="dot" style="background:#22c55e"></span>Magazyn</div>
+          <div class="leg-item"><span class="dot" style="background:#a855f7"></span>Atom</div>
+          <div class="leg-item"><span class="dot" style="background:#ef4444"></span>Awaria</div>
+        </div>
+        <div class="leg-group">
+          <div class="leg-item"><span class="line-sample" style="background:#ef4444"></span>Sieć w kraju</div>
+          <div class="leg-item"><span class="line-sample" style="border-top:2px dashed #38bdf8"></span>Kable z Europą</div>
+        </div>
       </div>
     </div>
 
     <div class="side-pane">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="tabNode">🎛️ Węzeł</button>
-        <button class="tab-btn" data-tab="tabReserve">⚙️ Rezerwy</button>
+        <button class="tab-btn active" data-tab="tabNode">🎛️ Obiekt</button>
+        <button class="tab-btn" data-tab="tabReserve">⚙️ Pomoc / Rezerwy</button>
         <button class="tab-btn" data-tab="tabBuild">🏗️ Budowa</button>
-        <button class="tab-btn" data-tab="tabEntso">🌐 ENTSO-E</button>
-        <button class="tab-btn" data-tab="tabLog">📈 24h / Log</button>
+        <button class="tab-btn" data-tab="tabEntso">🌐 Sąsiedzi</button>
+        <button class="tab-btn" data-tab="tabLog">📈 Podsumowanie</button>
       </div>
 
       <!-- TAB 1: NODE CONTROL -->
       <div class="tab-content active" id="tabNode">
+        <div class="advisor-card" id="advisorBox">
+          <div class="advisor-head">
+            <span>🧭 Asystent dyspozytora (po ludzku)</span>
+            <span id="advisorBadge" style="color:var(--green)">OK</span>
+          </div>
+          <div class="advisor-msg" id="advisorMsg">System jest w równowadze. Obserwuj częstotliwość blisko 50.00 Hz — gdy spada, dodaj mocy; gdy rośnie, zmniejsz lub ładuj magazyny.</div>
+          <button class="btn btn-primary" id="advisorActionBtn" style="margin-top:0;padding:7px;min-height:34px;font-size:11px;">Zrób za mnie szybką korektę</button>
+        </div>
+
         <div id="nodeInspector">
           <div class="card">
-            <div class="card-title">Wybierz obiekt na mapie</div>
-            <p style="font-size:12px;color:var(--muted);line-height:1.4;">
-              Dotknij lub kliknij dowolną elektrownię, magazyn energii, punkt inwestycyjny <b>[+]</b> albo połączenie transgraniczne na mapie Polski.
+            <div class="card-title">Kliknij dowolny punkt na mapie</div>
+            <p style="font-size:12px;color:var(--muted);line-height:1.45;">
+              • <b>Kółko z elektrownią:</b> suwakiem ustawisz, jak mocno ma pracować.<br>
+              • <b>Zielone kółko magazynu:</b> możesz oddawać prąd do sieci albo go ładować.<br>
+              • <b>Niebieskie pudełko na granicy (PL ↔ SE/DE/CZ/SK/LT/UA):</b> sprzedaż lub zakup prądu z zagranicą.<br>
+              • <b>Punkt [+]:</b> miejsce na budowę nowej elektrowni lub magazynu.
             </p>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title">⚡ Szybkie akcje dyspozytorskie</div>
+          <div class="card-title">⚡ Szybkie przyciski ratunkowe</div>
           <div class="btn-grid">
-            <button class="btn" id="actGasOn">🔥 Odpal rezerwy gazowe</button>
-            <button class="btn" id="actRepairAll">🔧 Usuń wszystkie awarie</button>
+            <button class="btn" id="actGasOn">🔥 Więcej gazu (szczyt)</button>
+            <button class="btn" id="actRepairAll">🔧 Napraw awarie</button>
             <button class="btn" id="actChargeAll">🔋 Ładuj magazyny</button>
-            <button class="btn" id="actDischargeAll">⚡ Rozładuj magazyny</button>
+            <button class="btn" id="actDischargeAll">⚡ Oddaj z magazynów</button>
           </div>
         </div>
       </div>
@@ -323,52 +384,55 @@
       <div class="tab-content" id="tabReserve">
         <div class="card">
           <div class="card-title">
-            <span>Regulacja wtórna aFRR (ARCM / PICASSO)</span>
-            <span class="mono" id="afrrStatusBadge" style="color:var(--green)">AKTYWNA</span>
+            <span>Automatyczne wyrównywanie (aFRR)</span>
+            <span class="mono" id="afrrStatusBadge" style="color:var(--green)">WŁĄCZONE</span>
           </div>
-          <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">
-            Automatycznie doregulowuje generację w czasie rzeczywistym, zerując odchylenie obszaru regulacyjnego ACE (KSE) oraz obsługując wymianę PICASSO.
-          </p>
-          <div class="row">
-            <span>Zakontraktowane pasmo aFRR:</span>
+          <div class="plain-box">
+            <b>Po ludzku:</b> Automat sam pilnuje drobnych wahań, żeby częstotliwość trzymała się blisko 50.00 Hz. Im większe pasmo ustawisz, tym łatwiej system znosi nagłe skoki, ale wymaga to elastycznych jednostek.
+          </div>
+          <div class="row" style="margin-top:8px;">
+            <span>Zapas automatyczny:</span>
             <span class="mono" id="afrrBandVal">±450 MW</span>
           </div>
           <input type="range" id="afrrBandSlider" min="100" max="1500" step="50" value="450">
-          <button class="btn btn-primary" id="toggleAfrrBtn">Przełącz tryb ARCM / aFRR</button>
+          <button class="btn btn-primary" id="toggleAfrrBtn">Włącz / wyłącz automatyczną korektę</button>
         </div>
 
         <div class="card">
           <div class="card-title">
-            <span>Rezerwa trójna mFRR (MARI / mFRRda)</span>
+            <span>Awaryjny zastrzyk mocy (mFRR)</span>
             <span class="mono" id="mfrrVal">0 MW</span>
           </div>
-          <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">
-            Ręczna aktywacja rezerw (rampa dojścia 15 min) w przypadku głębokiego deficytu mocy lub wezwań z platformy MARI.
-          </p>
-          <div class="btn-grid">
-            <button class="btn btn-green" id="mfrrUpBtn">+300 MW (Góra)</button>
-            <button class="btn btn-amber" id="mfrrDownBtn">-300 MW (Dół)</button>
+          <div class="plain-box">
+            <b>Po ludzku:</b> Gdy brakuje prądu i liczy się czas, kliknij <b>+300 MW</b>, żeby dorzucić dodatkową moc z rezerwy. Gdy prądu jest za dużo, możesz ją zdjąć.
           </div>
-          <button class="btn" id="mfrrZeroBtn">Wyzeruj aktywację mFRR</button>
+          <div class="btn-grid" style="margin-top:6px;">
+            <button class="btn btn-green" id="mfrrUpBtn">+300 MW (Dodaj)</button>
+            <button class="btn btn-amber" id="mfrrDownBtn">-300 MW (Zdejmij)</button>
+          </div>
+          <button class="btn" id="mfrrZeroBtn">Wyzeruj rezerwę ręczną</button>
         </div>
 
         <div class="card">
-          <div class="card-title">Środki zaradcze KSE</div>
-          <button class="btn btn-amber" id="dsrBtn">📢 Przywołanie DSR (Redukcja odbiorców: +500 MW)</button>
-          <button class="btn btn-red" id="curtailBtn">⚠️ Stopnie zasilania / Ograniczenia (+900 MW)</button>
+          <div class="card-title">Gdy brakuje mocy w kraju</div>
+          <div class="plain-box" style="margin-bottom:6px;">
+            <b>Po ludzku:</b> Jeśli w szczycie brakuje prądu, możesz poprosić duże zakłady o chwilowe zmniejszenie poboru (DSR) albo wprowadzić ograniczenia (psuje to opinię u sąsiadów).
+          </div>
+          <button class="btn btn-amber" id="dsrBtn">📢 Poproś zakłady o oszczędzanie (-500 MW)</button>
+          <button class="btn btn-red" id="curtailBtn">⚠️ Wprowadź ograniczenia prądu (-900 MW)</button>
         </div>
       </div>
 
       <!-- TAB 3: BUILD / INVESTMENTS -->
       <div class="tab-content" id="tabBuild">
         <div class="card">
-          <div class="card-title">Inwestycje w nowe moce wytwórcze</div>
-          <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">
-            Wybierz lokalizację lub kliknij wolny węzeł <b>[+]</b> na mapie, aby wybudować nowy blok.
+          <div class="card-title">Budowa nowych elektrowni i magazynów</div>
+          <p style="font-size:11px;color:var(--muted);line-height:1.4;margin-bottom:6px;">
+            Kliknij na mapie dowolny punkt <b>[+]</b>, a potem wybierz, co chcesz w nim postawić. Nowe obiekty pomagają utrzymać stabilną sieć i zarabiać.
           </p>
           <div class="row">
-            <span>Wybrany slot:</span>
-            <span class="mono" id="selectedSlotLabel" style="color:var(--accent)">Brak (wybierz + na mapie)</span>
+            <span>Wybrane miejsce:</span>
+            <span class="mono" id="selectedSlotLabel" style="color:var(--accent)">Pierwsze wolne miejsce</span>
           </div>
         </div>
 
@@ -379,12 +443,12 @@
       <div class="tab-content" id="tabEntso">
         <div class="card">
           <div class="card-title">
-            <span>Współpraca ENTSO-E</span>
-            <span class="mono" id="repDisplay" style="color:var(--green)">Reputacja: 75%</span>
+            <span>Wymiana prądu z Europą</span>
+            <span class="mono" id="repDisplay" style="color:var(--green)">Zaufanie: 75%</span>
           </div>
-          <p style="font-size:11px;color:var(--muted);">
-            Zarządzaj wymianą na interkonektorach oraz odpowiadaj na wezwania awaryjne sąsiednich operatorów (eksport mocy, wsparcie aFRR PICASSO i mFRR MARI).
-          </p>
+          <div class="plain-box">
+            <b>Po ludzku:</b> Polska jest połączona kablami z sąsiadami. Gdy brakuje nam prądu — możemy go <b>importować</b>. Gdy mamy nadwyżkę — możemy go <b>eksportować</b> i zarabiać lub pomagać innym w kryzysie.
+          </div>
         </div>
 
         <div id="entsoRequests"></div>
@@ -394,16 +458,16 @@
       <!-- TAB 5: 24H CHART & LOGS -->
       <div class="tab-content" id="tabLog">
         <div class="card">
-          <div class="card-title">Bilans mocy KSE (MW)</div>
-          <div class="row"><span>Zapotrzebowanie odbiorców:</span><span class="mono" id="statDemand">18 400 MW</span></div>
-          <div class="row"><span>Generacja krajowa:</span><span class="mono" id="statGen">18 400 MW</span></div>
-          <div class="row"><span>Saldo wymiany zagranicznej:</span><span class="mono" id="statExport">0 MW</span></div>
-          <div class="row"><span>Udział OZE w generacji:</span><span class="mono" id="statResShare">24%</span></div>
-          <div class="row"><span>Koszt paliw i ETS / h:</span><span class="mono" id="statCost">1.2 mln zł/h</span></div>
+          <div class="card-title">Co się teraz dzieje w sieci</div>
+          <div class="row"><span>Zużycie prądu w kraju:</span><span class="mono" id="statDemand">18 400 MW</span></div>
+          <div class="row"><span>Produkcja w elektrowniach:</span><span class="mono" id="statGen">18 400 MW</span></div>
+          <div class="row"><span>Wymiana z zagranicą:</span><span class="mono" id="statExport">0 MW</span></div>
+          <div class="row"><span>Prąd z wiatru i słońca:</span><span class="mono" id="statResShare">24%</span></div>
+          <div class="row"><span>Koszt paliwa i opłat / h:</span><span class="mono" id="statCost">1.2 mln zł/h</span></div>
         </div>
 
         <div class="card">
-          <div class="card-title">Dziennik zdarzeń dyspozytorskich</div>
+          <div class="card-title">Dziennik zdarzeń</div>
           <div class="log-list" id="logList"></div>
         </div>
       </div>
@@ -416,30 +480,30 @@
   <div class="modal">
     <h2>⚡ KSE: Dyspozytornia Mocy</h2>
     <p>
-      Wciel się w rolę dyspozytora Krajowego Systemu Elektroenergetycznego oraz stratega transformacji energetycznej. Utrzymuj <b>50.00 Hz</b>, reaguj na awarie i pogodę, wspieraj sąsiadów w ramach <b>ENTSO-E (aFRR/mFRR)</b> i rozbudowuj polskie elektrownie.
+      Prosty symulator zarządzania polską siecią energetyczną. Nie musisz być energetykiem, żeby zagrać — pilnuj, aby częstotliwość była blisko <b>50.00 Hz</b>, reaguj na awarie i rozbudowuj elektrownie.
     </p>
 
     <div class="mode-card" onclick="startGame('standard')">
-      <h3>🎛️ Tryb Dyspozytora (Standard)</h3>
-      <span>Zbalansowana rozgrywka: bieżące bilansowanie sieci, awarie bloków, wezwania PICASSO/MARI oraz stopniowa budowa nowych mocy.</span>
+      <h3>🎛️ Tryb Dyspozytora (Na start)</h3>
+      <span>Najlepszy wybór na początek: spokojne tempo, podpowiedzi asystenta, awarie do opanowania i budowa nowych mocy.</span>
     </div>
 
     <div class="mode-card" onclick="startGame('sandbox')">
-      <h3>🏗️ Tryb Piaskownicy / Inwestora</h3>
-      <span>Wysoki budżet startowy (1800 mln zł), rzadsze awarie — idealny do spokojnej rozbudowy miksu (węgiel, gaz, OZE, magazyny, atom).</span>
+      <h3>🏗️ Tryb Spokojnego Inwestora</h3>
+      <span>Dużo pieniędzy na start (1800 mln zł) i mało awarii — świetny do testowania wiatraków, fotowoltaiki, magazynów i atomu.</span>
     </div>
 
     <div class="mode-card" onclick="startGame('winter')">
-      <h3>❄️ Tryb Kryzysowy (Zima)</h3>
-      <span>Silne mrozy, wysoki szczyt wieczorny i częste prośby o pomoc awaryjną z zagranicy.</span>
+      <h3>❄️ Tryb Trudnej Zimy</h3>
+      <span>Większe zużycie prądu przez mróz i częstsze prośby o pomoc od sąsiadów z Europy.</span>
     </div>
 
     <div id="resumeSaveWrap" style="display:none;margin-top:8px;">
-      <button class="btn btn-primary" onclick="loadSavedGame()">📂 Wczytaj ostatni zapis z przeglądarki</button>
+      <button class="btn btn-primary" onclick="loadSavedGame()">📂 Wczytaj zapisaną grę</button>
     </div>
 
     <div class="disclaimer-box">
-      <b>Informacja prawna:</b> Niniejsza aplikacja jest fikcyjną grą symulacyjno-edukacyjną stworzoną wyłącznie w celach rozrywkowych. Wszelkie nazwy obiektów, dane telemetryczne, profile zapotrzebowania oraz zdarzenia są uproszczone i fikcyjne — projekt nie jest powiązany z żadnym rzeczywistym operatorem systemu przesyłowego ani spółką energetyczną.
+      <b>Informacja prawna i autorstwo:</b> © 2026 lewwraff-ctrl — wszelkie prawa zastrzeżone. Niniejsza aplikacja jest fikcyjną grą symulacyjno-edukacyjną stworzoną wyłącznie w celach rozrywkowych. Wszelkie nazwy obiektów, dane telemetryczne, profile zapotrzebowania oraz zdarzenia są uproszczone i fikcyjne — projekt nie jest powiązany z żadnym rzeczywistym operatorem systemu przesyłowego ani spółką energetyczną.
     </div>
   </div>
 </div>
@@ -447,20 +511,18 @@
 <!-- INFO MODAL -->
 <div class="modal-backdrop" id="infoModal" style="display:none;">
   <div class="modal">
-    <h2>ℹ️ Instrukcja i Nota Prawna</h2>
+    <h2>ℹ️ Szybka instrukcja i Nota Prawna</h2>
     <p>
-      <b>Sterowanie:</b> Klikaj lub dotykaj obiekty na mapie Polski, aby regulować obciążenie bloków węglowych i gazowych, sterować magazynami ESP/BESS, usuwać awarie lub budować nowe elektrownie w punktach <b>[+]</b>.
-    </p>
-    <p>
-      <b>Regulacja częstotliwości:</b><br>
-      • <b>aFRR (ARCM / PICASSO):</b> automatyczna regulacja wtórna likwidująca bieżące odchylenie ACE.<br>
-      • <b>mFRR (MARI):</b> ręczna rezerwa odbudowy częstotliwości aktywowana przy większych deficytach.
+      <b>Jak grać w 30 sekund:</b><br>
+      1. Patrz na <b>Częstotliwość</b> (cel: ok. <b>50.00 Hz</b>). Jak spada — brakuje prądu, jak rośnie — jest go za dużo.<br>
+      2. Kliknij elektrownię na mapie i przesuń suwak albo kliknij gotowy procent (np. <b>50%</b>, <b>80%</b>, <b>100%</b>).<br>
+      3. Jak pojawi się czerwona <b>Awaria</b> — kliknij blok i kliknij przycisk naprawy. Jak masz wolną gotówkę — kliknij <b>[+]</b> i wybuduj nowy obiekt.
     </p>
     <div class="disclaimer-box">
-      <b>Nota prawna i licencyjna:</b> Gra jest w pełni autorskim, fikcyjnym symulatorem edukacyjno-rozrywkowym. Nie wykorzystuje zastrzeżonych znaków towarowych ani rzeczywistych danych operacyjnych. Postęp gry zapisywany jest lokalnie w pamięci przeglądarki użytkownika (localStorage).
+      <b>Nota prawna i własność intelektualna:</b> © 2026 lewwraff-ctrl — wszelkie prawa zastrzeżone. Gra jest w pełni autorskim, fikcyjnym symulatorem edukacyjno-rozrywkowym. Kopiowanie, rozpowszechnianie lub modyfikowanie kodu i układu projektu bez zgody autora jest zabronione. Postęp gry zapisywany jest lokalnie w pamięci przeglądarki użytkownika (localStorage).
     </div>
     <div class="btn-grid" style="margin-top:12px;">
-      <button class="btn btn-primary" onclick="document.getElementById('infoModal').style.display='none'">Zamknij</button>
+      <button class="btn btn-primary" onclick="document.getElementById('infoModal').style.display='none'">Wracam do gry</button>
       <button class="btn btn-red" onclick="resetToMenu()">Menu główne / Nowa gra</button>
     </div>
   </div>
@@ -469,18 +531,18 @@
 <!-- DAILY REPORT MODAL -->
 <div class="modal-backdrop" id="reportModal" style="display:none;">
   <div class="modal">
-    <h2 id="repTitle">📋 Raport Dobowy Dyspozytora</h2>
-    <p id="repSubtitle">Podsumowanie minionej doby pracy KSE.</p>
+    <h2 id="repTitle">📋 Podsumowanie doby</h2>
+    <p id="repSubtitle">Tak minęła Twoja zmiana w dyspozytorni.</p>
     <div class="card" id="repBody"></div>
-    <button class="btn btn-primary" onclick="closeReport()">Kontynuuj kolejną dobę</button>
+    <button class="btn btn-primary" onclick="closeReport()">Jedziemy dalej (następny dzień)</button>
   </div>
 </div>
 
 <script>
 (() => {
-  const SAVE_KEY = 'kse_sim_save_v2';
+  const SAVE_KEY = 'kse_sim_save_v4';
 
-  // --- AUDIO (Web Audio API, no external files) ---
+  // --- AUDIO (Web Audio API) ---
   let audioCtx = null;
   let soundEnabled = true;
   function playTone(freq, dur = 0.06, type = 'sine', vol = 0.04) {
@@ -500,12 +562,31 @@
     } catch (e) {}
   }
 
-  // --- POLAND OUTLINE (normalized 0..1 coordinates) ---
+  // --- POLAND CONTOUR (normalized 0..1) ---
   const PL_BORDER = [
-    [0.16,0.16],[0.26,0.12],[0.38,0.08],[0.45,0.13],[0.54,0.14],[0.68,0.14],[0.79,0.15],
-    [0.84,0.25],[0.86,0.38],[0.83,0.48],[0.88,0.58],[0.89,0.70],[0.82,0.82],[0.73,0.88],
-    [0.62,0.88],[0.52,0.91],[0.44,0.86],[0.38,0.82],[0.31,0.80],[0.24,0.74],[0.19,0.67],
-    [0.16,0.55],[0.15,0.42],[0.14,0.28]
+    [0.145, 0.225], [0.195, 0.195], [0.265, 0.155], [0.340, 0.140], [0.385, 0.172],
+    [0.352, 0.185], [0.395, 0.192], [0.460, 0.188], [0.570, 0.188], [0.685, 0.186],
+    [0.720, 0.165], [0.745, 0.215], [0.765, 0.275], [0.778, 0.345], [0.755, 0.405],
+    [0.768, 0.465], [0.785, 0.525], [0.818, 0.595], [0.805, 0.665], [0.765, 0.725],
+    [0.755, 0.795], [0.695, 0.778], [0.625, 0.785], [0.565, 0.812], [0.515, 0.790],
+    [0.465, 0.760], [0.415, 0.735], [0.365, 0.725], [0.310, 0.680], [0.245, 0.655],
+    [0.222, 0.625], [0.205, 0.545], [0.192, 0.465], [0.175, 0.390], [0.155, 0.315],
+    [0.145, 0.225]
+  ];
+
+  const RIVERS = [
+    [[0.495,0.775],[0.545,0.735],[0.615,0.685],[0.640,0.605],[0.610,0.525],[0.575,0.455],[0.495,0.395],[0.435,0.340],[0.415,0.265],[0.375,0.185]],
+    [[0.445,0.745],[0.390,0.680],[0.340,0.615],[0.275,0.545],[0.215,0.485],[0.192,0.425],[0.165,0.320],[0.155,0.235]]
+  ];
+
+  const NEIGHBORS = [
+    { name: 'NIEMCY', x: 0.08, y: 0.45 },
+    { name: 'CZECHY', x: 0.34, y: 0.82 },
+    { name: 'SŁOWACJA', x: 0.60, y: 0.86 },
+    { name: 'UKRAINA', x: 0.88, y: 0.68 },
+    { name: 'BIAŁORUŚ', x: 0.87, y: 0.38 },
+    { name: 'LITWA', x: 0.82, y: 0.14 },
+    { name: 'BAŁTYK • SZWECJA', x: 0.26, y: 0.07 }
   ];
 
   const TRANSMISSION_LINES = [
@@ -513,45 +594,44 @@
     ['bydgoszcz','poznan'],['poznan','patnow'],['patnow','belchatow'],['belchatow','warszawa'],
     ['warszawa','bialystok'],['warszawa','kozienice'],['kozienice','polaniec'],['belchatow','opole'],
     ['opole','turow'],['opole','jaworzno'],['jaworzno','polaniec'],['jaworzno','zarnowiec_esp'],
-    ['gdansk','zarnowiec_esp'],['poznan','zielona_gora'],['zielona_gora','turow']
+    ['gdansk','zarnowiec_esp'],['poznan','zielona_gora'],['zielona_gora','turow'],['dolna_odra','zielona_gora']
   ];
 
   const BUILD_TYPES = [
     {
-      id: 'coal', name: 'Blok Węglowy (Nadkrytyczny)', icon: '🏭',
+      id: 'coal', name: 'Elektrownia Węglowa', icon: '🏭',
       cap: 900, cost: 280, fuelCost: 34, co2: 0.78, afrrCap: 120,
-      desc: 'Stabilna podstawa systemu (900 MW). Niski koszt budowy, wyższa opłata CO2, możliwość modernizacji ARCM.'
+      desc: 'Daje dużo stabilnego prądu przez całą dobę, ale ma wyższe koszty paliwa i opłat emisji.'
     },
     {
-      id: 'gas', name: 'Blok Gazowo-Parowy (CCGT)', icon: '🔥',
+      id: 'gas', name: 'Elektrownia Gazowa', icon: '🔥',
       cap: 650, cost: 240, fuelCost: 42, co2: 0.34, afrrCap: 260,
-      desc: 'Wysoka elastyczność (650 MW), szybki rozruch i duże pasmo regulacji aFRR / mFRR.'
+      desc: 'Szybko reaguje na zmiany zapotrzebowania — świetna na szczyty i nagłe braki mocy.'
     },
     {
-      id: 'wind', name: 'Farma Wiatrowa (Ląd / Bałtyk)', icon: '🌬️',
+      id: 'wind', name: 'Farma Wiatrowa', icon: '🌬️',
       cap: 550, cost: 210, fuelCost: 0, co2: 0, afrrCap: 40,
-      desc: 'Zerowy koszt paliwa i emisji (550 MW). Generacja zależna od siły wiatru.'
+      desc: 'Tani prąd bez spalin, gdy wieje wiatr. Przy słabym wietrze daje mniej mocy.'
     },
     {
-      id: 'solar', name: 'Farma Fotowoltaiczna (PV)', icon: '☀️',
+      id: 'solar', name: 'Farma Słoneczna (PV)', icon: '☀️',
       cap: 500, cost: 160, fuelCost: 0, co2: 0, afrrCap: 30,
-      desc: 'Tania generacja w godzinach dziennych (500 MW), wspiera szczyt południowy.'
+      desc: 'Najmocniej działa w ciągu dnia, gdy świeci słońce. W nocy nie produkuje.'
     },
     {
-      id: 'bess', name: 'Wielkoskalowy Magazyn BESS', icon: '🔋',
+      id: 'bess', name: 'Duży Magazyn Energii', icon: '🔋',
       cap: 400, cost: 190, fuelCost: 0, co2: 0, afrrCap: 350,
-      desc: 'Błyskawiczna reakcja (400 MW / 1600 MWh), idealny do aFRR (PICASSO) i spłaszczania szczytów.'
+      desc: 'Ładuje się, gdy prądu jest za dużo, i oddaje prąd, gdy zaczyna go brakować.'
     },
     {
-      id: 'nuclear', name: 'Blok Jądrowy (PWR)', icon: '⚛️',
+      id: 'nuclear', name: 'Elektrownia Jądrowa', icon: '⚛️',
       cap: 1400, cost: 780, fuelCost: 14, co2: 0, afrrCap: 100,
-      desc: 'Potężna, zeroemisyjna podstawa systemu (1400 MW) pracująca w podstawie przez całą dobę.'
+      desc: 'Ogromna, stabilna moc bez emisji. Droga w budowie, ale bardzo opłacalna na dłuższą metę.'
     }
   ];
 
-  // --- GAME STATE ---
   let state = null;
-  let selectedEntity = null; // { kind: 'plant'|'slot'|'link', id }
+  let selectedEntity = null;
   let activeTab = 'tabNode';
   let paused = false;
   let speed = 1;
@@ -562,7 +642,7 @@
     return {
       mode,
       day: 1,
-      minute: 360, // 06:00
+      minute: 360,
       budget: startBudget,
       reputation: 75,
       freq: 50.00,
@@ -587,39 +667,40 @@
         dayRevenue: 0
       },
       plants: [
-        { id: 'belchatow', name: 'ELW Bełchatów', type: 'coal', x: 0.50, y: 0.62, maxCap: 3600, targetPct: 82, currentMw: 2950, online: true, fault: false, arcm: true },
-        { id: 'kozienice', name: 'ELW Kozienice', type: 'coal', x: 0.65, y: 0.56, maxCap: 2600, targetPct: 78, currentMw: 2020, online: true, fault: false, arcm: true },
-        { id: 'jaworzno', name: 'ELW Południe', type: 'coal', x: 0.53, y: 0.77, maxCap: 2100, targetPct: 75, currentMw: 1575, online: true, fault: false, arcm: false },
-        { id: 'opole', name: 'ELW Opole', type: 'coal', x: 0.42, y: 0.72, maxCap: 1800, targetPct: 80, currentMw: 1440, online: true, fault: false, arcm: true },
-        { id: 'turow', name: 'ELW Turów', type: 'coal', x: 0.23, y: 0.68, maxCap: 1200, targetPct: 75, currentMw: 900, online: true, fault: false, arcm: false },
-        { id: 'polaniec', name: 'ELW Połaniec', type: 'coal', x: 0.67, y: 0.74, maxCap: 1400, targetPct: 72, currentMw: 1000, online: true, fault: false, arcm: false },
-        { id: 'patnow', name: 'ELG Pątnów-Konin', type: 'gas', x: 0.44, y: 0.47, maxCap: 1100, targetPct: 55, currentMw: 605, online: true, fault: false, arcm: true },
-        { id: 'dolna_odra', name: 'ELG Dolna Odra', type: 'gas', x: 0.18, y: 0.30, maxCap: 1350, targetPct: 50, currentMw: 675, online: true, fault: false, arcm: true },
-        { id: 'warszawa', name: 'EC Siekierki / Żerań', type: 'gas', x: 0.63, y: 0.45, maxCap: 950, targetPct: 60, currentMw: 570, online: true, fault: false, arcm: true },
-        { id: 'zielona_gora', name: 'EC Zielona Góra (BGP)', type: 'gas', x: 0.24, y: 0.51, maxCap: 450, targetPct: 70, currentMw: 315, online: true, fault: false, arcm: true },
-        { id: 'gdansk', name: 'Farma Wiatrowa Północ', type: 'wind', x: 0.44, y: 0.17, maxCap: 2200, targetPct: 100, currentMw: 1270, online: true, fault: false, arcm: false },
-        { id: 'bydgoszcz', name: 'Klaster OZE Kujawy', type: 'wind', x: 0.43, y: 0.33, maxCap: 1600, targetPct: 100, currentMw: 920, online: true, fault: false, arcm: false },
-        { id: 'poznan', name: 'Farma PV Wielkopolska', type: 'solar', x: 0.33, y: 0.45, maxCap: 1900, targetPct: 100, currentMw: 380, online: true, fault: false, arcm: false },
-        { id: 'bialystok', name: 'Farma PV Podlasie', type: 'solar', x: 0.80, y: 0.35, maxCap: 1200, targetPct: 100, currentMw: 240, online: true, fault: false, arcm: false },
-        { id: 'zarnowiec_esp', name: 'ESP Żarnowiec / Porąbka', type: 'bess', x: 0.37, y: 0.13, maxCap: 1200, storedMwh: 4800, maxMwh: 7200, mode: 'idle', currentMw: 0, online: true, fault: false, arcm: true }
+        { id: 'belchatow', name: 'ELW Bełchatów', short: 'Bełchatów', type: 'coal', x: 0.48, y: 0.56, maxCap: 3600, targetPct: 82, currentMw: 2950, online: true, fault: false, arcm: true },
+        { id: 'kozienice', name: 'ELW Kozienice', short: 'Kozienice', type: 'coal', x: 0.62, y: 0.52, maxCap: 2600, targetPct: 78, currentMw: 2020, online: true, fault: false, arcm: true },
+        { id: 'jaworzno', name: 'ELW Jaworzno', short: 'Jaworzno', type: 'coal', x: 0.49, y: 0.71, maxCap: 2100, targetPct: 75, currentMw: 1575, online: true, fault: false, arcm: false },
+        { id: 'opole', name: 'ELW Opole', short: 'Opole', type: 'coal', x: 0.39, y: 0.65, maxCap: 1800, targetPct: 80, currentMw: 1440, online: true, fault: false, arcm: true },
+        { id: 'turow', name: 'ELW Turów', short: 'Turów', type: 'coal', x: 0.24, y: 0.63, maxCap: 1200, targetPct: 75, currentMw: 900, online: true, fault: false, arcm: false },
+        { id: 'polaniec', name: 'ELW Połaniec', short: 'Połaniec', type: 'coal', x: 0.62, y: 0.68, maxCap: 1400, targetPct: 72, currentMw: 1000, online: true, fault: false, arcm: false },
+        { id: 'patnow', name: 'Gaz Pątnów-Konin', short: 'Konin', type: 'gas', x: 0.43, y: 0.44, maxCap: 1100, targetPct: 55, currentMw: 605, online: true, fault: false, arcm: true },
+        { id: 'dolna_odra', name: 'Gaz Dolna Odra', short: 'Dolna Odra', type: 'gas', x: 0.18, y: 0.30, maxCap: 1350, targetPct: 50, currentMw: 675, online: true, fault: false, arcm: true },
+        { id: 'warszawa', name: 'EC Warszawa', short: 'Warszawa', type: 'gas', x: 0.59, y: 0.43, maxCap: 950, targetPct: 60, currentMw: 570, online: true, fault: false, arcm: true },
+        { id: 'zielona_gora', name: 'EC Zielona Góra', short: 'Zielona Góra', type: 'gas', x: 0.23, y: 0.48, maxCap: 450, targetPct: 70, currentMw: 315, online: true, fault: false, arcm: true },
+        { id: 'gdansk', name: 'Wiatr Pomorze', short: 'Słupsk/Gdańsk', type: 'wind', x: 0.37, y: 0.22, maxCap: 2200, targetPct: 100, currentMw: 1270, online: true, fault: false, arcm: false },
+        { id: 'bydgoszcz', name: 'Wiatr Kujawy', short: 'Bydgoszcz', type: 'wind', x: 0.41, y: 0.33, maxCap: 1600, targetPct: 100, currentMw: 920, online: true, fault: false, arcm: false },
+        { id: 'poznan', name: 'Słońce Wielkopolska', short: 'Poznań', type: 'solar', x: 0.32, y: 0.42, maxCap: 1900, targetPct: 100, currentMw: 380, online: true, fault: false, arcm: false },
+        { id: 'bialystok', name: 'Słońce Podlasie', short: 'Białystok', type: 'solar', x: 0.72, y: 0.33, maxCap: 1200, targetPct: 100, currentMw: 240, online: true, fault: false, arcm: false },
+        { id: 'zarnowiec_esp', name: 'Magazyn Żarnowiec', short: 'Magazyn Płn.', type: 'bess', x: 0.33, y: 0.16, maxCap: 1200, storedMwh: 4800, maxMwh: 7200, mode: 'idle', currentMw: 0, online: true, fault: false, arcm: true }
       ],
       slots: [
-        { id: 'slot_baltic', name: 'Węzeł Bałtyk (Choczewo)', x: 0.34, y: 0.10, built: false },
-        { id: 'slot_mazury', name: 'Węzeł Warmia-Mazury', x: 0.64, y: 0.22, built: false },
-        { id: 'slot_lublin', name: 'Węzeł Lubelszczyzna', x: 0.81, y: 0.62, built: false },
-        { id: 'slot_podkarpacie', name: 'Węzeł Podkarpacie', x: 0.74, y: 0.83, built: false },
-        { id: 'slot_pomorze', name: 'Węzeł Pomorze Środkowe', x: 0.27, y: 0.19, built: false }
+        { id: 'slot_baltic', name: 'Choczewo (Bałtyk)', x: 0.29, y: 0.17, built: false },
+        { id: 'slot_mazury', name: 'Olsztyn / Mazury', x: 0.56, y: 0.24, built: false },
+        { id: 'slot_lublin', name: 'Lublin / Chełm', x: 0.74, y: 0.56, built: false },
+        { id: 'slot_podkarpacie', name: 'Rzeszów / Krosno', x: 0.69, y: 0.74, built: false },
+        { id: 'slot_koszalin', name: 'Koszalin', x: 0.23, y: 0.21, built: false }
       ],
       links: [
-        { id: 'se', name: 'Połączenie Północne (SE)', x: 0.39, y: 0.06, cap: 600, flowMw: 0 }, // + eksport z PL, - import do PL
-        { id: 'lt', name: 'Połączenie Płn-Wsch (LT)', x: 0.86, y: 0.17, cap: 500, flowMw: 0 },
-        { id: 'de', name: 'Połączenie Zachodnie (DE)', x: 0.13, y: 0.43, cap: 1500, flowMw: 0 },
-        { id: 'cz', name: 'Połączenie Płd-Zach (CZ)', x: 0.33, y: 0.84, cap: 1000, flowMw: 0 },
-        { id: 'sk', name: 'Połączenie Południowe (SK)', x: 0.61, y: 0.92, cap: 900, flowMw: 0 }
+        { id: 'se', code: 'PL ↔ SE', name: 'Kabel ze Szwecją (SwePol Link)', x: 0.28, y: 0.09, fromPlant: 'gdansk', cap: 600, flowMw: 0 },
+        { id: 'lt', code: 'PL ↔ LT', name: 'Łącze z Litwą (LitPol Link)', x: 0.79, y: 0.17, fromPlant: 'bialystok', cap: 500, flowMw: 0 },
+        { id: 'de', code: 'PL ↔ DE', name: 'Łącza z Niemcami', x: 0.10, y: 0.38, fromPlant: 'dolna_odra', cap: 1500, flowMw: 0 },
+        { id: 'cz', code: 'PL ↔ CZ', name: 'Łącza z Czechami', x: 0.35, y: 0.78, fromPlant: 'opole', cap: 1000, flowMw: 0 },
+        { id: 'sk', code: 'PL ↔ SK', name: 'Łącze ze Słowacją', x: 0.63, y: 0.83, fromPlant: 'polaniec', cap: 900, flowMw: 0 },
+        { id: 'ua', code: 'PL ↔ UA', name: 'Łącze z Ukrainą', x: 0.85, y: 0.64, fromPlant: 'polaniec', cap: 600, flowMw: 0 }
       ],
       entsoRequests: [],
       logs: [
-        { text: '06:00 — Przejęcie zmiany dyspozytorskiej KSE. System stabilny (50.00 Hz).', cls: 'good' }
+        { text: '06:00 — Zaczynasz zmianę! Pilnuj, aby częstotliwość trzymała się okolic 50.00 Hz.', cls: 'good' }
       ]
     };
   }
@@ -632,7 +713,6 @@
     if (activeTab === 'tabLog') renderLogTab();
   }
 
-  // --- START / SAVE / LOAD ---
   window.startGame = function(mode) {
     state = createInitialState(mode);
     document.getElementById('startModal').style.display = 'none';
@@ -648,7 +728,7 @@
       if (!raw) return;
       state = JSON.parse(raw);
       document.getElementById('startModal').style.display = 'none';
-      addLog('Wczytano zapisany stan dyspozytorni.', 'good');
+      addLog('Wczytano zapisaną grę.', 'good');
       renderAll();
     } catch (e) {}
   };
@@ -670,7 +750,7 @@
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify(state));
       if (!silent) {
-        addLog('Zapisano postęp w pamięci przeglądarki.', 'good');
+        addLog('Zapisano grę w przeglądarce.', 'good');
         playTone(660, 0.08);
       }
     } catch (e) {}
@@ -681,11 +761,10 @@
     document.getElementById('resumeSaveWrap').style.display = raw ? 'block' : 'none';
   }
 
-  // --- TUTORIAL ---
   const TUT_STEPS = [
-    'Krok 1/3: Pilnuj częstotliwości 50.00 Hz. Klikaj elektrownie na mapie, aby regulować ich moc lub usuwać awarie.',
-    'Krok 2/3: W zakładce [🏗️ Budowa] kliknij wolny punkt [+] na mapie, by stawiać nowe bloki węglowe, gazowe, OZE, BESS lub atom.',
-    'Krok 3/3: W zakładce [🌐 ENTSO-E] wspieraj sąsiednie systemy mocą oraz regulacją aFRR (PICASSO) i mFRR (MARI)!'
+    'Krok 1/3: Patrz na Częstotliwość (cel: ok. 50.00 Hz). Kliknij dowolną elektrownię na mapie, żeby zmienić jej moc.',
+    'Krok 2/3: Przerywane linie na granicach to połączenia z sąsiadami (SE, LT, DE, CZ, SK, UA). Kliknij je, by kupić lub sprzedać prąd.',
+    'Krok 3/3: Masz gotówkę? Kliknij punkt [+] na mapie i wejdź w „Budowa”, żeby postawić nową elektrownię lub magazyn.'
   ];
   function updateTutorial() {
     const b = document.getElementById('tutBanner');
@@ -699,10 +778,8 @@
   document.getElementById('tutNextBtn').onclick = () => { tutStep++; updateTutorial(); playTone(500, 0.05); };
   document.getElementById('tutSkipBtn').onclick = () => { tutStep = 0; updateTutorial(); };
 
-  // --- DEMAND CURVE ---
   function getDemandMw() {
     const h = (state.minute % 1440) / 60;
-    // Realistic Polish daily demand profile (GW -> MW)
     let base = 17500;
     if (h < 5) base = 15200 + h * 150;
     else if (h < 11) base = 15950 + (h - 5) * 680;
@@ -716,20 +793,77 @@
     return Math.round(base);
   }
 
-  // --- SIMULATION TICK (1 tick = 10 in-game minutes) ---
+  function updateAdvisor() {
+    if (!state) return;
+    const msgEl = document.getElementById('advisorMsg');
+    const badgeEl = document.getElementById('advisorBadge');
+    const btnEl = document.getElementById('advisorActionBtn');
+
+    const faulted = state.plants.find(p => p.fault);
+    if (faulted) {
+      badgeEl.textContent = 'AWARIA';
+      badgeEl.style.color = 'var(--red)';
+      msgEl.textContent = `Wyłączyła się elektrownia ${faulted.name}. Bez niej trudniej utrzymać równowagę w sieci.`;
+      btnEl.textContent = 'Napraw awarię (35 mln zł)';
+      btnEl.onclick = () => {
+        if (state.budget >= 35) {
+          state.budget = +(state.budget - 35).toFixed(1);
+          faulted.fault = false;
+          addLog(`Naprawiono blok: ${faulted.name}.`, 'good');
+          playTone(660, 0.08);
+          updateAdvisor();
+          drawMap();
+        }
+      };
+      return;
+    }
+
+    if (state.freq < 49.90) {
+      badgeEl.textContent = 'ZA MAŁO PRĄDU';
+      badgeEl.style.color = 'var(--amber)';
+      msgEl.textContent = `Częstotliwość spadła do ${state.freq.toFixed(2)} Hz — w sieci brakuje mocy. Dorzuć gazu albo oddaj prąd z magazynów.`;
+      btnEl.textContent = 'Dorzuć mocy z gazu i magazynów';
+      btnEl.onclick = () => {
+        state.plants.filter(p => p.type === 'gas' && !p.fault).forEach(p => { p.online = true; p.targetPct = Math.min(100, p.targetPct + 20); });
+        state.plants.filter(p => p.type === 'bess' && !p.fault && p.storedMwh > 200).forEach(b => b.mode = 'discharge');
+        addLog('Asystent zwiększył moc bloków gazowych i włączył oddawanie z magazynów.', 'good');
+        playTone(620, 0.08);
+      };
+      return;
+    }
+
+    if (state.freq > 50.10) {
+      badgeEl.textContent = 'ZA DUŻO PRĄDU';
+      badgeEl.style.color = 'var(--amber)';
+      msgEl.textContent = `Częstotliwość wzrosła do ${state.freq.toFixed(2)} Hz — wyprodukowano za dużo prądu. Przykręć bloki lub naładuj magazyny.`;
+      btnEl.textContent = 'Naładuj magazyny i lekko zmniejsz moc';
+      btnEl.onclick = () => {
+        state.plants.filter(p => p.type === 'bess' && !p.fault && p.storedMwh < p.maxMwh - 200).forEach(b => b.mode = 'charge');
+        state.plants.filter(p => (p.type === 'coal' || p.type === 'gas') && !p.fault).forEach(p => { p.targetPct = Math.max(25, p.targetPct - 10); });
+        addLog('Asystent skierował nadwyżkę prądu do ładowania magazynów.', 'good');
+        playTone(540, 0.08);
+      };
+      return;
+    }
+
+    badgeEl.textContent = 'STABILNIE';
+    badgeEl.style.color = 'var(--green)';
+    msgEl.textContent = `Wszystko gra — częstotliwość trzyma się blisko 50.00 Hz. Możesz spokojnie patrzeć, jak zmienia się zużycie w ciągu dnia, albo rozbudować sieć.`;
+    btnEl.textContent = 'Przejdź do budowy nowych elektrowni';
+    btnEl.onclick = () => switchTab('tabBuild');
+  }
+
   function simStep() {
     if (!state || paused) return;
 
     state.minute += 5;
     const h = (state.minute % 1440) / 60;
 
-    // Daily report trigger
     if (state.minute >= state.day * 1440) {
       showDailyReport();
       state.day++;
     }
 
-    // Weather evolution
     state.weather.solarFactor = Math.max(0, Math.sin(((h - 5.5) / 13.5) * Math.PI));
     if (Math.random() < 0.08) {
       state.weather.windFactor = Math.max(0.08, Math.min(0.95, state.weather.windFactor + (Math.random() - 0.5) * 0.14));
@@ -737,10 +871,9 @@
     }
     if (Math.random() < 0.015) {
       state.weather.frost = !state.weather.frost;
-      addLog(state.weather.frost ? 'Nadeszła fala mrozów — wzrost zapotrzebowania!' : 'Ocieplenie — spadek zapotrzebowania szczytowego.', state.weather.frost ? 'warn' : 'good');
+      addLog(state.weather.frost ? 'Zrobiło się zimniej — ludzie zużywają więcej prądu!' : 'Ociepliło się — zużycie prądu lekko spadło.', state.weather.frost ? 'warn' : 'good');
     }
 
-    // Random plant fault
     const faultChance = state.mode === 'sandbox' ? 0.004 : (state.mode === 'winter' ? 0.016 : 0.010);
     if (Math.random() < faultChance) {
       const candidates = state.plants.filter(p => !p.fault && p.online && (p.type === 'coal' || p.type === 'gas'));
@@ -748,18 +881,17 @@
         const victim = candidates[Math.floor(Math.random() * candidates.length)];
         victim.fault = true;
         victim.currentMw = 0;
-        addLog(`AWARIA: ${victim.name} wypadła z pracy! Wymagana naprawa.`, 'crit');
+        addLog(`AWARIA: ${victim.name} zatrzymała się! Kliknij ją na mapie, żeby naprawić.`, 'crit');
         playTone(220, 0.22, 'sawtooth', 0.06);
       }
     }
 
-    // Random ENTSO-E cross-border emergency request
     if (state.entsoRequests.length < 2 && Math.random() < 0.035) {
       const link = state.links[Math.floor(Math.random() * state.links.length)];
       const types = [
-        { kind: 'export', title: `Pilny eksport mocy (${link.name})`, mw: 350, reward: 55, desc: 'Deficyt mocy u sąsiada. Ustaw eksport na połączeniu.' },
-        { kind: 'afrr', title: `Wsparcie aFRR / PICASSO (${link.name})`, mw: 250, reward: 65, desc: 'Wymagane aktywne ARCM/aFRR z pasmem min. 350 MW.' },
-        { kind: 'mfrr', title: `Wezwanie mFRR / MARI (${link.name})`, mw: 300, reward: 70, desc: 'Aktywuj rezerwę trójną mFRR (+300 MW) na potrzeby platformy MARI.' }
+        { kind: 'export', title: `Prośba o prąd (${link.code})`, mw: 350, reward: 55, desc: `Sąsiedzi potrzebują wsparcia na ${link.name}. Ustaw eksport min. 350 MW.` },
+        { kind: 'afrr', title: `Wsparcie automatyki (${link.code})`, mw: 250, reward: 65, desc: 'Utrzymaj włączoną automatyczną korektę z zapasem min. 350 MW.' },
+        { kind: 'mfrr', title: `Pomoc rezerwą ręczną (${link.code})`, mw: 300, reward: 70, desc: 'Włącz rezerwę ręczną (+300 MW) w zakładce „Pomoc / Rezerwy”.' }
       ];
       const pick = types[Math.floor(Math.random() * types.length)];
       state.entsoRequests.push({
@@ -770,13 +902,12 @@
         mw: pick.mw,
         reward: pick.reward,
         desc: pick.desc,
-        ttl: 90 // in-game minutes
+        ttl: 90
       });
-      addLog(`ENTSO-E: ${pick.title}`, 'warn');
+      addLog(`Sąsiedzi: ${pick.title}`, 'warn');
       playTone(780, 0.12, 'triangle', 0.05);
     }
 
-    // Update plants generation
     let totalGen = 0;
     let resGen = 0;
     let hourlyFuelCost = 0;
@@ -818,15 +949,13 @@
       }
     });
 
-    // mFRR ramp (15 min)
     if (state.mfrrActual < state.mfrrTarget) state.mfrrActual = Math.min(state.mfrrTarget, state.mfrrActual + 100);
     else if (state.mfrrActual > state.mfrrTarget) state.mfrrActual = Math.max(state.mfrrTarget, state.mfrrActual - 100);
     totalGen += state.mfrrActual;
 
     const demand = getDemandMw();
-    const netCrossBorder = state.links.reduce((acc, l) => acc + l.flowMw, 0); // + export out of PL
+    const netCrossBorder = state.links.reduce((acc, l) => acc + l.flowMw, 0);
 
-    // Optional Auto-Balance Helper
     if (state.autoBalance) {
       const prelimImb = totalGen - demand - netCrossBorder;
       state.plants.filter(p => p.type === 'bess' && !p.fault).forEach(b => {
@@ -836,10 +965,7 @@
       });
     }
 
-    // Raw ACE before aFRR
     let rawAce = totalGen - demand - netCrossBorder;
-
-    // aFRR / PICASSO automatic correction
     let afrrCorrection = 0;
     if (state.afrrEnabled) {
       afrrCorrection = Math.max(-state.afrrBand, Math.min(state.afrrBand, -rawAce));
@@ -852,12 +978,10 @@
     state.stats.freqErrorSum += Math.abs(50.00 - state.freq);
     state.stats.samples++;
 
-    // Financial tick (5 min = 1/12 h)
     const rev = (demand * 0.00055 + Math.max(0, netCrossBorder) * 0.00075 - hourlyFuelCost) / 12;
     state.budget = +(state.budget + rev).toFixed(1);
     state.stats.dayRevenue += rev;
 
-    // Process ENTSO-E requests
     for (let i = state.entsoRequests.length - 1; i >= 0; i--) {
       const r = state.entsoRequests[i];
       r.ttl -= 5;
@@ -871,19 +995,18 @@
         state.budget = +(state.budget + r.reward).toFixed(1);
         state.reputation = Math.min(100, state.reputation + 4);
         state.stats.entsoHelped++;
-        addLog(`Sukces ENTSO-E: Zrealizowano "${r.title}" (+${r.reward} mln zł)!`, 'good');
+        addLog(`Pomoc zaliczona: "${r.title}" (+${r.reward} mln zł)!`, 'good');
         playTone(880, 0.14);
         state.entsoRequests.splice(i, 1);
       } else if (r.ttl <= 0) {
         state.reputation = Math.max(10, state.reputation - 5);
-        addLog(`Wygasło wezwanie ENTSO-E: ${r.title}`, 'warn');
+        addLog(`Nie zdążono pomóc: ${r.title}`, 'warn');
         state.entsoRequests.splice(i, 1);
       }
     }
 
-    // Blackout / severe frequency deviation check
     if (state.freq < 48.8 || state.freq > 51.2) {
-      addLog(`KRYZYS SYSTEMOWY (${state.freq.toFixed(2)} Hz)! Zadziałała automatyka SCO — koszt odbudowy 150 mln zł.`, 'crit');
+      addLog(`DUŻE ZACHWIANIE SIECI (${state.freq.toFixed(2)} Hz)! Zadziałała automatyka — koszt 150 mln zł.`, 'crit');
       state.budget = Math.max(0, +(state.budget - 150).toFixed(1));
       state.freq = 50.00;
       state.dsrActive = true;
@@ -893,6 +1016,7 @@
     if (state.minute % 60 === 0) saveGame(true);
 
     updateTelemetry(demand, totalGen + afrrCorrection, netCrossBorder, resGen, hourlyFuelCost);
+    updateAdvisor();
     drawMap();
     if (activeTab === 'tabEntso') renderEntsoTab();
     if (activeTab === 'tabLog') renderLogTab();
@@ -908,19 +1032,18 @@
     else if (avgDev > 0.09) grade = 'B';
     else if (avgDev > 0.04) grade = 'A';
 
-    document.getElementById('repTitle').textContent = `📋 Raport Dobowy — Dzień ${state.day}`;
+    document.getElementById('repTitle').textContent = `📋 Podsumowanie — Dzień ${state.day}`;
     document.getElementById('repBody').innerHTML = `
-      <div class="row"><span>Ocena zmiany dyspozytorskiej:</span><strong style="font-size:18px;color:var(--green)">${grade}</strong></div>
+      <div class="row"><span>Ocena zmiany:</span><strong style="font-size:18px;color:var(--green)">${grade}</strong></div>
       <div class="row"><span>Średnie odchylenie od 50.00 Hz:</span><span class="mono">${avgDev} Hz</span></div>
-      <div class="row"><span>Wsparcie sąsiadów ENTSO-E:</span><span class="mono">${state.stats.entsoHelped} akcji</span></div>
+      <div class="row"><span>Pomoc sąsiadom:</span><span class="mono">${state.stats.entsoHelped} razy</span></div>
       <div class="row"><span>Wynik finansowy doby:</span><span class="mono" style="color:#fde047">${state.stats.dayRevenue >= 0 ? '+' : ''}${state.stats.dayRevenue.toFixed(1)} mln zł</span></div>
-      <div class="row"><span>Reputacja międzynarodowa:</span><span class="mono">${state.reputation}%</span></div>
+      <div class="row"><span>Zaufanie sąsiadów:</span><span class="mono">${state.reputation}%</span></div>
     `;
     state.stats = { freqErrorSum: 0, samples: 0, entsoHelped: 0, dayRevenue: 0 };
     document.getElementById('reportModal').style.display = 'flex';
   }
 
-  // --- UI UPDATES ---
   function updateTelemetry(demand, gen, exportMw, resGen, hourlyCost) {
     const day = Math.floor(state.minute / 1440) + 1;
     const hh = String(Math.floor((state.minute % 1440) / 60)).padStart(2, '0');
@@ -928,31 +1051,41 @@
     document.getElementById('clockDisplay').textContent = `Dzień ${day} • ${hh}:${mm}`;
 
     const fEl = document.getElementById('freqDisplay');
+    const fHint = document.getElementById('freqHint');
     fEl.textContent = `${state.freq.toFixed(2)} Hz`;
     const dev = Math.abs(state.freq - 50);
-    fEl.style.color = dev < 0.08 ? 'var(--green)' : (dev < 0.22 ? 'var(--amber)' : 'var(--red)');
+    if (dev < 0.08) {
+      fEl.style.color = 'var(--green)';
+      fHint.textContent = 'W normie (cel ~50.00)';
+    } else if (dev < 0.22) {
+      fEl.style.color = 'var(--amber)';
+      fHint.textContent = state.freq < 50 ? 'Lekki brak mocy' : 'Lekki nadmiar mocy';
+    } else {
+      fEl.style.color = 'var(--red)';
+      fHint.textContent = state.freq < 50 ? 'Brakuje mocy! Dodaj' : 'Za dużo mocy! Zmniejsz';
+    }
 
     const aceEl = document.getElementById('aceDisplay');
+    const aceHint = document.getElementById('aceHint');
     aceEl.textContent = `${state.ace > 0 ? '+' : ''}${state.ace} MW`;
     aceEl.style.color = Math.abs(state.ace) < 150 ? 'var(--text)' : 'var(--amber)';
+    aceHint.textContent = state.ace > 150 ? 'Nadwyżka' : (state.ace < -150 ? 'Niedobór' : 'Blisko zera');
 
-    // Spinning reserve
     const maxAvail = state.plants.reduce((acc, p) => {
       if (p.fault || !p.online) return acc;
       if (p.type === 'coal' || p.type === 'gas') return acc + (p.maxCap - p.currentMw);
       return acc;
     }, 0);
     const resEl = document.getElementById('resDisplay');
+    const resHint = document.getElementById('resHint');
     resEl.textContent = `${Math.round(maxAvail)} MW`;
     resEl.style.color = maxAvail < 900 ? 'var(--red)' : 'var(--green)';
+    resHint.textContent = maxAvail < 900 ? 'Mały zapas!' : 'Wystarczający';
 
-    // Nixie storage
     const totalStored = Math.round(state.plants.filter(p => p.type === 'bess').reduce((a, b) => a + b.storedMwh, 0));
     document.getElementById('nixieDisplay').textContent = String(totalStored).padStart(6, '0') + ' MWh';
-
     document.getElementById('budgetDisplay').textContent = `${state.budget.toFixed(0)} mln zł`;
 
-    // Annunciators
     document.getElementById('annFrost').className = 'ann' + (state.weather.frost ? ' on-blue' : '');
     document.getElementById('annLowWind').className = 'ann' + (state.weather.lowWind ? ' on-amber' : '');
     document.getElementById('annLowRes').className = 'ann' + (maxAvail < 900 ? ' on-red' : '');
@@ -961,17 +1094,16 @@
 
     const afrrAnn = document.getElementById('annAfrr');
     afrrAnn.className = 'ann' + (state.afrrEnabled ? ' on-green' : '');
-    afrrAnn.textContent = `aFRR / PICASSO: ${state.afrrEnabled ? '±' + state.afrrBand + ' MW' : 'WYŁ'}`;
+    afrrAnn.textContent = `AUTO-KOREKTA: ${state.afrrEnabled ? '±' + state.afrrBand + ' MW' : 'WYŁ'}`;
 
     const mfrrAnn = document.getElementById('annMfrr');
     mfrrAnn.className = 'ann' + (state.mfrrActual !== 0 ? ' on-blue' : '');
-    mfrrAnn.textContent = `mFRR / MARI: ${state.mfrrActual !== 0 ? (state.mfrrActual > 0 ? '+' : '') + state.mfrrActual + ' MW' : 'CZUWANIE'}`;
+    mfrrAnn.textContent = `REZERWA RĘCZNA: ${state.mfrrActual !== 0 ? (state.mfrrActual > 0 ? '+' : '') + state.mfrrActual + ' MW' : 'CZUWANIE'}`;
 
     const entsoAnn = document.getElementById('annEntso');
     entsoAnn.className = 'ann' + (state.entsoRequests.length ? ' on-amber' : '');
-    entsoAnn.textContent = state.entsoRequests.length ? `ENTSO-E: WEZWANIA (${state.entsoRequests.length})` : 'ENTSO-E: BRAK WEZWAŃ';
+    entsoAnn.textContent = state.entsoRequests.length ? `SĄSIEDZI: PROŚBA (${state.entsoRequests.length})` : 'SĄSIEDZI: BRAK PROŚBY';
 
-    // Stats tab values
     document.getElementById('statDemand').textContent = `${Math.round(demand)} MW`;
     document.getElementById('statGen').textContent = `${Math.round(gen)} MW`;
     document.getElementById('statExport').textContent = `${exportMw > 0 ? '+' : ''}${exportMw} MW`;
@@ -979,7 +1111,6 @@
     document.getElementById('statCost').textContent = `${hourlyCost.toFixed(2)} mln zł/h`;
   }
 
-  // --- INSPECTOR & TABS ---
   function switchTab(tabId) {
     activeTab = tabId;
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
@@ -999,31 +1130,44 @@
     if (selectedEntity.kind === 'plant') {
       const p = state.plants.find(x => x.id === selectedEntity.id);
       if (!p) return;
-      const typeNames = { coal: 'Elektrownia Węglowa', gas: 'Blok Gazowy CCGT', wind: 'Farma Wiatrowa', solar: 'Farma Fotowoltaiczna', bess: 'Magazyn Energii', nuclear: 'Elektrownia Jądrowa' };
+      const typeNames = {
+        coal: 'Elektrownia węglowa',
+        gas: 'Elektrownia gazowa (szybka)',
+        wind: 'Farma wiatrowa',
+        solar: 'Farma słoneczna',
+        bess: 'Magazyn energii',
+        nuclear: 'Elektrownia jądrowa'
+      };
 
       let controlsHtml = '';
       if (p.fault) {
         controlsHtml = `
-          <div style="color:var(--red);font-weight:700;font-size:12px;margin:6px 0;">⚠️ AWARIA BLOKU — jednostka odstawiona</div>
-          <button class="btn btn-red" onclick="repairPlant('${p.id}')">🔧 Usuń awarię (Koszt: 35 mln zł)</button>
+          <div style="color:var(--red);font-weight:700;font-size:12px;margin:6px 0;">⚠️ AWARIA — obiekt jest teraz wyłączony</div>
+          <button class="btn btn-red" onclick="repairPlant('${p.id}')">🔧 Napraw awarię (35 mln zł)</button>
         `;
       } else if (p.type === 'bess') {
         controlsHtml = `
-          <div class="row"><span>Energia zgromadzona:</span><span class="mono">${Math.round(p.storedMwh)} / ${p.maxMwh} MWh</span></div>
-          <div class="row"><span>Tryb pracy:</span><span class="mono">${p.mode === 'charge' ? 'ŁADOWANIE' : (p.mode === 'discharge' ? 'ROZŁADOWANIE' : 'CZUWANIE')}</span></div>
+          <div class="row"><span>Stan naładowania:</span><span class="mono">${Math.round(p.storedMwh)} / ${p.maxMwh} MWh</span></div>
+          <div class="row"><span>Co teraz robi:</span><span class="mono">${p.mode === 'charge' ? 'ŁADUJE SIĘ' : (p.mode === 'discharge' ? 'ODDAJE PRĄD' : 'CZEKA')}</span></div>
           <div class="btn-grid">
-            <button class="btn btn-green" onclick="setBessMode('${p.id}','discharge')">⚡ Oddawaj moc</button>
+            <button class="btn btn-green" onclick="setBessMode('${p.id}','discharge')">⚡ Oddaj prąd</button>
             <button class="btn btn-primary" onclick="setBessMode('${p.id}','charge')">🔋 Ładuj z sieci</button>
           </div>
-          <button class="btn" onclick="setBessMode('${p.id}','idle')">⏸ Czuwanie / Rezerwa</button>
+          <button class="btn" onclick="setBessMode('${p.id}','idle')">⏸ Postaw w stan czuwania</button>
         `;
       } else {
         controlsHtml = `
-          <div class="row"><span>Zadane obciążenie:</span><span class="mono">${p.targetPct}% (${Math.round(p.maxCap * p.targetPct / 100)} MW)</span></div>
+          <div class="row"><span>Ustawiona moc:</span><span class="mono">${p.targetPct}% (${Math.round(p.maxCap * p.targetPct / 100)} MW)</span></div>
           <input type="range" min="0" max="100" step="5" value="${p.targetPct}" oninput="setPlantTarget('${p.id}', this.value)">
-          <div class="btn-grid">
-            <button class="btn" onclick="togglePlantOnline('${p.id}')">${p.online ? '⏹ Odstaw blok' : '▶️ Uruchom blok'}</button>
-            ${(p.type === 'coal' && !p.arcm) ? `<button class="btn btn-primary" onclick="upgradeArcm('${p.id}')">⚙️ Pakiet ARCM (60 mln)</button>` : `<button class="btn" disabled>${p.arcm ? '✅ ARCM / aFRR Aktywne' : 'Standard OZE'}</button>`}
+          <div class="preset-grid">
+            <button class="btn-preset" onclick="setPlantTarget('${p.id}', 25)">25%</button>
+            <button class="btn-preset" onclick="setPlantTarget('${p.id}', 50)">50%</button>
+            <button class="btn-preset" onclick="setPlantTarget('${p.id}', 80)">80%</button>
+            <button class="btn-preset" onclick="setPlantTarget('${p.id}', 100)">100%</button>
+          </div>
+          <div class="btn-grid" style="margin-top:6px;">
+            <button class="btn" onclick="togglePlantOnline('${p.id}')">${p.online ? '⏹ Wyłącz' : '▶️ Włącz'}</button>
+            ${(p.type === 'coal' && !p.arcm) ? `<button class="btn btn-primary" onclick="upgradeArcm('${p.id}')">⚙️ Ulepsz (+60 mln)</button>` : `<button class="btn" disabled>${p.arcm ? '✅ Szybka korekta OK' : 'Zależy od pogody'}</button>`}
           </div>
         `;
       }
@@ -1034,7 +1178,7 @@
             <span>${p.name}</span>
             <span class="mono">${Math.round(p.currentMw)} / ${p.maxCap} MW</span>
           </div>
-          <div class="row"><span>Typ jednostki:</span><span>${typeNames[p.type]}</span></div>
+          <div class="row"><span>Rodzaj:</span><span>${typeNames[p.type]}</span></div>
           ${controlsHtml}
         </div>
       `;
@@ -1043,24 +1187,24 @@
       document.getElementById('selectedSlotLabel').textContent = s.name;
       box.innerHTML = `
         <div class="card">
-          <div class="card-title">📍 ${s.name}</div>
-          <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Wolny węzeł sieciowy gotowy pod budowę nowej elektrowni lub magazynu energii.</p>
-          <button class="btn btn-primary" onclick="goBuildForSlot('${s.id}')">🏗️ Wybierz blok do budowy</button>
+          <div class="card-title">📍 Miejsce pod budowę: ${s.name}</div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Tu możesz postawić nową elektrownię albo magazyn energii, jeśli masz dość środków w budżecie.</p>
+          <button class="btn btn-primary" onclick="goBuildForSlot('${s.id}')">🏗️ Wybierz, co wybudować</button>
         </div>
       `;
     } else if (selectedEntity.kind === 'link') {
       const l = state.links.find(x => x.id === selectedEntity.id);
-      const dir = l.flowMw > 0 ? 'EKSPORT z PL' : (l.flowMw < 0 ? 'IMPORT do PL' : 'BRAK PRZEPŁYWU');
+      const dir = l.flowMw > 0 ? 'SPRZEDAJEMY / POMAGAMY' : (l.flowMw < 0 ? 'KUPUJEMY Z ZAGRANICY' : 'BEZ PRZEPŁYWU');
       box.innerHTML = `
         <div class="card">
-          <div class="card-title"><span>🌐 ${l.name}</span><span class="mono">±${l.cap} MW</span></div>
-          <div class="row"><span>Aktualny przepływ:</span><span class="mono">${l.flowMw > 0 ? '+' : ''}${l.flowMw} MW (${dir})</span></div>
+          <div class="card-title"><span>🌐 ${l.name}</span><span class="mono">max ±${l.cap} MW</span></div>
+          <div class="row"><span>Przepływ:</span><span class="mono">${l.flowMw > 0 ? '+' : ''}${l.flowMw} MW (${dir})</span></div>
           <input type="range" min="${-l.cap}" max="${l.cap}" step="50" value="${l.flowMw}" oninput="setLinkFlow('${l.id}', this.value)">
           <div class="btn-grid">
-            <button class="btn btn-primary" onclick="setLinkFlow('${l.id}', ${-Math.min(400, l.cap)})">⬅️ Importuj 400 MW</button>
-            <button class="btn btn-amber" onclick="setLinkFlow('${l.id}', ${Math.min(400, l.cap)})">➡️ Eksportuj 400 MW</button>
+            <button class="btn btn-primary" onclick="setLinkFlow('${l.id}', ${-Math.min(400, l.cap)})">⬅️ Sprowadź 400 MW</button>
+            <button class="btn btn-amber" onclick="setLinkFlow('${l.id}', ${Math.min(400, l.cap)})">➡️ Wyślij 400 MW</button>
           </div>
-          <button class="btn" onclick="setLinkFlow('${l.id}', 0)">Wyzeruj przepływ</button>
+          <button class="btn" onclick="setLinkFlow('${l.id}', 0)">Wyzeruj połączenie</button>
         </div>
       `;
     }
@@ -1081,6 +1225,7 @@
       p.fault = false;
       addLog(`Naprawiono blok: ${p.name}.`, 'good');
       playTone(640, 0.08);
+      updateAdvisor();
       renderInspector(); drawMap();
     }
   };
@@ -1090,7 +1235,7 @@
       state.budget = +(state.budget - 60).toFixed(1);
       p.arcm = true;
       state.afrrBand += 100;
-      addLog(`Zmodernizowano ${p.name} (Pakiet ARCM / Bloki 200+).`, 'good');
+      addLog(`Ulepszono blok ${p.name} — większy zapas automatycznej korekty.`, 'good');
       renderInspector();
     }
   };
@@ -1112,7 +1257,7 @@
       ? state.slots.find(s => s.id === selectedEntity.id && !s.built)
       : state.slots.find(s => !s.built);
 
-    document.getElementById('selectedSlotLabel').textContent = slot ? slot.name : 'Wszystkie węzły zabudowane!';
+    document.getElementById('selectedSlotLabel').textContent = slot ? slot.name : 'Wszystkie miejsca zajęte!';
 
     const cat = document.getElementById('buildCatalog');
     cat.innerHTML = BUILD_TYPES.map(b => `
@@ -1121,10 +1266,10 @@
           <span>${b.icon} ${b.name}</span>
           <span class="mono" style="color:#fde047">${b.cost} mln zł</span>
         </div>
-        <p style="font-size:11px;color:var(--muted);margin-bottom:6px;">${b.desc}</p>
-        <div class="row"><span>Moc zainstalowana:</span><span class="mono">+${b.cap} MW (aFRR: +${b.afrrCap} MW)</span></div>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:6px;line-height:1.4;">${b.desc}</p>
+        <div class="row"><span>Moc:</span><span class="mono">+${b.cap} MW</span></div>
         <button class="btn btn-primary" ${(!slot || state.budget < b.cost) ? 'disabled' : ''} onclick="buildUnit('${b.id}')">
-          Wybuduj w: ${slot ? slot.name : 'Brak wolnego miejsca'}
+          Wybuduj w: ${slot ? slot.name : 'Brak miejsca'}
         </button>
       </div>
     `).join('');
@@ -1140,9 +1285,11 @@
     state.budget = +(state.budget - b.cost).toFixed(1);
     slot.built = true;
 
+    const shortCity = slot.name.split(' ')[0];
     const newPlant = {
       id: 'plant_' + Date.now(),
-      name: `${b.name.split(' ')[0]} ${slot.name.replace('Węzeł ', '')}`,
+      name: `${b.name.split(' ')[0]} ${shortCity}`,
+      short: shortCity,
       type: b.id,
       x: slot.x,
       y: slot.y,
@@ -1158,7 +1305,7 @@
     };
     state.plants.push(newPlant);
     state.afrrBand = Math.min(2000, state.afrrBand + Math.round(b.afrrCap * 0.5));
-    addLog(`Oddano do eksploatacji: ${newPlant.name} (${b.cap} MW)!`, 'good');
+    addLog(`Gotowe! Działa już: ${newPlant.name} (+${b.cap} MW).`, 'good');
     playTone(740, 0.14);
     selectedEntity = { kind: 'plant', id: newPlant.id };
     renderBuildTab();
@@ -1166,16 +1313,16 @@
   };
 
   function renderEntsoTab() {
-    document.getElementById('repDisplay').textContent = `Reputacja: ${state.reputation}%`;
+    document.getElementById('repDisplay').textContent = `Zaufanie: ${state.reputation}%`;
     const reqBox = document.getElementById('entsoRequests');
     if (!state.entsoRequests.length) {
-      reqBox.innerHTML = `<div class="card"><p style="font-size:12px;color:var(--muted);">Brak aktywnych wezwań kryzysowych z sąsiednich systemów ENTSO-E.</p></div>`;
+      reqBox.innerHTML = `<div class="card"><p style="font-size:12px;color:var(--muted);">Żaden sąsiad nie prosi teraz o pilne wsparcie.</p></div>`;
     } else {
       reqBox.innerHTML = state.entsoRequests.map(r => `
         <div class="card" style="border-color:var(--amber)">
           <div class="card-title"><span>🚨 ${r.title}</span><span class="mono" style="color:#fde047">+${r.reward} mln zł</span></div>
           <p style="font-size:11px;color:var(--text);margin-bottom:4px;">${r.desc}</p>
-          <div class="row"><span>Pozostały czas:</span><span class="mono">${r.ttl} min</span></div>
+          <div class="row"><span>Czas na reakcję:</span><span class="mono">${r.ttl} min</span></div>
         </div>
       `).join('');
     }
@@ -1194,10 +1341,9 @@
     list.innerHTML = state.logs.map(l => `<div class="log-entry ${l.cls}">${l.text}</div>`).join('');
   }
 
-  // --- QUICK ACTIONS & TOP CONTROLS ---
   document.getElementById('actGasOn').onclick = () => {
     state.plants.filter(p => p.type === 'gas' && !p.fault).forEach(p => { p.online = true; p.targetPct = 100; });
-    addLog('Uruchomiono wszystkie bloki gazowe na 100% mocy.', 'good');
+    addLog('Zwiększono moc elektrowni gazowych na 100%.', 'good');
     playTone(580, 0.08);
   };
   document.getElementById('actRepairAll').onclick = () => {
@@ -1207,20 +1353,21 @@
     if (state.budget >= cost) {
       state.budget = +(state.budget - cost).toFixed(1);
       faulted.forEach(p => p.fault = false);
-      addLog(`Usunięto wszystkie awarie (${faulted.length} bloków) za ${cost} mln zł.`, 'good');
+      addLog(`Naprawiono wszystkie awarie (${faulted.length}) za ${cost} mln zł.`, 'good');
       playTone(680, 0.1);
+      updateAdvisor();
       drawMap();
     } else {
-      addLog('Brak wystarczającego budżetu na masową naprawę.', 'warn');
+      addLog('Za mało środków w budżecie na naprawę wszystkich awarii.', 'warn');
     }
   };
   document.getElementById('actChargeAll').onclick = () => {
     state.plants.filter(p => p.type === 'bess' && !p.fault).forEach(p => p.mode = 'charge');
-    addLog('Magazyny energii przełączone na ładowanie.', '');
+    addLog('Magazyny zaczęły się ładować.', '');
   };
   document.getElementById('actDischargeAll').onclick = () => {
     state.plants.filter(p => p.type === 'bess' && !p.fault).forEach(p => p.mode = 'discharge');
-    addLog('Magazyny energii przełączone na oddawanie mocy do sieci.', 'good');
+    addLog('Magazyny zaczęły oddawać prąd do sieci.', 'good');
   };
 
   document.getElementById('afrrBandSlider').oninput = (e) => {
@@ -1229,30 +1376,30 @@
   };
   document.getElementById('toggleAfrrBtn').onclick = () => {
     state.afrrEnabled = !state.afrrEnabled;
-    document.getElementById('afrrStatusBadge').textContent = state.afrrEnabled ? 'AKTYWNA' : 'WYŁĄCZONA';
+    document.getElementById('afrrStatusBadge').textContent = state.afrrEnabled ? 'WŁĄCZONE' : 'WYŁĄCZONE';
     document.getElementById('afrrStatusBadge').style.color = state.afrrEnabled ? 'var(--green)' : 'var(--red)';
   };
   document.getElementById('mfrrUpBtn').onclick = () => {
     state.mfrrTarget = Math.min(1500, state.mfrrTarget + 300);
-    document.getElementById('mfrrVal').textContent = `Cel: ${state.mfrrTarget} MW`;
-    addLog(`Aktywowano mFRR (MARI): cel ${state.mfrrTarget} MW.`, 'good');
+    document.getElementById('mfrrVal').textContent = `+${state.mfrrTarget} MW`;
+    addLog(`Włączono rezerwę ręczną: +${state.mfrrTarget} MW.`, 'good');
   };
   document.getElementById('mfrrDownBtn').onclick = () => {
     state.mfrrTarget = Math.max(-1200, state.mfrrTarget - 300);
-    document.getElementById('mfrrVal').textContent = `Cel: ${state.mfrrTarget} MW`;
+    document.getElementById('mfrrVal').textContent = `${state.mfrrTarget} MW`;
   };
   document.getElementById('mfrrZeroBtn').onclick = () => {
     state.mfrrTarget = 0;
-    document.getElementById('mfrrVal').textContent = `Cel: 0 MW`;
+    document.getElementById('mfrrVal').textContent = `0 MW`;
   };
   document.getElementById('dsrBtn').onclick = () => {
     state.dsrActive = !state.dsrActive;
-    addLog(state.dsrActive ? 'Ogłoszono przywołanie DSR (-500 MW zapotrzebowania).' : 'Odwołano okres przywołania DSR.', 'warn');
+    addLog(state.dsrActive ? 'Zakłady ograniczyły pobór o 500 MW.' : 'Zakłady wróciły do normalnego poboru.', 'warn');
   };
   document.getElementById('curtailBtn').onclick = () => {
     state.curtailActive = !state.curtailActive;
     if (state.curtailActive) state.reputation = Math.max(10, state.reputation - 3);
-    addLog(state.curtailActive ? 'Wprowadzono ograniczenia w poborze mocy!' : 'Zniesiono ograniczenia zasilania.', 'crit');
+    addLog(state.curtailActive ? 'Wprowadzono ograniczenia w poborze prądu.' : 'Zniesiono ograniczenia prądu.', 'crit');
   };
 
   function updateControlButtons() {
@@ -1266,6 +1413,13 @@
     autoBtn.textContent = `🤖 AUTO: ${state && state.autoBalance ? 'WŁ' : 'WYŁ'}`;
   }
 
+  document.getElementById('coachBtn').onclick = () => {
+    tutStep = tutStep ? 0 : 1;
+    updateTutorial();
+    switchTab('tabNode');
+    updateAdvisor();
+    playTone(620, 0.05);
+  };
   document.getElementById('pauseBtn').onclick = () => { paused = !paused; updateControlButtons(); };
   document.getElementById('spd1Btn').onclick = () => { paused = false; speed = 1; updateControlButtons(); };
   document.getElementById('spd2Btn').onclick = () => { paused = false; speed = 2; updateControlButtons(); };
@@ -1274,7 +1428,7 @@
     if (!state) return;
     state.autoBalance = !state.autoBalance;
     updateControlButtons();
-    addLog(`Dyspozytor pomocniczy (AUTO-BILANS): ${state.autoBalance ? 'WŁĄCZONY' : 'WYŁĄCZONY'}.`, '');
+    addLog(`Automatyczne wsparcie magazynów: ${state.autoBalance ? 'WŁĄCZONE' : 'WYŁĄCZONE'}.`, '');
   };
   document.getElementById('soundBtn').onclick = () => {
     soundEnabled = !soundEnabled;
@@ -1283,10 +1437,10 @@
   document.getElementById('saveBtn').onclick = () => saveGame(false);
   document.getElementById('infoBtn').onclick = () => { document.getElementById('infoModal').style.display = 'flex'; };
 
-  // --- CANVAS MAP RENDERING & HIT DETECTION ---
   const canvas = document.getElementById('mapCanvas');
   const ctx = canvas.getContext('2d');
   let hitTargets = [];
+  let dashOffset = 0;
 
   function drawMap() {
     if (!state) return;
@@ -1298,21 +1452,31 @@
 
     const W = rect.width;
     const H = rect.height;
-    const pad = 18;
-    const size = Math.min(W - pad * 2, H - pad * 2);
-    const ox = (W - size) / 2;
-    const oy = (H - size) / 2;
-    const toPx = (nx, ny) => [ox + nx * size, oy + ny * size];
+    const padX = 24;
+    const padY = 28;
+    const size = Math.min((W - padX * 2) / 1.08, H - padY * 2);
+    const mapW = size * 1.08;
+    const mapH = size;
+    const ox = (W - mapW) / 2;
+    const oy = (H - mapH) / 2 - 8;
+    const toPx = (nx, ny) => [ox + nx * mapW, oy + ny * mapH];
 
     ctx.clearRect(0, 0, W, H);
 
-    // Subtle radar grid
-    ctx.strokeStyle = '#0f1c2e';
+    ctx.strokeStyle = '#0d1929';
     ctx.lineWidth = 1;
-    for (let x = 0; x < W; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (let y = 0; y < H; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    for (let x = 0; x < W; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-    // Poland polygon
+    ctx.font = 'bold 10px system-ui, sans-serif';
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+    ctx.textAlign = 'center';
+    NEIGHBORS.forEach(nb => {
+      const [px, py] = toPx(nb.x, nb.y);
+      ctx.fillText(nb.name, px, py);
+    });
+
+    ctx.save();
     ctx.beginPath();
     PL_BORDER.forEach(([nx, ny], idx) => {
       const [px, py] = toPx(nx, ny);
@@ -1320,14 +1484,42 @@
       else ctx.lineTo(px, py);
     });
     ctx.closePath();
-    ctx.fillStyle = '#0b1523';
+    ctx.shadowColor = 'rgba(56, 189, 248, 0.22)';
+    ctx.shadowBlur = 18;
+    ctx.fillStyle = '#0d1b2e';
     ctx.fill();
-    ctx.strokeStyle = '#2b4566';
-    ctx.lineWidth = 2;
+    ctx.restore();
+
+    ctx.beginPath();
+    PL_BORDER.forEach(([nx, ny], idx) => {
+      const [px, py] = toPx(nx, ny);
+      if (idx === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    });
+    ctx.closePath();
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.2;
     ctx.stroke();
 
-    // 400kV Transmission Lines
-    ctx.strokeStyle = 'rgba(239, 68, 68, 0.38)';
+    const [cx, cy] = toPx(0.51, 0.49);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.07)';
+    ctx.font = '900 32px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('POLSKA • KSE', cx, cy);
+
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+    ctx.lineWidth = 1.6;
+    RIVERS.forEach(riv => {
+      ctx.beginPath();
+      riv.forEach(([nx, ny], i) => {
+        const [px, py] = toPx(nx, ny);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+    });
+
+    ctx.strokeStyle = 'rgba(239, 68, 68, 0.42)';
     ctx.lineWidth = 2;
     TRANSMISSION_LINES.forEach(([aId, bId]) => {
       const a = state.plants.find(p => p.id === aId);
@@ -1341,27 +1533,58 @@
 
     hitTargets = [];
 
-    // Interconnectors (ENTSO-E)
     state.links.forEach(l => {
       const [px, py] = toPx(l.x, l.y);
-      hitTargets.push({ kind: 'link', id: l.id, x: px, y: py, r: 22 });
+      const anchor = state.plants.find(p => p.id === l.fromPlant);
+      if (anchor) {
+        const [ax, ay] = toPx(anchor.x, anchor.y);
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(px, py);
+        if (l.flowMw > 0) {
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 2.6;
+          ctx.setLineDash([7, 5]);
+          ctx.lineDashOffset = -dashOffset;
+        } else if (l.flowMw < 0) {
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 2.6;
+          ctx.setLineDash([7, 5]);
+          ctx.lineDashOffset = dashOffset;
+        } else {
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([5, 4]);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      hitTargets.push({ kind: 'link', id: l.id, x: px, y: py, r: 28 });
 
       const isSel = selectedEntity && selectedEntity.kind === 'link' && selectedEntity.id === l.id;
-      ctx.fillStyle = l.flowMw > 0 ? '#b45309' : (l.flowMw < 0 ? '#0369a1' : '#1e293b');
-      ctx.strokeStyle = isSel ? '#fff' : '#38bdf8';
+      const boxW = 66;
+      const boxH = 26;
+      ctx.fillStyle = l.flowMw > 0 ? '#78350f' : (l.flowMw < 0 ? '#0c4a6e' : '#0f172a');
+      ctx.strokeStyle = isSel ? '#ffffff' : (l.flowMw > 0 ? '#f59e0b' : '#38bdf8');
       ctx.lineWidth = isSel ? 2.5 : 1.5;
       ctx.beginPath();
-      ctx.roundRect(px - 22, py - 10, 44, 20, 4);
+      ctx.roundRect(px - boxW / 2, py - boxH / 2, boxW, boxH, 5);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#fff';
+      ctx.fillStyle = '#f8fafc';
       ctx.font = 'bold 9px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(l.id.toUpperCase() + (l.flowMw !== 0 ? (l.flowMw > 0 ? '→' : '←') : ''), px, py + 3);
+      ctx.fillText(l.code, px, py - 2);
+
+      ctx.fillStyle = l.flowMw > 0 ? '#fcd34d' : (l.flowMw < 0 ? '#7dd3fc' : '#94a3b8');
+      ctx.font = 'bold 8.5px monospace';
+      const flowTxt = l.flowMw === 0 ? '0 MW' : (l.flowMw > 0 ? `WYS +${l.flowMw}` : `KUP ${Math.abs(l.flowMw)}`);
+      ctx.fillText(flowTxt, px, py + 8);
     });
 
-    // Empty Investment Slots (+)
     state.slots.filter(s => !s.built).forEach(s => {
       const [px, py] = toPx(s.x, s.y);
       hitTargets.push({ kind: 'slot', id: s.id, x: px, y: py, r: 20 });
@@ -1380,7 +1603,6 @@
       ctx.fillText('+', px, py + 5);
     });
 
-    // Power Plants
     const colors = { coal: '#f97316', gas: '#eab308', wind: '#38bdf8', solar: '#38bdf8', bess: '#22c55e', nuclear: '#a855f7' };
     state.plants.forEach(p => {
       const [px, py] = toPx(p.x, p.y);
@@ -1393,20 +1615,24 @@
       ctx.strokeStyle = isSel ? '#ffffff' : col;
       ctx.lineWidth = isSel ? 3 : 2;
       ctx.beginPath();
-      ctx.arc(px, py, 12, 0, Math.PI * 2);
+      ctx.arc(px, py, 11, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = col;
       ctx.beginPath();
-      ctx.arc(px, py, 6, 0, Math.PI * 2);
+      ctx.arc(px, py, 5.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // MW label
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = 'bold 9px monospace';
+      const label = `${p.short || p.name} (${Math.round(p.currentMw)})`;
+      ctx.font = 'bold 9px system-ui, sans-serif';
+      const tw = ctx.measureText(label).width + 6;
+      ctx.fillStyle = 'rgba(8, 13, 20, 0.78)';
+      ctx.fillRect(px - tw / 2, py + 13, tw, 12);
+
+      ctx.fillStyle = p.fault ? '#fca5a5' : '#e2e8f0';
       ctx.textAlign = 'center';
-      ctx.fillText(`${Math.round(p.currentMw)}`, px, py + 21);
+      ctx.fillText(label, px, py + 22);
     });
   }
 
@@ -1439,13 +1665,13 @@
   function renderAll() {
     updateControlButtons();
     updateTelemetry(getDemandMw(), 18400, 0, 3500, 1.1);
+    updateAdvisor();
     renderBuildTab();
     renderEntsoTab();
     renderLogTab();
     drawMap();
   }
 
-  // Main Loop
   let acc = 0;
   let lastTs = performance.now();
   function loop(ts) {
@@ -1453,11 +1679,13 @@
     lastTs = ts;
     if (state && !paused) {
       acc += dt * speed;
+      dashOffset = (dashOffset + dt * 0.03 * speed) % 24;
       const stepMs = 1500;
       while (acc >= stepMs) {
         acc -= stepMs;
         simStep();
       }
+      if (state.links.some(l => l.flowMw !== 0)) drawMap();
     }
     requestAnimationFrame(loop);
   }
@@ -1468,3 +1696,10 @@
 </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+print("Updated index.html with human-friendly UX, quick presets, and advisor.")
+
